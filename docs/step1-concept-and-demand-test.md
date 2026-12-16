@@ -41,9 +41,12 @@ People who do not call themselves gamers but watch short dramas and serials: wom
 - Episodes: Episode 1 free (Day 1). Remaining episodes unlock once.
 - Sessions: 3-5 minutes each; save anywhere.
 - Notifications: one gentle daily "next episode / new loop" reminder.
-- Payments: UPI one-time unlock (price to be tested; see section 7).
+- Payments: one-time unlock (price to be tested; see section 7). Android pays through Google Play Billing (UPI is available there in India). iPhone must use Apple in-app purchase. Check current store rules before building.
 - Ads: optional rewarded ads for hints only. No forced ads.
-- Accounts: optional (cloud save). Playing must not require login.
+- Accounts: required, but with no forms. The player signs in with the store account on their phone: "Sign in with Google" on Android and "Sign in with Apple" on iPhone. One tap after install, no password or signup.
+  - The first sign-in needs internet once. After that the game works offline.
+  - The account also holds cloud save, purchases and "restore purchase" on a new phone.
+  - Note: the app stores do not log people in by themselves. The game has to use these sign-in services, which is simple to add.
 
 ## 5. Money model (changed from "subscription")
 Free Episode 1, then a one-time "full story" unlock through UPI, plus optional rewarded ads for hints. A season pass for later seasons comes after we have players.
@@ -56,6 +59,8 @@ Why: subscriptions suit apps better than finite stories, and Indian users pay li
 - Short-drama apps may capture the same audience. Mitigation: our edge is play and agency, not watching.
 - Gap not yet confirmed in Play Store / App Store. Do a 5-minute store search (see section 8).
 - Real-money gaming is banned in India. We do nothing like it.
+- Required sign-in adds friction and can lose players at the first screen. Mitigation: one-tap store sign-in only, and add "would the sign-in put you off?" to the demand test.
+- Privacy: we store only the minimum account data (an ID, save data and purchases). Write a privacy policy before launch; both stores require one.
 
 ## 7. Demand test (do this before Step 2)
 Goal: find out if real people want this, with a clear pass/fail.
@@ -74,6 +79,7 @@ How (10 minutes each, in person, call or voice note):
    - What would make you stop playing?
    - If Episode 1 was free and the full story was a one-time payment, what price feels fair? (Do not suggest a number first; write down their answer. Then ask whether Rs 49, Rs 99 or Rs 199 feels too much.)
    - Who would you send it to?
+   - The game asks you to sign in with your Google or Apple account on first launch. Does that bother you? Why?
 4. Optional stronger test: ask them to leave a phone number or WhatsApp to be told at launch. Saying yes is weaker evidence than leaving contact details.
 
 Scoring sheet (one row per person): gamer or not; would try this week (Y/N); language; fair price; would share (Y/N); left contact (Y/N); quote.
