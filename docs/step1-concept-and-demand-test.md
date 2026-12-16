@@ -72,7 +72,7 @@ How (10 minutes each, in person, call or voice note):
    - What do you do on your phone when you have 5 free minutes?
    - What was the last story (serial, short drama, game, book) you got hooked on? Why?
    - Have you ever paid for a game or story app? What and how much?
-2. Read the one-sentence idea (section 1) plus the story seed (section 3), about 60 seconds.
+2. Read the 60-second pitch from `docs/episode1-outline.md` (section 1). If they want more, describe Scene 0 and Scene 8.
 3. Ask:
    - Would you try this? When?
    - Which language would you want: Hindi, Hinglish or English?
