@@ -26,7 +26,16 @@ def test_numbers_that_were_not_used_for_tuning_are_close(people):
     table = checks.compare(people).set_index("measure")
     assert abs(table.loc["Rural share of internet users (%)", "gap_percent"]) < 6
     assert abs(table.loc["Used the internet, age 15+ (%)", "gap_percent"]) < 10
-    assert checks.average_state_error(people) < 7  # percentage points
+
+
+def test_state_check_is_made_on_the_finished_people(people):
+    """The first version compared an early step instead, which hid a gap of about 14 points."""
+    table = checks.compare(people)
+    women = people[(people["state"] == "Bihar") & people["female"] & people["age"].between(15, 49)]
+    online = 100 * np.average(women["internet"], weights=women["stands_for"])
+    row = table.set_index("measure").loc["Women 15-49 who use the internet, Bihar (%)"]
+    assert abs(row["sandbox"] - online) < 0.1 and row["kind"] == "known gap"
+    assert 8 < checks.women_online_gap(table) < 20  # too high, and the report says so
 
 
 def test_no_impossible_people(people):

@@ -44,7 +44,7 @@ TARGETS = {
 
 # Share aged 60+ in 2026 where the sources give enough to work it out. Others are estimated
 # from the state's share of children (fewer children means more elders).
-KNOWN_ELDER_SHARE = {"Kerala": 0.187, "Tamil Nadu": 0.159, "Himachal Pradesh": 0.151,
+KNOWN_ELDER_SHARE = {"Keralam": 0.187, "Tamil Nadu": 0.159, "Himachal Pradesh": 0.151,
                      "Andhra Pradesh": 0.144}
 
 # Average monthly pay in rupees (PLFS 2025). Casual pay is the daily rate times 21 days.
@@ -307,12 +307,10 @@ def build_people(n_people=1_000_000, seed=2026):
     for f, goal in ((1, TARGETS["women_ever_internet"]), (0, TARGETS["men_ever_internet"])):
         g = prime & (female == f)
         cell_goal[female == f] = base[female == f] + shift_to_match(base[g], w[g], goal)
-    # What the sandbox would have guessed for women in each state, before using the ten states
-    # with a published NFHS-6 figure. The gap is a fair test of how well it guesses the others.
-    g = prime & (female == 1)
-    guess = np.bincount(s_index[g], w[g] * sigmoid(cell_goal[g])) / np.bincount(s_index[g], w[g])
-    published = states["nfhs6_women_internet"]
-    for i, value in enumerate(published):
+    # Ten states have a newer published figure for women (NFHS-6), so start from that. The last step
+    # below raises everyone until the total number of internet users is right, so the finished
+    # people end up more online than this survey says. checks.py measures how much.
+    for i, value in enumerate(states["nfhs6_women_internet"]):
         if value and not np.isnan(value):
             mine = (s_index == i) & (female == 1)
             cell_goal[mine] += shift_to_match(cell_goal[mine & prime], w[mine & prime], value / 100)
@@ -412,9 +410,6 @@ def build_people(n_people=1_000_000, seed=2026):
         "tech_comfort": tech_comfort.astype(np.float32), "trust": trust.astype(np.float32),
         "careful_with_money": careful_with_money.astype(np.float32),
     })
-    people.attrs["women_internet_guess"] = {
-        st: (float(g_), float(v)) for st, g_, v in zip(states.index, guess * 100, published)
-        if v and not np.isnan(v)}
     return people
 
 

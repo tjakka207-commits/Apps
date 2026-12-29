@@ -71,7 +71,9 @@ def judge(ideas, out, settings):
     rows = []
     for j, idea in enumerate(ideas):
         legal, _, must_do = policy.check(idea)
-        useful = idea["hours_saved"][1] > 0 or idea.get("saves") == "builds a skill"
+        saves = idea.get("saves", "time or money")
+        useful = saves == "builds a skill" or (
+            saves == "time or money" and max(idea["hours_saved"][1], idea["rupees_per_use"][1]) > 0)
         gate4 = float((out["states_passing"][:, j] >= STATES_NEEDED).mean())
         rows.append({"idea": idea["id"], "name": idea["name"], "legal": legal, "useful": bool(useful),
                      "build_alone": idea["needs_partner"] == "", "runs_with_more_demand": round(gate4, 3),
@@ -136,11 +138,14 @@ def main():
         alone = market.left_out(cover[:, crowd.state[owners]], crowd.access[:, owners])
         left = np.bincount(crowd.state[owners], crowd.w[owners] * alone, 36)
         phone_served = np.bincount(crowd.state[owners], crowd.w[owners] * (1 - alone), 36)
+        both = (outcome == 1) & crowd.phone  # has a good option and owns a smartphone
+        served_owners = np.bincount(crowd.state[both], crowd.w[both], 36)
         for s, name in enumerate(crowd.state_names):
             c = counts[s]
             served = phone_served[s]
             by_state.append({"state": name, "idea": idea["id"], "need_it": round(c[1:].sum()),
-                             "already_served": round(c[1]), "no_smartphone": round(c[2]),
+                             "already_served": round(c[1]), "served_with_phone": round(served_owners[s]),
+                             "no_smartphone": round(c[2]),
                              "not_served": round(c[3:].sum()), "would_pay": round(c[5]),
                              "left_out_percent": round(100 * left[s] / max(left[s] + served, 1e-9), 1)})
         ads += market.try_ads(crowd, idea, cover, settings, price)
@@ -155,13 +160,21 @@ def main():
     ads.round(4).to_csv(out_dir / "ads.csv", index=False)
 
     runs.swings(out, guesses, ideas).round(3).to_csv(out_dir / "what_matters_most.csv", index=False)
-    stress = {idea["id"]: runs.stress_test(crowd, idea, scores[idea["id"]], settings, STATES_NEEDED, args.runs)
-              for idea, passed in zip(ideas, verdict["passes_all"]) if passed}
+    # How solid is each answer? Move every score by one point and see if gate 4 changes its mind.
+    flips = {idea["id"]: runs.what_flips_it(crowd, idea, scores[idea["id"]], settings, STATES_NEEDED,
+                                            bool(passed), args.runs)
+             for idea, passed in zip(ideas, verdict["more_demand_than_supply"])}
+    verdict["scorers_needed_to_flip_it"] = [min((f["scorers"] for f in flips[i]), default=0)
+                                            for i in verdict["idea"]]  # 0 = nothing flips it
+    notebook = {idea["id"]: {f"{share:.0%}": runs.chance_to_pass(
+                    crowd, idea, scores[idea["id"]], settings, STATES_NEEDED, args.runs, offline=share)
+                             for share in (.30, .35, .40, .45, .50)}
+                for idea, passed in zip(ideas, verdict["passes_all"]) if passed}
     languages = language_reach(people)
     languages.to_csv(out_dir / "languages.csv", index=False)
 
-    national = by_state.groupby("idea")[["need_it", "already_served", "no_smartphone", "not_served",
-                                         "would_pay"]].sum()
+    national = by_state.groupby("idea")[["need_it", "already_served", "served_with_phone", "no_smartphone",
+                                         "not_served", "would_pay"]].sum()
     verdict = verdict.merge(national, left_on="idea", right_index=True)
     verdict.to_csv(out_dir / "ideas.csv", index=False)
 
@@ -176,9 +189,10 @@ def main():
     sample.round(2).to_csv(out_dir / "sample_people.csv", index=False)
 
     summary = {"people": args.people, "runs": args.runs, "seed": args.seed,
-               "average_state_error_points": round(checks.average_state_error(people), 1),
+               "women_online_gap_points": round(checks.women_online_gap(check_table), 1),
                "passed": verdict.loc[verdict["passes_all"], "idea"].tolist(),
-               "stress_test_share_of_runs_still_passing": stress,
+               "one_point_that_flips_it": flips,
+               "runs_that_pass_if_a_notebook_serves_this_share": notebook,
                "runs_where_any_idea_earns_back_its_ads":
                    round(float((out["earned_per_100"] >= 100).any(axis=1).mean()), 4)}
     with open(out_dir / "summary.json", "w", encoding="utf-8") as f:

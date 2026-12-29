@@ -2,16 +2,132 @@
  "people": 1000000,
  "runs": 1200,
  "seed": 2026,
- "average_state_error_points": 5.2,
+ "women_online_gap_points": 13.8,
  "passed": [
   "dihaadi_diary"
  ],
- "stress_test_share_of_runs_still_passing": {
+ "one_point_that_flips_it": {
+  "shaadi_loop": [],
+  "kaagaz_saathi": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 2
+   }
+  ],
+  "form_bharo": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 1
+   }
+  ],
+  "yojana_finder": [
+   {
+    "option": "government",
+    "step": -1,
+    "scorers": 1
+   },
+   {
+    "option": "big_tech",
+    "step": -1,
+    "scorers": 1
+   },
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 1
+   }
+  ],
+  "opd_token": [
+   {
+    "option": "government",
+    "step": 1,
+    "scorers": 2
+   },
+   {
+    "option": "offline",
+    "step": 1,
+    "scorers": 2
+   }
+  ],
+  "chitthi_samjho": [],
+  "renewal_reminder": [
+   {
+    "option": "big_tech",
+    "step": -1,
+    "scorers": 1
+   },
+   {
+    "option": "apps",
+    "step": -1,
+    "scorers": 1
+   },
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 1
+   }
+  ],
+  "aaj_kya_banaun": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 2
+   }
+  ],
+  "home_help_log": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 2
+   }
+  ],
+  "mandi_voice": [],
+  "job_alerts": [],
+  "elder_care": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 2
+   }
+  ],
+  "english_coach": [
+   {
+    "option": "big_tech",
+    "step": -1,
+    "scorers": 2
+   }
+  ],
+  "order_likho": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 1
+   }
+  ],
+  "dihaadi_diary": [
+   {
+    "option": "offline",
+    "step": 1,
+    "scorers": 1
+   }
+  ],
+  "shagun_khata": [
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 2
+   }
+  ]
+ },
+ "runs_that_pass_if_a_notebook_serves_this_share": {
   "dihaadi_diary": {
-   "government": 0.785,
-   "big_tech": 0.6283333333333333,
-   "apps": 0.6308333333333334,
-   "offline": 0.03833333333333333
+   "30%": 0.9925,
+   "35%": 0.9541666666666667,
+   "40%": 0.855,
+   "45%": 0.535,
+   "50%": 0.0
   }
  },
  "runs_where_any_idea_earns_back_its_ads": 0.0075

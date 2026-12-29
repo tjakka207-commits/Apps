@@ -5,7 +5,9 @@
      "need": "I have 20 free minutes on my phone. Give me a good Indian story or game.",
      "who": {"age": [15, 45]}, "audience": {"age": [15, 45]},
      "need_share": [0.03, 0.12], "uses_per_year": [3, 10], "hours_saved": [0, 0], "rupees_per_use": [3, 15],
-     "unit": "hour of play", "basis": "My judgement. Rupees here means what an hour of fun is worth, not money saved.",
+     "unit": "hour of play",
+     "saves": "nothing, it is for fun",
+     "note": "What counts as a rival decides this one. Against every free video and game, there is no gap. Against playable Hindi story games only, there would be a big gap, but ads would still bring back only about ₹0.4 for every ₹100. Only people who try it can say if it is fun.", "basis": "My judgement. Rupees here means what an hour of fun is worth, not money saved.",
      "tags": ["keeps_personal_data", "used_by_under_18", "sells_inside_app", "has_login"], "needs_partner": "", "build": "medium"},
 
     {"id": "kaagaz_saathi", "name": "Kaagaz Saathi", "pitch": "Tells you the exact papers, office, fee and steps for a certificate or card in your state, by voice, in your language.",

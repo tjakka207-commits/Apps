@@ -204,7 +204,7 @@ details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font
     <div style="display:grid;gap:14px">
       <h3 id="barhead"></h3>
       <div class="bars" id="bars"></div>
-      <small>The black line is the average for India.</small>
+      <small>The thin line is the average for India.</small>
     </div>
   </div>
   <h2 id="peoplehead"></h2>
@@ -217,12 +217,12 @@ details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font
 
 <section class="band" id="ideas">
   <h2>Where demand beats supply, and where it does not</h2>
-  <p>The bar shows how many smartphone owners who have the need are left without a good option. To pass, it has to cross the halfway line in at least 30 of the 36 states and union territories, in most of the 1,200 runs. The idea must also be legal, save people time or money, and be something you can build alone.</p>
+  <p>The bar shows how many smartphone owners who have the need are left without a good option. To pass, it has to cross the halfway line in at least 30 of the 36 states and union territories, in most of the 1,200 runs. The idea must also be legal, save people time or money (or raise what they can earn), and be something you can build alone. <span id="fragile"></span></p>
   <div class="ideas" id="list"></div>
 </section>
 
 <section class="band" id="ads">
-  <h2>Ads work best as short videos in the state's own language</h2>
+  <h2>Ads work best in the state's own language</h2>
   <label for="adidea" style="max-width:420px">App idea <select id="adidea"></select></label>
   <div class="adgrid" id="messages"></div>
   <div class="two">
@@ -230,7 +230,8 @@ details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font
       <h3 id="heathead"></h3>
       <table class="heat" id="heat"></table>
       <small id="formatnote"></small>
-      <small>Which message wins is the weak part of this test. It rests on a guess about what moves people. The language result is stronger, because it comes from who can read and speak what.</small>
+      <small id="adnote"></small>
+      <small>The rows are the stronger part: they come from who can read and speak what. The columns show an assumption, not a finding. No wording was tested on anyone. A money message is simply given more pull when an idea mostly saves money.</small>
     </div>
     <div>
       <h3>Smartphone owners an app can reach, as you add languages</h3>
@@ -241,13 +242,16 @@ details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font
 </section>
 
 <section class="band" id="sure">
-  <h2>The people are measured. Their choices are guesses.</h2>
+  <h2>The people come from surveys. Their choices are guesses.</h2>
   <div class="two">
     <div>
       <h3>How close the made-up people are to India</h3>
       <p>These published figures were not used to build the sandbox, so they are a fair test.</p>
       <table id="fair"></table>
-      <small id="statefit"></small>
+      <h3>Where it is off</h3>
+      <p id="offtext"></p>
+      <p>With the survey's level instead, fewer people are left out, but the same idea passes.</p>
+      <details class="plain"><summary>People online: every figure that is off</summary><table id="off"></table></details>
       <details class="plain"><summary>Figures the sandbox was tuned to match</summary><table id="tuned"></table></details>
     </div>
     <div>
@@ -257,6 +261,7 @@ details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font
       <h3>What this cannot tell you</h3>
       <ul class="proof">
         <li>Whether a real person will pay. No simulation can. Only a real offer to a real person can.</li>
+        <li>Whether Shaadi Loop would be fun. This test only passes apps that save time or money, and it counts every free video and game as a rival.</li>
         <li>How much an idea spreads for free from friend to friend. Only paid ads are counted, and only one year of payment.</li>
         <li>That 36 states agree separately. The same score for today's options is used in every state, so the states mostly pass or fail together.</li>
         <li>Anything about roads. They are on the map to show the country. No decision uses them.</li>
@@ -303,7 +308,7 @@ const BOARD = {
   AN: ["", "अंडमान और निकोबार द्वीपसमूह"], AP: ["ఆంధ్ర ప్రదేశ్", "आंध्र प्रदेश"], AR: ["", "अरुणाचल प्रदेश"], AS: ["অসম", "असम"],
   BR: ["", "बिहार"], CH: ["ਚੰਡੀਗੜ੍ਹ", "चंडीगढ़"], CG: ["", "छत्तीसगढ़"], DH: ["", "दादरा और नगर हवेली और दमन और दीव"],
   DL: ["", "दिल्ली"], GA: ["गोंय", "गोवा"], GJ: ["ગુજરાત", "गुजरात"], HR: ["", "हरियाणा"], HP: ["", "हिमाचल प्रदेश"],
-  JK: ["", "जम्मू और कश्मीर"], JH: ["", "झारखंड"], KA: ["ಕರ್ನಾಟಕ", "कर्नाटक"], KL: ["കേരളം", "केरल"], LA: ["", "लद्दाख"],
+  JK: ["", "जम्मू और कश्मीर"], JH: ["", "झारखंड"], KA: ["ಕರ್ನಾಟಕ", "कर्नाटक"], KL: ["കേരളം", "केरलम"], LA: ["", "लद्दाख"],
   LD: ["ലക്ഷദ്വീപ്", "लक्षद्वीप"], MP: ["", "मध्य प्रदेश"], MH: ["", "महाराष्ट्र"], MN: ["", "मणिपुर"], ML: ["", "मेघालय"],
   MZ: ["", "मिज़ोरम"], NL: ["", "नागालैंड"], OD: ["ଓଡ଼ିଶା", "ओडिशा"], PY: ["புதுச்சேரி", "पुदुच्चेरी"], PB: ["ਪੰਜਾਬ", "पंजाब"],
   RJ: ["", "राजस्थान"], SK: ["", "सिक्किम"], TN: ["தமிழ்நாடு", "तमिलनाडु"], TS: ["తెలంగాణ", "तेलंगाना"], TR: ["ত্রিপুরা", "त्रिपुरा"],
@@ -321,12 +326,15 @@ let idea = winners[0] || byLeft[0], show = idea.id, place = 0, person = -1;
 place = idea.left_count_by_state.indexOf(Math.max(...idea.left_count_by_state));
 
 /* ---- The finding, written from the data so that it stays true after a new run ---- */
-$("title").textContent = winners.length === 0 ? `None of the ${D.ideas.length} app ideas has more demand than supply`
-  : winners.length === 1 ? `Of ${D.ideas.length} app ideas, only one passes with more demand than supply`
-  : `${winners.length} of ${D.ideas.length} app ideas pass with more demand than supply`;
-$("finding").innerHTML = winners.map(i => `<b>${esc(i.name)}</b>: ${esc(i.pitch.charAt(0).toLowerCase() + i.pitch.slice(1))} ${pct(i.left[1])} of the smartphone owners who need it have no good option today.`).join("<br>");
+const N = D.ideas.length, one = i => i.flips.some(f => f[2] === 1);
+const notebook = winners[0] && D.summary.runs_that_pass_if_a_notebook_serves_this_share[winners[0].id];
+const tipping = notebook && Math.max(0, ...Object.entries(notebook).filter(x => x[1] > .5).map(x => parseInt(x[0])));
+$("title").textContent = winners.length === 0 ? `None of the ${N} app ideas passes all four tests`
+  : `${winners.length === 1 ? "One" : winners.length} of ${N} app ideas passes all four tests.` + (one(winners[0]) ? " It rests on one unchecked guess." : "");
+$("finding").innerHTML = winners.map(i => `<b>${esc(i.name)}</b>: ${esc(i.pitch.charAt(0).toLowerCase() + i.pitch.slice(1))}`).join("<br>")
+  + (tipping ? ` It passes only if a notebook or a helper serves fewer than about ${tipping} of every 100 workers who need such a record. No study that measures this was found.` : "");
 $("money").textContent = byMoney[0].earned[1] < 100
-  ? `But no idea earns back its ads. The best one, ${byMoney[0].name}, gets about ${rupee(byMoney[0].earned[1])} back for every ₹100 spent.`
+  ? `No idea earns back its ads. The best one, ${byMoney[0].name}, gets about ${rupee(byMoney[0].earned[1])} back for every ₹100 spent.`
   : `${byMoney[0].name} earns back its ads: about ${rupee(byMoney[0].earned[1])} for every ₹100 spent.`;
 
 /* ---- The map ---- */
@@ -421,12 +429,21 @@ $("people").addEventListener("click", e => {
 });
 
 /* ---- The ideas ---- */
-const why = i => i.passes ? "Passes all four tests" : !i.gates[2] ? `Fails: ${i.partner}` : !i.gates[1] ? "Fails: fun only, and well served"
-  : !i.gates[3] ? (i.gate_runs >= 40 ? `Just misses: crosses the line in ${i.gate_runs}% of runs` : "Fails: most people are already served") : "Fails: not legal";
+const OPTION = ["government services", "Google, WhatsApp or AI", "small apps", "a notebook or a helper"];
+const why = i => i.passes ? "Passes all four tests" + (one(i) ? ", but one point flips it" : "")
+  : !i.gates[2] ? `Fails: ${i.partner}` : !i.gates[1] ? "Cannot be judged here: it is for fun" : !i.gates[0] ? "Fails: not legal"
+  : one(i) ? "Close: fails, but one point flips it" : i.flips.length ? "Fails: most people are already served" : "Fails, and no single point changes that";
+const solid = i => {
+  if (i.note) return esc(i.note);
+  if (!i.flips.length) return "Fairly solid. No single point, from one scorer or both, changes the answer on demand.";
+  const near = i.flips.filter(f => (f[2] === 1) === one(i)), names = near.map(f => OPTION[f[0]]);
+  return `Not solid. The answer on demand flips if ${one(i) ? "just one scorer" : "both scorers"} had rated ${names.length > 1 ? "any one of these" : names[0]} a point ${near[0][1] > 0 ? "higher" : "lower"}${names.length > 1 ? ": " + names.join("; ") : ""}.`;
+};
+$("fragile").textContent = `These answers are easy to tip: one point from one scorer flips ${D.ideas.filter(one).length} of the ${N} answers on demand, and one point from both flips ${D.ideas.filter(i => i.flips.length).length}.`;
 const ideaRow = i => {
   const n = i.people, kinds = D.options.map((o, k) => [o, i.served_by[k], i.scores.builder[k], i.scores.reviewer[k]]).sort((a, b) => b[1] - a[1]);
   const link = x => /^https?:\/\//.test(x) ? `<a href="${esc(x)}">Source</a>` : `<span class="soft">${esc(cap(x))}</span>`;
-  const parts = [["Left without a good option", n.not_served, "hot"], ["Already have a good option", n.already_served, ""], ["No smartphone, and no good option", n.no_smartphone, ""]];
+  const parts = [["Own a smartphone, no good option", n.not_served, "hot"], ["Own a smartphone, have a good option", n.served_with_phone, ""], ["No smartphone of their own", n.need_it - n.not_served - n.served_with_phone, ""]];
   return `<details class="${i.passes ? "won" : ""}"${i.passes ? " open" : ""}><summary><span><b>${esc(i.name)}</b><br><small>${esc(i.pitch)}</small></span>
     <span class="share"><span class="track"><i style="width:${i.left[1]}%"></i><u style="left:50%"></u></span>${pct(i.left[1])}</span>
     <span class="money">${rupee(i.earned[1])}</span><span class="verdict">${esc(why(i))}</span></summary>
@@ -434,12 +451,13 @@ const ideaRow = i => {
       <div class="stack100" role="img" aria-label="${parts.map(p => `${p[0]}: ${count(p[1])}`).join(". ")}">${parts.map(p => `<i class="${p[2]}" style="flex:${p[1]}"></i>`).join("")}</div>
       <ul class="parts">${parts.map(p => `<li><i style="${p[2] ? "background:var(--data)" : ""}"></i>${p[0]}: <b>${count(p[1])}</b></li>`).join("")}</ul>
       <p>About ${count(n.would_pay)} of them would pay ${rupee(i.price)} a year. Of the people who install it after an ad, 1 in ${Math.round(100 / i.buyers).toLocaleString("en-IN")} would pay.</p>
+      <h3>How solid is this?</h3><p>${solid(i)}</p>
       <small>Across the 1,200 runs, ${pct(i.left[0])} to ${pct(i.left[2])} are left out, and ₹100 of ads brings back ${rupee(i.earned[0])} to ${rupee(i.earned[2])} (middle 80% of runs). More people are left out than served in ${i.gate_runs}% of runs.</small>
       <small>Where the guess comes from: ${esc(i.basis)}</small>
       <small>Rules it has to follow: ${esc(i.must_do.map(k => D.rules.find(r => r.id === k).name).join("; "))}.</small></div>
     <div><h3>Who serves them today</h3>
-      <table><thead><tr><th>Option</th><th>People served</th><th>Two scores, 0 to 3</th></tr></thead><tbody>${kinds.map(k => `<tr><td>${esc(k[0])}</td><td>${count(k[1])}</td><td>${k[2]} and ${k[3]}</td></tr>`).join("")}</tbody></table>
-      <small>How well each kind of option serves the need: 0 is hardly at all, 3 is most people. The builder and an independent reviewer scored separately.</small>
+      <table><thead><tr><th>Option</th><th>People served, with or without a smartphone</th><th>Two scores, 0 to 3</th></tr></thead><tbody>${kinds.map(k => `<tr><td>${esc(k[0])}</td><td>${count(k[1])}</td><td>${k[2]} and ${k[3]}</td></tr>`).join("")}</tbody></table>
+      <small>How well each kind of option serves the need: 0 is hardly at all, 3 is most people. Both scorers are AI: the one that built this, and one that did not see its scores. They may share the same blind spots.</small>
       <ul class="proof">${i.evidence.map(e => `<li><b>${esc(e[1])}</b>. ${esc(e[2])} ${link(e[3])}</li>`).join("")}</ul></div></div></details>`;
 };
 $("list").innerHTML = `<div class="head"><span>Idea</span><span>Left without a good option (line = half)</span><span>Back per ₹100 of ads</span><span>Result</span></div>`
@@ -449,11 +467,12 @@ $("list").innerHTML = `<div class="head"><span>Idea</span><span>Left without a g
 const ANGLE = { money: "Money", ease: "Ease", time: "Time" };
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const perFormat = D.formats.map((_, f) => mean(D.ideas.flatMap(i => i.ads.filter(a => a[0] === f).map(a => a[2]))));
-$("formatnote").textContent = `Across all ${D.ideas.length} ideas, a spoken video in the state's language earns about ${(perFormat[3] / perFormat[0]).toFixed(0)} times what English text does.`;
+$("formatnote").textContent = `Across all ${N} ideas, an ad in the state's own language earns about ${(perFormat[3] / perFormat[0]).toFixed(0)} times what English text does. Video and text in that language are close: ₹${perFormat[3].toFixed(2)} and ₹${perFormat[2].toFixed(2)} on average.`;
 function drawAds() {
   const angles = Object.keys(ANGLE), top = Math.max(...idea.ads.map(a => a[2]));
   $("messages").innerHTML = angles.map(k => idea.messages.find(m => m[0] === k)).map(m => `<div class="ad"><small>${ANGLE[m[0]]}</small><p>${esc(m[1])}</p><p lang="hi">${esc(m[2])}</p></div>`).join("");
   $("heathead").textContent = `${idea.name}: rupees back for every ₹100 of ads`;
+  $("adnote").textContent = `This table uses the middle value of every guess once. The list of ideas shows the middle of 1,200 runs, which is ${rupee(idea.earned[1])} for ${idea.name}.`;
   $("heat").innerHTML = `<thead><tr><th>Format</th>${angles.map(a => `<th>${ANGLE[a]}</th>`).join("")}</tr></thead><tbody>` + D.formats.map((name, f) => `<tr><td>${esc(name)}</td>` + angles.map(a => {
     const v = idea.ads.find(x => x[0] === f && x[1] === a)[2], n = Math.min(4, Math.floor(5 * v / top));
     return `<td style="background:var(--r${n});color:var(--on${n})">${v < .1 ? "₹" + v.toFixed(2) : rupee(v)}</td>`;
@@ -462,21 +481,17 @@ function drawAds() {
 $("reach").innerHTML = D.languages.map(([name, text, voice]) => `<div class="bar"><span>${esc(name)}</span><span class="track"><i style="width:${voice}%"></i><i style="width:${text}%"></i></span><span>${voice > text ? `${pct(text)}, ${pct(voice)}` : pct(text)}</span></div>`).join("");
 
 /* ---- How sure ---- */
-const isState = c => c[0].startsWith("Women 15-49");
 const number = (v, name) => name.includes("Rs a month") ? rupee(v) : name.includes("crore") ? v.toFixed(1) : v.toFixed(0) + "%";
 const checkTable = rows => `<thead><tr><th>Measure</th><th>Sandbox</th><th>Published</th></tr></thead><tbody>${rows.map(c => `<tr><td>${esc(c[0].replace("(Rs a month, 2023-24 prices)", "a month, 2023-24 prices").replace(" (%)", ""))}<br><small>${esc(c[4])}</small></td><td>${number(c[1], c[0])}</td><td>${number(c[2], c[0])}</td></tr>`).join("")}</tbody>`;
-$("fair").innerHTML = checkTable(D.checks.filter(c => c[3] === "fair test" && !isState(c)));
-const gaps = D.checks.filter(isState).map(c => [c[0].split(", ")[1].replace(" (%)", ""), c[1] - c[2]]).sort((a, b) => a[1] - b[1]);
-const say = g => `${g[0]} by ${Math.abs(g[1]).toFixed(0)}`;
-$("statefit").textContent = `State by state it is rougher. For women who have ever used the internet, the sandbox is off by ${D.summary.average_state_error_points} percentage points on average in the ten states with a published figure. The largest misses: ${say(gaps[0])} too low, ${say(gaps.at(-1))} too high.`;
+$("fair").innerHTML = checkTable(D.checks.filter(c => c[3] === "fair test"));
+const off = D.checks.filter(c => c[3] === "known gap"), [women, men] = off;
+$("offtext").textContent = `Too many people are online here. Women aged 15 to 49: ${pct(women[1])} here, ${pct(women[2])} in the ${women[4]} survey. Men: ${pct(men[1])} and ${pct(men[2])}. The sandbox follows a newer count of internet users, so part of the gap may be real growth.`;
+$("off").innerHTML = checkTable(off);
 $("tuned").innerHTML = checkTable(D.checks.filter(c => c[3] === "tuned"));
-const stress = winners[0] && D.summary.stress_test_share_of_runs_still_passing[winners[0].id];
-if (stress) {
-  const rows = Object.values(stress).map((v, k) => [`If ${["government", "Google, WhatsApp or AI", "small apps", "a notebook or a helper"][k]} did better`, 100 * v]);
-  const worst = rows.reduce((a, b) => a[1] < b[1] ? a : b);
-  $("stresshead").textContent = `What would sink ${winners[0].name}`;
-  $("stresstext").textContent = `It passes in ${winners[0].gate_runs}% of runs. The bars show how often it still passes if one kind of existing option is one step better than both scorers think. ${worst[1] < 50 ? "The real rival is the notebook, not another app." : ""}`;
-  $("stress").innerHTML = rows.map(r => bar(r[0], r[1], 100, pct(r[1]), 50)).join("") + "<small>The black line is the pass mark.</small>";
+if (notebook) {
+  $("stresshead").textContent = `What decides ${winners[0].name}`;
+  $("stresstext").textContent = "Both scorers guessed that a notebook or a helper serves 20 to 45 of every 100 workers well. The bars show how often the idea passes if the real number is:";
+  $("stress").innerHTML = Object.entries(notebook).map(([share, v]) => bar(`${parseInt(share)} of 100`, 100 * v, 100, pct(100 * v), 50)).join("") + "<small>The thin line is the pass mark. The real rival is the notebook, not another app.</small>";
 }
 
 /* ---- Rules and government ---- */

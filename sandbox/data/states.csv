@@ -15,7 +15,7 @@ HP,Himachal Pradesh,State,Shimla,Governor + elected Chief Minister,no,Hindi; San
 JK,Jammu and Kashmir,UT,Srinagar / Jammu,Lieutenant Governor + elected Chief Minister,no,Kashmiri; Dogri; Urdu; Hindi; English,kashmiri,JK e-Services,no,13896000,projection,4774,6327,recalled,0.35,0,
 JH,Jharkhand,State,Ranchi,Governor + elected Chief Minister,no,Hindi,hindi,JharSewa,no,40958000,projection,2946,5393,search,0.75,0,
 KA,Karnataka,State,Bengaluru,Governor + elected Chief Minister,yes,Kannada,kannada,Seva Sindhu / Nadakacheri,no,68962000,projection,4903,8076,search,0.13,0,
-KL,Kerala,State,Thiruvananthapuram,Governor + elected Chief Minister,no,Malayalam; English,malayalam,e-District Kerala,no,36207000,projection,6611,7783,search,0.1,0,87.3
+KL,Keralam,State,Thiruvananthapuram,Governor + elected Chief Minister,no,Malayalam; English,malayalam,e-District Kerala,no,36207000,projection,6611,7783,search,0.1,0,87.3
 LA,Ladakh,UT,Leh / Kargil,Lieutenant Governor (no assembly),no,English; Hindi; Urdu; Bhoti; Purgi,ladakhi,ServicePlus Ladakh,no,305000,projection,5010,7533,recalled,0.5,0,
 LD,Lakshadweep,UT,Kavaratti,Administrator (no assembly),no,Malayalam; English,malayalam,e-District Lakshadweep,no,69000,estimate: census 2011 x 1.07,6350,6377,recalled,0.1,0,
 MP,Madhya Pradesh,State,Bhopal,Governor + elected Chief Minister,no,Hindi,hindi,MP e-District,no,89670000,projection,3441,5538,recalled,0.85,0,

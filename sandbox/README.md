@@ -45,6 +45,12 @@ The same settings always give the same result.
 2. Change a low or a high guess.
 3. Run it again and see what moves.
 
+To see how the answer changes in five "what if" cases, such as cheaper ads or fewer people online:
+
+```bash
+python -m india_sandbox.what_if
+```
+
 To add an app idea, copy one block in `concepts.json`, give it a new `id`, then add its three
 messages to `ads.json` and its scores to `supply_scores.csv`.
 
@@ -62,7 +68,9 @@ fool yourself by adjusting numbers until your favourite idea wins.
 | `india_sandbox/market.py` | How a person decides, and how the ads are tested |
 | `india_sandbox/runs.py` | Repeats the test 1,200 times with different guesses |
 | `india_sandbox/run.py` | Runs everything and writes the results |
+| `india_sandbox/what_if.py` | Asks "what if this guess is wrong?" and writes `output/what_if.csv` |
 | `india_sandbox/export.py` | Writes the data for the map page |
+| `explorer/index.html` | The map page |
 | `data/SOURCES.md` | Where every number comes from, and which ones are guesses |
 | `output/sample_people.csv` | 12 people from every state, with all their decisions |
 | `tests/` | Automatic checks. Run them with `python -m pytest` |

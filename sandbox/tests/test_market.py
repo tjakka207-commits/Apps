@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from india_sandbox import data, market, policy, runs
+from india_sandbox import data, market, policy, run, runs
 
 SCORES = [1, 1, 1, 2]
 SHARES = [0.01, 0.1, 0.3, 0.6]  # share served at scores 0, 1, 2 and 3
@@ -110,13 +110,33 @@ def test_swings_find_the_guess_that_matters():
     assert table.iloc[1]["swing"] < 1.2
 
 
-def test_stress_test_only_makes_it_harder(crowd, ideas, settings):
-    idea, scores = ideas["dihaadi_diary"], [[0, 1, 1, 2]]
-    out, _ = runs.repeat(crowd, [idea], {idea["id"]: scores}, settings, 200, seed=21)
-    before = (out["states_passing"][:, 0] >= 30).mean()
-    after = runs.stress_test(crowd, idea, scores, settings, 30, n_runs=200)
-    assert all(share <= before + 0.05 for share in after.values())
-    assert after["offline"] < before - 0.3
+def test_quick_look_at_gate_4_agrees_with_the_full_run(crowd, ideas, settings):
+    for name, scores in (("dihaadi_diary", [[0, 1, 1, 2], [0, 0, 0, 2]]), ("order_likho", [[0, 1, 1, 2], [0, 1, 1, 3]])):
+        out, _ = runs.repeat(crowd, [ideas[name]], {name: scores}, settings, 600, seed=3)
+        full = (out["states_passing"][:, 0] >= 30).mean()
+        quick = runs.chance_to_pass(crowd, ideas[name], scores, settings, 30, n_runs=600)
+        assert abs(full - quick) < 0.08, name
+
+
+def test_a_better_notebook_only_makes_it_harder(crowd, ideas, settings):
+    chance = [runs.chance_to_pass(crowd, ideas["dihaadi_diary"], [[0, 1, 1, 2]], settings, 30, 200, offline=share)
+              for share in (0.1, 0.3, 0.45, 0.6)]
+    assert chance == sorted(chance, reverse=True)
+    assert chance[0] == 1 and chance[-1] == 0
+
+
+def test_one_point_can_flip_an_answer_only_when_it_is_close(crowd, ideas, settings):
+    close = runs.what_flips_it(crowd, ideas["dihaadi_diary"], [[0, 1, 1, 2], [0, 0, 0, 2]], settings, 30, True, 300)
+    assert [(f["option"], f["step"]) for f in close] == [("offline", 1)]
+    clear = runs.what_flips_it(crowd, ideas["job_alerts"], [[1, 2, 3, 1]] * 2, settings, 30, False, 300)
+    assert clear == []
+
+
+def test_saving_only_money_counts_as_useful_but_fun_does_not(crowd, ideas, settings):
+    money_only = {**ideas["dihaadi_diary"], "id": "money_only", "hours_saved": [0, 0]}
+    some = [money_only, ideas["shaadi_loop"], ideas["english_coach"]]
+    out, _ = runs.repeat(crowd, some, {i["id"]: [SCORES] for i in some}, settings, 20, seed=1)
+    assert run.judge(some, out, settings)["useful"].tolist() == [True, False, True]
 
 
 # --- The files ---------------------------------------------------------------------------------

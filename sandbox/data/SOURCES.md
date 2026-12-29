@@ -26,7 +26,7 @@ copying its data in bulk. Open map data is used instead.
 | Phone ownership | CMS Telecom 2025, quoted by [ruralindiaonline.org](https://ruralindiaonline.org/kn/library/resource/comprehensive-modular-survey-telecom-2025/) | Search |
 | Internet users, 95.8 crore | IAMAI-Kantar 2025, quoted by [yourstory.com](https://yourstory.com/2026/01/indias-internet-user-base-crosses-950-million-2025-iamai-report) | Search |
 | UPI users, 55.49 crore | Finance Ministry, June 2026, quoted by [caclubindia.com](https://www.caclubindia.com/news/upi-crosses-55-49-crore-users-in-june-2026-fy26-transactions-hit-rs-314-lakh-crore-26671.asp) | Search |
-| Women's internet use in ten states, used only as a check | NFHS-6, quoted by [thequint.com](https://www.thequint.com/amp/story/opinion/nfhs-6-women-empowerment-internet-use-poor-health-data) | Search |
+| Internet use at ages 15 to 49: women and men in India, and women in ten states | NFHS-6 (2023-24), quoted by [thequint.com](https://www.thequint.com/amp/story/opinion/nfhs-6-women-empowerment-internet-use-poor-health-data) | Search |
 | Share aged 60 and over | [RBI paper on ageing](https://website.rbi.org.in/documents/d/rbi/iiidemographictransitioninindia2026) for four states | Search, estimated for the rest |
 | Hindi speakers, 60% | 57.1% in the 2011 census is recalled, then raised a little | Estimate |
 | Hindi known by people with another mother tongue, by state | General knowledge | Estimate |
@@ -35,6 +35,10 @@ copying its data in bulk. Open map data is used instead.
 
 Two sets of published population tables on GitHub (by bisect-group) were **not** used. The
 tool that controls access refused them, so they were left alone.
+
+The NFHS-6 internet figures were a starting point. The people were then moved up to match the newer count of
+95.8 crore internet users. The finished people are about 14 points above NFHS-6 for women in the ten states.
+`output/checks.csv` lists every gap. Spending was also used to build the people, so it is not a fair test either.
 
 ## The map
 
@@ -50,6 +54,8 @@ The 640 districts are the ones in the 2011 census. India has more today.
 ## Government and rules
 
 - `government.json` and the government columns of `states.csv` are from general knowledge.
+- Kerala is shown as **Keralam**, its [official name since 25 August 2026](https://www.onmanorama.com/news/kerala/2026/08/26/its-official-kerala-is-now-keralam-as-centre-notifies-name-change.html).
+  Older data files still say Kerala.
 - `policies.json` marks every rule as `search` or `recalled`. The links for the ones that were searched:
   [data protection rules](https://www.barandbench.com/law-firms/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025),
   [Google Play rule on government information](https://support.google.com/googleplay/android-developer/answer/9514050).
@@ -60,18 +66,28 @@ The 640 districts are the ones in the 2011 census. India has more today.
 
 | What | Source | Kind |
 |---|---|---|
-| 83 notes on existing options for the 16 needs | `supply_evidence.csv`. 40 rows have a link. 37 are general knowledge and say so | Mixed |
-| Scores of 0 to 3 for those options | `supply_scores.csv`. Two people's judgement: the builder's, and an independent AI reviewer's who did not see the builder's scores | Judgement |
+| 84 notes on existing options for the 16 needs | `supply_evidence.csv`. 41 rows have a link. 37 are general knowledge and say so | Mixed |
+| Scores of 0 to 3 for those options | `supply_scores.csv`. Two AI judgements: the builder's, and a separate reviewer's that did not see the builder's scores. No person scored them | Judgement |
 | Cost of one install in India | [linkrunner.io](https://linkrunner.io/state-of-mobile-app-growth-india-2026) | Search |
 | Share of installs that become paying users | [revenuecat.com](https://www.revenuecat.com/state-of-subscription-apps-2026/) | Search |
 | Trouble with government paperwork | Jharkhand survey, quoted by [indiaspend.com](https://www.indiaspend.com/digital-indias-magic-wand-creates-more-problems-than-solutions-in-jharkhand-finds-survey) | Search |
 | Applicants for government jobs | [Press Information Bureau](https://pib.gov.in/PressReleasePage.aspx?PRID=1845273) | Search |
 | Unpaid wage cases | [Aajeevika Bureau](https://aajeevika.org/what-we-do-program/), its own figures | Search |
 
-App stores were not searched directly. A rival app could have been missed.
+App stores could not be opened from here. A rival app could have been missed.
 
 ## The guesses
 
 How often a need comes up, what it is worth, how many people install or pay: these are guesses,
 written in `concepts.json` and `assumptions.json` with a low and a high end.
 They were fixed before the first full run (commit `6069e57`) and have not been changed since.
+
+A few guesses in `india_sandbox/market.py` are single numbers with no low and high end:
+
+- How well people who read little, or are offline, can use today's options.
+- How ready each person is to install a new app.
+- How much bigger a price feels to people who are careful or live on less.
+- People without UPI are 0.4 times as likely to pay.
+- How strongly a money, time or ease message pulls. This decides which message wins, so that result is an assumption.
+
+`what_if.py` tests the first one. The others were not tested.

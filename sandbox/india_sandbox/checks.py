@@ -2,10 +2,15 @@
 
 "tuned" rows were used to build the sandbox, so matching them only shows the code works.
 "fair test" rows were NOT used. They show how close the sandbox gets on its own.
+"known gap" rows show where it is off: two surveys disagree on how many people are online, and
+the sandbox follows the newer and higher one.
+
+Everything is measured on the finished people.
 """
 import numpy as np
 import pandas as pd
 
+from . import data
 from .population import TARGETS
 
 
@@ -40,22 +45,31 @@ def compare(people):
         ("Can speak Hindi (%)", share(people["speaks_hindi"].to_numpy(), everyone), 60.0, "tuned",
          "estimate: 57.1% in the 2011 census (recalled) and rising"),
         ("Village spending per person (Rs a month, 2023-24 prices)",
-         np.average(people["monthly_spend"][~urban], weights=w[~urban]) / 1.12, 4122, "fair test",
+         np.average(people["monthly_spend"][~urban], weights=w[~urban]) / 1.12, 4122, "tuned",
          "HCES 2023-24 (state rows partly recalled)"),
         ("Town spending per person (Rs a month, 2023-24 prices)",
-         np.average(people["monthly_spend"][urban], weights=w[urban]) / 1.12, 6996, "fair test",
+         np.average(people["monthly_spend"][urban], weights=w[urban]) / 1.12, 6996, "tuned",
          "HCES 2023-24 (state rows partly recalled)"),
     ]
-    for state, (guess, published) in people.attrs.get("women_internet_guess", {}).items():
-        rows.append((f"Women 15-49 who ever used the internet, {state} (%)", guess, published,
-                     "fair test", "NFHS-6; sandbox guess made before using this figure"))
+    prime = (age >= 15) & (age <= 49)
+    survey = "NFHS-6 (2023-24)"
+    rows += [("Women 15-49 who use the internet (%)", share(net, prime & female),
+              100 * TARGETS["women_ever_internet"], "known gap", survey),
+             ("Men 15-49 who use the internet (%)", share(net, prime & ~female),
+              100 * TARGETS["men_ever_internet"], "known gap", survey)]
+    published = data.states().set_index("state")["nfhs6_women_internet"].dropna()
+    for state, value in published[published > 0].items():
+        here = (people["state"] == state).to_numpy()
+        rows.append((f"Women 15-49 who use the internet, {state} (%)", share(net, prime & female & here),
+                     value, "known gap", survey))
     table = pd.DataFrame(rows, columns=["measure", "sandbox", "published", "kind", "source"])
     table["gap_percent"] = (100 * (table["sandbox"] / table["published"] - 1)).round(1)
     table["sandbox"] = table["sandbox"].round(1)
     return table
 
 
-def average_state_error(people):
-    """Average gap, in percentage points, on the ten states with a published figure."""
-    pairs = people.attrs["women_internet_guess"].values()
-    return float(np.mean([abs(a - b) for a, b in pairs]))
+def women_online_gap(table):
+    """How far women's internet use is above the survey, in percentage points, on average over the
+    ten states with a published figure."""
+    states = table[table["measure"].str.startswith("Women 15-49 who use the internet, ")]
+    return float((states["sandbox"] - states["published"]).mean())

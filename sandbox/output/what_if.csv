@@ -1,0 +1,81 @@
+what_if,idea,passes_all,runs_with_more_demand,unserved_share,unserved_people,earned_per_100,runs_where_any_idea_earns_back_its_ads
+an install costs only 3 to 15 rupees,shaadi_loop,False,0.0,0.1645,5139062.7492,0.2761,0.1833
+an install costs only 3 to 15 rupees,kaagaz_saathi,False,0.227,0.4059,56060741.8244,14.0409,0.1833
+an install costs only 3 to 15 rupees,form_bharo,False,0.287,0.4159,14291566.8003,9.4307,0.1833
+an install costs only 3 to 15 rupees,yojana_finder,False,0.487,0.5048,30570406.2872,13.9098,0.1833
+an install costs only 3 to 15 rupees,opd_token,False,0.884,0.6534,103242125.0623,6.8403,0.1833
+an install costs only 3 to 15 rupees,chitthi_samjho,False,0.127,0.3481,22569999.662,4.9103,0.1833
+an install costs only 3 to 15 rupees,renewal_reminder,False,0.429,0.4932,43935653.3224,13.5378,0.1833
+an install costs only 3 to 15 rupees,aaj_kya_banaun,False,0.143,0.3452,11119104.7228,17.8155,0.1833
+an install costs only 3 to 15 rupees,home_help_log,False,0.003,0.3433,2371301.5881,2.4388,0.1833
+an install costs only 3 to 15 rupees,mandi_voice,False,0.078,0.2954,16353961.705,9.9345,0.1833
+an install costs only 3 to 15 rupees,job_alerts,False,0.0,0.2752,9464545.9324,3.3716,0.1833
+an install costs only 3 to 15 rupees,elder_care,False,0.247,0.3923,15742407.7573,17.1544,0.1833
+an install costs only 3 to 15 rupees,english_coach,False,0.247,0.4278,25955583.9834,36.3803,0.1833
+an install costs only 3 to 15 rupees,order_likho,False,0.379,0.4595,6924383.3133,18.7846,0.1833
+an install costs only 3 to 15 rupees,dihaadi_diary,True,0.915,0.6117,11210301.9467,6.0413,0.1833
+an install costs only 3 to 15 rupees,shagun_khata,False,0.009,0.3553,16526392.4648,2.2611,0.1833
+Shaadi Loop only competes with playable Hindi story games,shaadi_loop,False,1.0,0.7927,24663992.9271,0.4114,0.0075
+Shaadi Loop only competes with playable Hindi story games,kaagaz_saathi,False,0.227,0.4059,56060741.8244,3.7714,0.0075
+Shaadi Loop only competes with playable Hindi story games,form_bharo,False,0.287,0.4159,14291566.8003,2.5145,0.0075
+Shaadi Loop only competes with playable Hindi story games,yojana_finder,False,0.487,0.5048,30570406.2872,3.82,0.0075
+Shaadi Loop only competes with playable Hindi story games,opd_token,False,0.884,0.6534,103242125.0623,1.8494,0.0075
+Shaadi Loop only competes with playable Hindi story games,chitthi_samjho,False,0.127,0.3481,22569999.662,1.3274,0.0075
+Shaadi Loop only competes with playable Hindi story games,renewal_reminder,False,0.429,0.4932,43935653.3224,3.7024,0.0075
+Shaadi Loop only competes with playable Hindi story games,aaj_kya_banaun,False,0.143,0.3452,11119104.7228,4.8896,0.0075
+Shaadi Loop only competes with playable Hindi story games,home_help_log,False,0.003,0.3433,2371301.5881,0.667,0.0075
+Shaadi Loop only competes with playable Hindi story games,mandi_voice,False,0.078,0.2954,16353961.705,2.6728,0.0075
+Shaadi Loop only competes with playable Hindi story games,job_alerts,False,0.0,0.2752,9464545.9324,0.8979,0.0075
+Shaadi Loop only competes with playable Hindi story games,elder_care,False,0.247,0.3923,15742407.7573,4.6682,0.0075
+Shaadi Loop only competes with playable Hindi story games,english_coach,False,0.247,0.4278,25955583.9834,9.6185,0.0075
+Shaadi Loop only competes with playable Hindi story games,order_likho,False,0.379,0.4595,6924383.3133,5.0404,0.0075
+Shaadi Loop only competes with playable Hindi story games,dihaadi_diary,True,0.915,0.6117,11210301.9467,1.651,0.0075
+Shaadi Loop only competes with playable Hindi story games,shagun_khata,False,0.009,0.3553,16526392.4648,0.6031,0.0075
+people who read little can use today's options half as well,shaadi_loop,False,0.0,0.2338,6866216.9204,0.1016,0.0083
+people who read little can use today's options half as well,kaagaz_saathi,False,0.239,0.4228,58188105.7972,3.9024,0.0083
+people who read little can use today's options half as well,form_bharo,False,0.29,0.4236,14597424.3904,2.5522,0.0083
+people who read little can use today's options half as well,yojana_finder,False,0.497,0.5264,31735267.4892,3.8975,0.0083
+people who read little can use today's options half as well,opd_token,False,0.898,0.6648,104959078.6916,1.8716,0.0083
+people who read little can use today's options half as well,chitthi_samjho,False,0.139,0.3839,24981684.7929,1.477,0.0083
+people who read little can use today's options half as well,renewal_reminder,False,0.445,0.5191,46657434.2961,3.8887,0.0083
+people who read little can use today's options half as well,aaj_kya_banaun,False,0.16,0.3748,11788789.2228,5.1653,0.0083
+people who read little can use today's options half as well,home_help_log,False,0.003,0.3523,2417068.2526,0.678,0.0083
+people who read little can use today's options half as well,mandi_voice,False,0.086,0.313,17546278.2901,2.8028,0.0083
+people who read little can use today's options half as well,job_alerts,False,0.0,0.3315,11413989.0077,1.0613,0.0083
+people who read little can use today's options half as well,elder_care,False,0.262,0.413,16593029.0652,4.843,0.0083
+people who read little can use today's options half as well,english_coach,False,0.255,0.463,27981444.1474,10.4403,0.0083
+people who read little can use today's options half as well,order_likho,False,0.383,0.4691,7118254.9574,5.121,0.0083
+people who read little can use today's options half as well,dihaadi_diary,True,0.928,0.6218,11389837.9147,1.6672,0.0083
+people who read little can use today's options half as well,shagun_khata,False,0.01,0.3608,16849004.1826,0.6109,0.0083
+people who read little can use today's options much better,shaadi_loop,False,0.0,0.1277,4091696.1146,0.062,0.0075
+people who read little can use today's options much better,kaagaz_saathi,False,0.216,0.394,54379485.0416,3.7548,0.0075
+people who read little can use today's options much better,form_bharo,False,0.285,0.4106,14168121.2167,2.5484,0.0075
+people who read little can use today's options much better,yojana_finder,False,0.472,0.4919,29836859.8178,3.8176,0.0075
+people who read little can use today's options much better,opd_token,False,0.87,0.6418,101631178.8902,1.872,0.0075
+people who read little can use today's options much better,chitthi_samjho,False,0.121,0.3288,21217844.5912,1.2735,0.0075
+people who read little can use today's options much better,renewal_reminder,False,0.408,0.4758,42247768.7467,3.6371,0.0075
+people who read little can use today's options much better,aaj_kya_banaun,False,0.126,0.3281,10510710.1369,4.8021,0.0075
+people who read little can use today's options much better,home_help_log,False,0.003,0.3373,2330356.1365,0.6694,0.0075
+people who read little can use today's options much better,mandi_voice,False,0.072,0.2764,15593722.4524,2.6018,0.0075
+people who read little can use today's options much better,job_alerts,False,0.0,0.2482,8448053.9254,0.8309,0.0075
+people who read little can use today's options much better,elder_care,False,0.237,0.3802,15163264.9027,4.7062,0.0075
+people who read little can use today's options much better,english_coach,False,0.244,0.4113,24963602.6826,9.5366,0.0075
+people who read little can use today's options much better,order_likho,False,0.372,0.4485,6813513.9754,5.068,0.0075
+people who read little can use today's options much better,dihaadi_diary,True,0.897,0.6014,10947047.5912,1.6618,0.0075
+people who read little can use today's options much better,shagun_khata,False,0.009,0.3506,16307960.1589,0.6104,0.0075
+"fewer people are online, as in the 2023-24 survey",shaadi_loop,False,0.0,0.1545,4172963.6563,0.0826,0.0108
+"fewer people are online, as in the 2023-24 survey",kaagaz_saathi,False,0.217,0.4017,45195476.831,4.2046,0.0108
+"fewer people are online, as in the 2023-24 survey",form_bharo,False,0.288,0.4158,13480548.382,2.7517,0.0108
+"fewer people are online, as in the 2023-24 survey",yojana_finder,False,0.475,0.4997,24689832.6367,4.2399,0.0108
+"fewer people are online, as in the 2023-24 survey",opd_token,False,0.875,0.6473,81121429.3346,2.1325,0.0108
+"fewer people are online, as in the 2023-24 survey",chitthi_samjho,False,0.122,0.3433,18151078.1223,1.4678,0.0108
+"fewer people are online, as in the 2023-24 survey",renewal_reminder,False,0.414,0.4885,35811593.2057,4.2823,0.0108
+"fewer people are online, as in the 2023-24 survey",aaj_kya_banaun,False,0.133,0.3378,8195090.1881,5.6312,0.0108
+"fewer people are online, as in the 2023-24 survey",home_help_log,False,0.003,0.3417,1925905.9014,0.7852,0.0108
+"fewer people are online, as in the 2023-24 survey",mandi_voice,False,0.073,0.2871,12005723.5407,2.9752,0.0108
+"fewer people are online, as in the 2023-24 survey",job_alerts,False,0.0,0.2742,8925938.0693,0.9785,0.0108
+"fewer people are online, as in the 2023-24 survey",elder_care,False,0.24,0.3867,12330257.9099,5.3013,0.0108
+"fewer people are online, as in the 2023-24 survey",english_coach,False,0.247,0.4271,24438748.5353,10.6372,0.0108
+"fewer people are online, as in the 2023-24 survey",order_likho,False,0.376,0.456,5707852.57,5.7707,0.0108
+"fewer people are online, as in the 2023-24 survey",dihaadi_diary,True,0.906,0.6073,7686201.1639,1.6801,0.0108
+"fewer people are online, as in the 2023-24 survey",shagun_khata,False,0.009,0.3546,13423155.2006,0.6884,0.0108

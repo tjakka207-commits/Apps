@@ -27,7 +27,7 @@ CENSUS_STATE = {
     22: "Chhattisgarh", 23: "Madhya Pradesh", 24: "Gujarat",
     25: "Dadra and Nagar Haveli and Daman and Diu", 26: "Dadra and Nagar Haveli and Daman and Diu",
     27: "Maharashtra", 28: "Andhra Pradesh", 29: "Karnataka", 30: "Goa", 31: "Lakshadweep",
-    32: "Kerala", 33: "Tamil Nadu", 34: "Puducherry", 35: "Andaman and Nicobar Islands",
+    32: "Keralam", 33: "Tamil Nadu", 34: "Puducherry", 35: "Andaman and Nicobar Islands",
 }
 # Telangana was carved out of Andhra Pradesh in 2014, and Ladakh out of Jammu & Kashmir in 2019.
 TELANGANA_DISTRICTS = range(532, 542)
@@ -42,6 +42,7 @@ ALIASES = {
     "daman diu": "Dadra and Nagar Haveli and Daman and Diu",
     "nct delhi": "Delhi",
     "jammu kashmir": "Jammu and Kashmir",
+    "kerala": "Keralam",  # renamed on 25 August 2026
 }
 
 

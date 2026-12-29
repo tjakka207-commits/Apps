@@ -78,13 +78,15 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
         tests = ads[ads["idea"] == idea["id"]]
         out_ideas.append({
             "id": idea["id"], "name": idea["name"], "pitch": idea["pitch"], "need": idea["need"],
-            "partner": idea["needs_partner"], "basis": idea["basis"],
+            "partner": idea["needs_partner"], "note": idea.get("note", ""), "basis": idea["basis"],
             "gates": [bool(r["legal"]), bool(r["useful"]), bool(r["build_alone"]), bool(r["more_demand_than_supply"])],
             "passes": bool(r["passes_all"]), "gate_runs": round(100 * r["runs_with_more_demand"]),
             "left": [round(100 * r[k], 3) for k in ("unserved_share_low", "unserved_share", "unserved_share_high")],
             "earned": [round(r[k], 4) for k in ("earned_per_100_low", "earned_per_100", "earned_per_100_high")],
             "price": int(r["price"]), "buyers": round(100 * r["buyers_per_install"], 2),
-            "people": {k: int(r[k]) for k in ("need_it", "already_served", "no_smartphone", "not_served", "would_pay")},
+            "people": {k: int(r[k]) for k in ("need_it", "served_with_phone", "not_served", "would_pay")},
+            "flips": [[market.OPTIONS.index(f["option"]), f["step"], f["scorers"]]
+                      for f in summary["one_point_that_flips_it"][idea["id"]]],
             "served_by": [int(r[f"served_by_{o}"]) for o in market.OPTIONS],
             "scores": {"builder": two.loc["builder", market.OPTIONS].astype(int).tolist(),
                        "reviewer": two.loc["independent reviewer", market.OPTIONS].astype(int).tolist(),
@@ -113,7 +115,9 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
 
     india = measures(people, crowd.w, np.zeros(len(people), int), 1)
     content = {
-        "summary": summary, "india": {k: float(v[0]) for k, v in india.items()}, "outcomes": market.OUTCOMES, "options": ["Government", "Google, WhatsApp, AI", "Small apps", "Offline help or habit"],
+        "summary": {k: v for k, v in summary.items() if k != "one_point_that_flips_it"},
+        "india": {k: float(v[0]) for k, v in india.items()}, "outcomes": market.OUTCOMES,
+        "options": ["Government", "Google, WhatsApp, AI", "Small apps", "Offline help or habit"],
         "formats": market.FORMATS, "map": data.load_json("map.json"), "states": state_facts(people, crowd),
         "ideas": out_ideas, "people": out_people, "rules": data.load_json("policies.json")["rules"],
         "government": data.load_json("government.json"),
