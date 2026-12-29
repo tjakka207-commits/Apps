@@ -161,11 +161,11 @@ def main():
 
     runs.swings(out, guesses, ideas).round(3).to_csv(out_dir / "what_matters_most.csv", index=False)
     # How solid is each answer? Move every score by one point and see if gate 4 changes its mind.
-    flips = {idea["id"]: runs.what_flips_it(crowd, idea, scores[idea["id"]], settings, STATES_NEEDED,
-                                            bool(passed), args.runs)
+    tips = {idea["id"]: runs.what_tips_it(crowd, idea, scores[idea["id"]], settings, STATES_NEEDED,
+                                          bool(passed), 4 * args.runs)  # more runs, less noise
              for idea, passed in zip(ideas, verdict["more_demand_than_supply"])}
-    verdict["scorers_needed_to_flip_it"] = [min((f["scorers"] for f in flips[i]), default=0)
-                                            for i in verdict["idea"]]  # 0 = nothing flips it
+    verdict["scorers_needed_to_tip_it"] = [min((t["scorers"] for t in tips[i]), default=0)
+                                           for i in verdict["idea"]]  # 0 = nothing tips it
     notebook = {idea["id"]: {f"{share:.0%}": runs.chance_to_pass(
                     crowd, idea, scores[idea["id"]], settings, STATES_NEEDED, args.runs, offline=share)
                              for share in (.30, .35, .40, .45, .50)}
@@ -191,7 +191,7 @@ def main():
     summary = {"people": args.people, "runs": args.runs, "seed": args.seed,
                "women_online_gap_points": round(checks.women_online_gap(check_table), 1),
                "passed": verdict.loc[verdict["passes_all"], "idea"].tolist(),
-               "one_point_that_flips_it": flips,
+               "one_point_that_tips_it": tips,
                "runs_that_pass_if_a_notebook_serves_this_share": notebook,
                "runs_where_any_idea_earns_back_its_ads":
                    round(float((out["earned_per_100"] >= 100).any(axis=1).mean()), 4)}

@@ -5,13 +5,14 @@ building an app that nobody needs.
 
 ## The answer
 
-1. **The sandbox cannot pick a winner. It can drop weak ideas and show which question to ask.**
+1. **The sandbox cannot pick a winner. It shows which question to ask.** Only two ideas clearly have no
+   demand gap: Mandi Bolo and Bharti Alert.
 2. **One of 16 ideas passes all four tests: Dihaadi Diary**, a daily-wage worker's own record of days
    worked and money still owed. But it rests on one unchecked guess. It passes only if a notebook or a
    helper serves fewer than about 45 of every 100 workers who need such a record. I found no study that
    measures this.
 3. **No idea earns back paid ads.** This held in more than 99% of the repeats. The best one, Interview
-   English, gets back about ₹10 for every ₹100. Dihaadi Diary gets back ₹1.70 and is 11th of the 16.
+   English, gets back about ₹10 for every ₹100. Dihaadi Diary gets back about ₹1.7 and is 11th of the 16.
 4. **Shaadi Loop cannot be judged here.** I told you earlier that you were right and it has no demand gap.
    That was too strong. See [below](#shaadi-loop).
 
@@ -40,8 +41,9 @@ You can look around in `sandbox/explorer/index.html`: pick a state, meet its peo
   reviewer who did not see my scores. Both are AI, so they can share the same blind spots. 35 of 64
   scores were the same.
 - **1,200 repeats.** Most guesses have a low and a high end, and each repeat picks different values. A
-  result that only works for one lucky guess shows up as weak.
-- **An outside check.** A separate AI reviewer then tried to break the finished work and found real
+  result that only works for one lucky guess shows up as weak. The repeats do **not** catch a wrong score.
+  That is what the one-point test further down is for.
+- **An outside check.** A separate AI reviewer tried to break the finished work, twice, and found real
   mistakes. The last section says what changed.
 
 ## All 16 ideas
@@ -51,26 +53,27 @@ built by you alone, and leaves more people without a good option than with one.
 
 | App idea | Left without a good option | Money back per ₹100 of ads | Most it could earn in a year | Result |
 |---|---|---|---|---|
-| Dihaadi Diary | 61% | ₹1.7 | ₹1.5 crore | **Passes all four, but one point flips it** |
+| Dihaadi Diary | 61% | ₹1.7 | ₹1.5 crore | **Passes all four, but one point could undo it** |
 | OPD Token | 65% | ₹1.9 | ₹4.7 crore | Fails: every hospital has to agree |
-| Yojana Khojo | 50% | ₹3.9 | ₹7.0 crore | Close: fails, but one point flips it |
-| Expiry Yaad | 49% | ₹3.7 | ₹5.2 crore | Close: fails, but one point flips it |
-| Order Likho | 46% | ₹5.1 | ₹5.3 crore | Close: fails, but one point flips it |
+| Yojana Khojo | 50% | ₹3.9 | ₹7.0 crore | Close: fails, but one point could change it |
+| Expiry Yaad | 49% | ₹3.7 | ₹5.2 crore | Close: fails, but one point could change it |
+| Order Likho | 46% | ₹5.1 | ₹5.3 crore | Close: fails, but one point could change it |
 | Interview English | 43% | ₹10 | ₹13.4 crore | Fails: most people are already served |
-| Form Bharo | 42% | ₹2.5 | ₹2.5 crore | Close: fails, but one point flips it |
+| Form Bharo | 42% | ₹2.5 | ₹2.5 crore | Close: fails, but one point could change it |
 | Kaagaz Saathi | 41% | ₹3.8 | ₹6.1 crore | Fails: most people are already served |
-| Maa-Papa Care | 39% | ₹4.7 | ₹10.1 crore | Fails: most people are already served |
+| Maa-Papa Care | 39% | ₹4.7 | ₹10.1 crore | Close: fails, but one point could change it |
 | Shagun Khata | 36% | ₹0.6 | ₹1.1 crore | Fails: most people are already served |
-| Chitthi Samjho | 35% | ₹1.3 | ₹2.4 crore | Fails, and no single point changes that |
+| Chitthi Samjho | 35% | ₹1.3 | ₹2.4 crore | Fails: most people are already served |
 | Aaj Kya Banaun | 35% | ₹5.0 | ₹4.8 crore | Fails: most people are already served |
 | Ghar Hisaab | 34% | ₹0.7 | ₹40 lakh | Fails: most people are already served |
-| Mandi Bolo | 30% | ₹2.7 | ₹2.4 crore | Fails, and no single point changes that |
-| Bharti Alert | 28% | ₹0.9 | ₹85 lakh | Fails, and no single point changes that |
+| Mandi Bolo | 30% | ₹2.7 | ₹2.4 crore | **Fails clearly:** most people are already served |
+| Bharti Alert | 28% | ₹0.9 | ₹85 lakh | **Fails clearly:** most people are already served |
 | Shaadi Loop | 16% | ₹0.1 | ₹26 lakh | Cannot be judged here: it is for fun |
 
-These are the middle values of the 1,200 repeats. "Most it could earn" is a ceiling: it assumes the
-app reaches every left-out smartphone owner in India, which no app does. It is after GST and the
-store's share. It was worked out after the run and is not part of the rule.
+The first two number columns are the middle values of the 1,200 repeats. "Most it could earn" comes from
+one run with the middle value of every guess. It is a ceiling: it assumes the app reaches every left-out
+smartphone owner in India, which no app does. It is after GST and the store's share. It was worked out
+after the run and is not part of the rule.
 
 **The pattern:** in this test, the ideas people would pay most for are crowded, and the one that passes
 has users with little money to spend.
@@ -78,12 +81,14 @@ has users with little money to spend.
 ## How easily these answers tip
 
 Each kind of option (government, Google and AI, small apps, a notebook or helper) got a score from 0 to 3.
-I changed one score by one point and looked at what flipped.
+I changed one score by one point and looked at the answer on demand again. If an idea then passes in 45%
+to 55% of the repeats, I call it a coin toss.
 
-- One point from **one** scorer flips 5 of the 16 answers on demand: Dihaadi Diary, Yojana Khojo, Expiry
-  Yaad, Order Likho and Form Bharo.
-- One point from **both** scorers flips 12 of 16.
-- In 11 of those 12, the score for "a notebook or a helper" is enough to do it.
+- One point from **one** scorer changes 7 of the 16 answers, or makes them a coin toss. Dihaadi Diary is
+  one of them: it drops from 92% to 47%.
+- One point from **both** scorers does that to 13 of the 16. Dihaadi Diary then drops to 4%.
+- In 12 of those 13, the score for "a notebook or a helper" is enough to do it.
+- Only Mandi Bolo and Bharti Alert fail clearly either way. (Shaadi Loop does too, but see [below](#shaadi-loop).)
 
 For Dihaadi Diary, this is how often it passes if a notebook or a helper really serves this many workers well:
 
@@ -122,7 +127,7 @@ could not be opened from here, so check them yourself first.
   [¡Reclamo!](https://nextcity.org/forefront/view/a-new-digital-legal-tool-helps-immigrant-workers-reclaim-their-stolen-wages),
   a tool that helps file the claim. Its makers say it filed over $1 million of claims in six months.
 
-So people may value **getting the money back** more than keeping the record.
+That raises a question for the ten talks: do workers want the record, or help getting the money back?
 
 ## Shaadi Loop
 
@@ -131,7 +136,8 @@ This test cannot judge a story game fairly, for two reasons:
 - The rule only passes apps that save time or money. You asked for a shortcut, convenience and
   productivity, so fun alone never passes.
 - What counts as a rival decides the answer. Counting YouTube and every free game, 84% of the people who
-  want a story or game are already served. Counting only playable Hindi story games, 79% are left out.
+  want a story or game are already served. Counting only playable Hindi story games, 79% would be left
+  out if few such games exist. That is a trial score. Nobody has counted those games.
 
 One thing stays the same both ways: ads would bring back less than ₹1 for every ₹100. The fair test is the
 10-person story test in [step1-concept-and-demand-test.md](step1-concept-and-demand-test.md).
@@ -180,9 +186,12 @@ too many Hindi speakers in the first version. The corrected figure is 63% in tex
 - **Before the first full run:** two guesses were corrected (how sharply people react to price, and how
   much Kaagaz Saathi saves), and the number of Hindi speakers was brought down to match the census.
 - **After it:** no rule, guess or score was changed, and no idea changed from pass to fail or back.
-- **After the outside check:**
+- **After two rounds with the outside reviewer:**
   - An earlier version said internet use was "off by 5 points on average". That described an early step, not
     the finished people. It is now measured on the finished people, and the gap is about 14 points.
-  - The one-point test, the notebook table and the what-ifs were added.
+  - The one-point test, the notebook table and the what-ifs were added. The one-point test first counted only
+    clear flips. It now also counts coin tosses, which raised the counts from 5 and 12 to 7 and 13.
   - The pass marks for the ten talks were rewritten. The old ones would have rejected a good idea about 6 times in 10.
+  - The code now counts an app that only saves money as useful, as the written rule says. Before, it needed
+    to save time too. No result changed.
   - Kerala is now shown as Keralam, its official name since August 2026.

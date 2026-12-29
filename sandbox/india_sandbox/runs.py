@@ -124,37 +124,48 @@ def chance_to_pass(crowd, idea, scores, settings, states_needed, n_runs=1200, se
     table = np.stack([draw(rng, settings["score_means"][str(s)], n_runs) for s in range(4)], 1)
     scorer = rng.integers(0, len(scores), (n_runs, len(OPTIONS)))
     state, weight, access = groups or people_in_need(crowd, idea)
-    total = np.bincount(state, weight)
+    people_by_state = np.zeros((len(crowd.state_names), len(state)))  # how many of each group live where
+    people_by_state[state, np.arange(len(state))] = weight
+    half = people_by_state.sum(axis=1, keepdims=True) / 2
+    picked = np.array(scores)[scorer, np.arange(len(OPTIONS))]
     passed = 0
-    for r in range(n_runs):
-        picked = [scores[scorer[r, o]][o] for o in range(len(OPTIONS))]
-        cover = crowd.cover_by_state(idea["id"], picked, table[r])
+    for mix in np.unique(picked, axis=0):  # runs that use the same four scores are done together
+        cover = crowd.cover_by_state(idea["id"], mix, table[(picked == mix).all(axis=1)].T)
         if offline is not None:
             cover[OPTIONS.index("offline")] = offline
-        open_need = np.bincount(state, weight * left_out(cover[:, state], access))
-        passed += (open_need > total / 2).sum() >= states_needed
-    return passed / n_runs
+        open_need = people_by_state @ left_out(cover[:, state], access[:, :, None])
+        passed += ((open_need > half).sum(axis=0) >= states_needed).sum()
+    return float(passed / n_runs)
 
 
-def what_flips_it(crowd, idea, scores, settings, states_needed, passes_now, n_runs=1200):
-    """Would the answer on gate 4 change if one score were a single point higher or lower?
-    First both scorers are moved together, then one at a time. Returns a list of the changes that
-    flip it. "scorers" is 1 if moving one scorer is enough."""
+COIN_TOSS = (0.45, 0.55)  # too close to call: another random seed can land on the other side
+
+
+def what_tips_it(crowd, idea, scores, settings, states_needed, passes_now, n_runs=4800):
+    """Does the answer on gate 4 survive if one score were a single point different?
+    Returns the changes it does not survive: the answer flips, or becomes a coin toss.
+    "scorers" is 1 if moving one scorer is enough. "passes_in" is the share of runs that pass after
+    that change, and "passes_in_if_both" the share if both scorers move."""
     groups = people_in_need(crowd, idea)
+    # Better options today make it harder to pass, so only one direction can change the answer.
+    step, worst = (1, min) if passes_now else (-1, max)
 
-    def flips(option, step, who):
+    def after(option, who):
         moved = [[min(3, max(0, v + step)) if (k == option and s in who) else v for k, v in enumerate(one)]
                  for s, one in enumerate(scores)]
         if moved == scores:  # already at 0 or 3
-            return False
-        chance = chance_to_pass(crowd, idea, moved, settings, states_needed, n_runs, groups=groups)
-        return (chance > 0.5) != passes_now
+            return None
+        return chance_to_pass(crowd, idea, moved, settings, states_needed, n_runs, groups=groups)
+
+    def tips(chance):
+        return chance is not None and (chance <= COIN_TOSS[1] if passes_now else chance >= COIN_TOSS[0])
 
     everyone = range(len(scores))
     found = []
     for k, option in enumerate(OPTIONS):
-        for step in (-1, 1):
-            if flips(k, step, everyone):
-                alone = any(flips(k, step, [s]) for s in everyone)
-                found.append({"option": option, "step": step, "scorers": 1 if alone else len(scores)})
+        both = after(k, everyone)
+        if tips(both):
+            one = worst((c for c in (after(k, [s]) for s in everyone) if c is not None), default=None)
+            found.append({"option": option, "step": step, "scorers": 1 if tips(one) else len(scores),
+                          "passes_in": round(one if tips(one) else both, 4), "passes_in_if_both": round(both, 4)})
     return found

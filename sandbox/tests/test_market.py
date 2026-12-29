@@ -125,11 +125,17 @@ def test_a_better_notebook_only_makes_it_harder(crowd, ideas, settings):
     assert chance[0] == 1 and chance[-1] == 0
 
 
-def test_one_point_can_flip_an_answer_only_when_it_is_close(crowd, ideas, settings):
-    close = runs.what_flips_it(crowd, ideas["dihaadi_diary"], [[0, 1, 1, 2], [0, 0, 0, 2]], settings, 30, True, 300)
-    assert [(f["option"], f["step"]) for f in close] == [("offline", 1)]
-    clear = runs.what_flips_it(crowd, ideas["job_alerts"], [[1, 2, 3, 1]] * 2, settings, 30, False, 300)
+def test_one_point_can_tip_an_answer_only_when_it_is_close(crowd, ideas, settings):
+    close = runs.what_tips_it(crowd, ideas["dihaadi_diary"], [[0, 1, 1, 2], [0, 0, 0, 2]], settings, 30, True, 300)
+    assert [(t["option"], t["step"]) for t in close] == [("offline", 1)]
+    assert close[0]["passes_in_if_both"] < 0.2 < close[0]["passes_in"] <= 0.55
+    clear = runs.what_tips_it(crowd, ideas["job_alerts"], [[1, 2, 3, 1]] * 2, settings, 30, False, 300)
     assert clear == []
+
+
+def test_a_score_that_cannot_go_lower_is_not_counted(crowd, ideas, settings):
+    nothing = runs.what_tips_it(crowd, ideas["dihaadi_diary"], [[0, 0, 0, 0]] * 2, settings, 30, False, 50)
+    assert nothing == []
 
 
 def test_saving_only_money_counts_as_useful_but_fun_does_not(crowd, ideas, settings):

@@ -6,81 +6,127 @@
  "passed": [
   "dihaadi_diary"
  ],
- "one_point_that_flips_it": {
+ "one_point_that_tips_it": {
   "shaadi_loop": [],
   "kaagaz_saathi": [
    {
     "option": "offline",
     "step": -1,
-    "scorers": 2
+    "scorers": 2,
+    "passes_in": 0.5646,
+    "passes_in_if_both": 0.5646
    }
   ],
   "form_bharo": [
    {
     "option": "offline",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.5596,
+    "passes_in_if_both": 0.7152
    }
   ],
   "yojana_finder": [
    {
     "option": "government",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.6254,
+    "passes_in_if_both": 0.6883
    },
    {
     "option": "big_tech",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.6156,
+    "passes_in_if_both": 0.6746
+   },
+   {
+    "option": "apps",
+    "step": -1,
+    "scorers": 1,
+    "passes_in": 0.4938,
+    "passes_in_if_both": 0.4938
    },
    {
     "option": "offline",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.6317,
+    "passes_in_if_both": 0.6931
    }
   ],
   "opd_token": [
    {
     "option": "government",
     "step": 1,
-    "scorers": 2
+    "scorers": 1,
+    "passes_in": 0.4917,
+    "passes_in_if_both": 0.3892
    },
    {
     "option": "offline",
     "step": 1,
-    "scorers": 2
+    "scorers": 2,
+    "passes_in": 0.4956,
+    "passes_in_if_both": 0.4956
    }
   ],
-  "chitthi_samjho": [],
-  "renewal_reminder": [
+  "chitthi_samjho": [
    {
     "option": "big_tech",
     "step": -1,
-    "scorers": 1
+    "scorers": 2,
+    "passes_in": 0.5015,
+    "passes_in_if_both": 0.5015
+   }
+  ],
+  "renewal_reminder": [
+   {
+    "option": "government",
+    "step": -1,
+    "scorers": 1,
+    "passes_in": 0.4573,
+    "passes_in_if_both": 0.5135
+   },
+   {
+    "option": "big_tech",
+    "step": -1,
+    "scorers": 1,
+    "passes_in": 0.5606,
+    "passes_in_if_both": 0.6229
    },
    {
     "option": "apps",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.5617,
+    "passes_in_if_both": 0.6256
    },
    {
     "option": "offline",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.5863,
+    "passes_in_if_both": 0.6508
    }
   ],
   "aaj_kya_banaun": [
    {
     "option": "offline",
     "step": -1,
-    "scorers": 2
+    "scorers": 2,
+    "passes_in": 0.5567,
+    "passes_in_if_both": 0.5567
    }
   ],
   "home_help_log": [
    {
     "option": "offline",
     "step": -1,
-    "scorers": 2
+    "scorers": 2,
+    "passes_in": 0.7592,
+    "passes_in_if_both": 0.7592
    }
   ],
   "mandi_voice": [],
@@ -89,35 +135,73 @@
    {
     "option": "offline",
     "step": -1,
-    "scorers": 2
+    "scorers": 1,
+    "passes_in": 0.515,
+    "passes_in_if_both": 0.7081
    }
   ],
   "english_coach": [
    {
     "option": "big_tech",
     "step": -1,
-    "scorers": 2
+    "scorers": 2,
+    "passes_in": 0.604,
+    "passes_in_if_both": 0.604
+   },
+   {
+    "option": "apps",
+    "step": -1,
+    "scorers": 2,
+    "passes_in": 0.4821,
+    "passes_in_if_both": 0.4821
+   },
+   {
+    "option": "offline",
+    "step": -1,
+    "scorers": 2,
+    "passes_in": 0.4823,
+    "passes_in_if_both": 0.4823
    }
   ],
   "order_likho": [
    {
+    "option": "big_tech",
+    "step": -1,
+    "scorers": 2,
+    "passes_in": 0.466,
+    "passes_in_if_both": 0.466
+   },
+   {
+    "option": "apps",
+    "step": -1,
+    "scorers": 2,
+    "passes_in": 0.4635,
+    "passes_in_if_both": 0.4635
+   },
+   {
     "option": "offline",
     "step": -1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.7565,
+    "passes_in_if_both": 0.8744
    }
   ],
   "dihaadi_diary": [
    {
     "option": "offline",
     "step": 1,
-    "scorers": 1
+    "scorers": 1,
+    "passes_in": 0.4713,
+    "passes_in_if_both": 0.0354
    }
   ],
   "shagun_khata": [
    {
     "option": "offline",
     "step": -1,
-    "scorers": 2
+    "scorers": 2,
+    "passes_in": 0.8285,
+    "passes_in_if_both": 0.8285
    }
   ]
  },

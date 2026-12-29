@@ -66,7 +66,7 @@ The 640 districts are the ones in the 2011 census. India has more today.
 
 | What | Source | Kind |
 |---|---|---|
-| 84 notes on existing options for the 16 needs | `supply_evidence.csv`. 41 rows have a link. 37 are general knowledge and say so | Mixed |
+| 88 notes on existing options for the 16 needs | `supply_evidence.csv`. 44 rows have a link. 37 are general knowledge and say so | Mixed |
 | Scores of 0 to 3 for those options | `supply_scores.csv`. Two AI judgements: the builder's, and a separate reviewer's that did not see the builder's scores. No person scored them | Judgement |
 | Cost of one install in India | [linkrunner.io](https://linkrunner.io/state-of-mobile-app-growth-india-2026) | Search |
 | Share of installs that become paying users | [revenuecat.com](https://www.revenuecat.com/state-of-subscription-apps-2026/) | Search |

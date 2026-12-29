@@ -326,7 +326,7 @@ let idea = winners[0] || byLeft[0], show = idea.id, place = 0, person = -1;
 place = idea.left_count_by_state.indexOf(Math.max(...idea.left_count_by_state));
 
 /* ---- The finding, written from the data so that it stays true after a new run ---- */
-const N = D.ideas.length, one = i => i.flips.some(f => f[2] === 1);
+const N = D.ideas.length, one = i => i.tips.some(t => t[2] === 1);
 const notebook = winners[0] && D.summary.runs_that_pass_if_a_notebook_serves_this_share[winners[0].id];
 const tipping = notebook && Math.max(0, ...Object.entries(notebook).filter(x => x[1] > .5).map(x => parseInt(x[0])));
 $("title").textContent = winners.length === 0 ? `None of the ${N} app ideas passes all four tests`
@@ -430,16 +430,19 @@ $("people").addEventListener("click", e => {
 
 /* ---- The ideas ---- */
 const OPTION = ["government services", "Google, WhatsApp or AI", "small apps", "a notebook or a helper"];
-const why = i => i.passes ? "Passes all four tests" + (one(i) ? ", but one point flips it" : "")
+const why = i => i.passes ? "Passes all four tests" + (one(i) ? ", but one point could undo it" : "")
   : !i.gates[2] ? `Fails: ${i.partner}` : !i.gates[1] ? "Cannot be judged here: it is for fun" : !i.gates[0] ? "Fails: not legal"
-  : one(i) ? "Close: fails, but one point flips it" : i.flips.length ? "Fails: most people are already served" : "Fails, and no single point changes that";
+  : one(i) ? "Close: fails, but one point could change it" : i.tips.length ? "Fails: most people are already served" : "Fails clearly: most people are already served";
 const solid = i => {
-  if (i.note) return esc(i.note);
-  if (!i.flips.length) return "Fairly solid. No single point, from one scorer or both, changes the answer on demand.";
-  const near = i.flips.filter(f => (f[2] === 1) === one(i)), names = near.map(f => OPTION[f[0]]);
-  return `Not solid. The answer on demand flips if ${one(i) ? "just one scorer" : "both scorers"} had rated ${names.length > 1 ? "any one of these" : names[0]} a point ${near[0][1] > 0 ? "higher" : "lower"}${names.length > 1 ? ": " + names.join("; ") : ""}.`;
+  if (i.note) return `<p>${esc(i.note)}</p>`;
+  const now = `It has more demand than supply in ${i.gate_runs}% of runs, and needs more than 50%.`, enough = i.gates[3];
+  if (!i.tips.length) return `<p>Solid on demand. ${now} No single point, from one scorer or both, brings it close.</p>`;
+  const near = i.tips.filter(t => (t[2] === 1) === one(i)).sort((a, b) => enough ? a[3] - b[3] : b[3] - a[3]);
+  const start = `Not solid. ${now} If ${one(i) ? "just one scorer" : "both scorers"} had given one point ${enough ? "more" : "less"} to`;
+  return near.length === 1 ? `<p>${start} ${OPTION[near[0][0]]}, it would be ${near[0][3]}%.</p>`
+    : `<p>${start} any one of these, it would be:</p><ul class="parts">${near.map(t => `<li>${esc(cap(OPTION[t[0]]))}: <b>${t[3]}%</b></li>`).join("")}</ul>`;
 };
-$("fragile").textContent = `These answers are easy to tip: one point from one scorer flips ${D.ideas.filter(one).length} of the ${N} answers on demand, and one point from both flips ${D.ideas.filter(i => i.flips.length).length}.`;
+$("fragile").textContent = `The answers on demand are easy to tip. One point from one scorer changes ${D.ideas.filter(one).length} of the ${N}, or makes them a coin toss (45% to 55% of runs). One point from both does that to ${D.ideas.filter(i => i.tips.length).length}.`;
 const ideaRow = i => {
   const n = i.people, kinds = D.options.map((o, k) => [o, i.served_by[k], i.scores.builder[k], i.scores.reviewer[k]]).sort((a, b) => b[1] - a[1]);
   const link = x => /^https?:\/\//.test(x) ? `<a href="${esc(x)}">Source</a>` : `<span class="soft">${esc(cap(x))}</span>`;
@@ -451,8 +454,8 @@ const ideaRow = i => {
       <div class="stack100" role="img" aria-label="${parts.map(p => `${p[0]}: ${count(p[1])}`).join(". ")}">${parts.map(p => `<i class="${p[2]}" style="flex:${p[1]}"></i>`).join("")}</div>
       <ul class="parts">${parts.map(p => `<li><i style="${p[2] ? "background:var(--data)" : ""}"></i>${p[0]}: <b>${count(p[1])}</b></li>`).join("")}</ul>
       <p>About ${count(n.would_pay)} of them would pay ${rupee(i.price)} a year. Of the people who install it after an ad, 1 in ${Math.round(100 / i.buyers).toLocaleString("en-IN")} would pay.</p>
-      <h3>How solid is this?</h3><p>${solid(i)}</p>
-      <small>Across the 1,200 runs, ${pct(i.left[0])} to ${pct(i.left[2])} are left out, and ₹100 of ads brings back ${rupee(i.earned[0])} to ${rupee(i.earned[2])} (middle 80% of runs). More people are left out than served in ${i.gate_runs}% of runs.</small>
+      <h3>How solid is this?</h3>${solid(i)}
+      <small>Across the 1,200 runs, ${pct(i.left[0])} to ${pct(i.left[2])} are left out, and ₹100 of ads brings back ${rupee(i.earned[0])} to ${rupee(i.earned[2])} (middle 80% of runs).</small>
       <small>Where the guess comes from: ${esc(i.basis)}</small>
       <small>Rules it has to follow: ${esc(i.must_do.map(k => D.rules.find(r => r.id === k).name).join("; "))}.</small></div>
     <div><h3>Who serves them today</h3>

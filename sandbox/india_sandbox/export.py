@@ -85,8 +85,8 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
             "earned": [round(r[k], 4) for k in ("earned_per_100_low", "earned_per_100", "earned_per_100_high")],
             "price": int(r["price"]), "buyers": round(100 * r["buyers_per_install"], 2),
             "people": {k: int(r[k]) for k in ("need_it", "served_with_phone", "not_served", "would_pay")},
-            "flips": [[market.OPTIONS.index(f["option"]), f["step"], f["scorers"]]
-                      for f in summary["one_point_that_flips_it"][idea["id"]]],
+            "tips": [[market.OPTIONS.index(t["option"]), t["step"], t["scorers"], round(100 * t["passes_in"])]
+                     for t in summary["one_point_that_tips_it"][idea["id"]]],
             "served_by": [int(r[f"served_by_{o}"]) for o in market.OPTIONS],
             "scores": {"builder": two.loc["builder", market.OPTIONS].astype(int).tolist(),
                        "reviewer": two.loc["independent reviewer", market.OPTIONS].astype(int).tolist(),
@@ -115,7 +115,7 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
 
     india = measures(people, crowd.w, np.zeros(len(people), int), 1)
     content = {
-        "summary": {k: v for k, v in summary.items() if k != "one_point_that_flips_it"},
+        "summary": {k: v for k, v in summary.items() if k != "one_point_that_tips_it"},
         "india": {k: float(v[0]) for k, v in india.items()}, "outcomes": market.OUTCOMES,
         "options": ["Government", "Google, WhatsApp, AI", "Small apps", "Offline help or habit"],
         "formats": market.FORMATS, "map": data.load_json("map.json"), "states": state_facts(people, crowd),

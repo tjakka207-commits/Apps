@@ -33,6 +33,7 @@ def main():
     crowd = market.Crowd(people, states)
     test("an install costs only 3 to 15 rupees", crowd,
          settings={**settings, "cost_per_install": {"range": [3, 15]}})
+    # Trial scores from the outside reviewer. Nobody counted how many such games there are.
     test("Shaadi Loop only competes with playable Hindi story games", crowd,
          scores={**scores, "shaadi_loop": [[0, 1, 1, 1]] * 2})
 
