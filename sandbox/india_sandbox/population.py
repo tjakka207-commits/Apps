@@ -35,6 +35,7 @@ TARGETS = {
     "internet_users": 958e6,         # IAMAI-Kantar 2025, all ages
     "short_video_users": 588e6,      # IAMAI-Kantar 2025
     "upi_users": 554.9e6,            # Finance Ministry reply to Parliament, June 2026
+    "hindi_speakers_share": 0.60,    # estimate: 57.1% in the 2011 census (recalled), and rising
     "english_readers_share": 0.13,   # estimate: census 2011 counted 10.6% who know English
     "people_per_household": 4.3,     # estimate
     "households_with_vehicle": 0.58,  # estimate: about half had a two-wheeler in NFHS-5
@@ -357,12 +358,17 @@ def build_people(n_people=1_000_000, seed=2026):
         main_language[who] = rng.choice(t["language"].to_numpy(dtype=object), size=len(who),
                                         p=(t["share"] / t["share"].sum()).to_numpy())
     state_language = states["main_language"].to_numpy(dtype=object)[s_index]
-    hindi_share = states["hindi_reading_share"].to_numpy(dtype=float)[s_index]
-    speaks_state = (main_language == state_language) | coin(.75)
-    speaks_hindi = (main_language == "hindi") | coin(np.where(np.isin(main_language, ["urdu", "punjabi"]),
-                                                              np.maximum(hindi_share, .8), hindi_share))
-    reads_state = literate & speaks_state & coin(.97)
+    # Of people with another mother tongue, how many also know Hindi: my estimate for each state,
+    # moved up or down together so that the country's total matches the target.
+    hindi_share = states["hindi_known_by_others"].to_numpy(dtype=float)[s_index]
+    hindi_first = main_language == "hindi"
+    speaks_hindi = hindi_first | tune(
+        ~hindi_first, logit(np.where(main_language == "urdu", np.maximum(hindi_share, .8), hindi_share)),
+        TARGETS["hindi_speakers_share"] * w.sum() - w[hindi_first].sum())
+    hindi_state = state_language == "hindi"
+    speaks_state = np.where(hindi_state, speaks_hindi, (main_language == state_language) | coin(.7))
     reads_hindi = literate & speaks_hindi & coin(.97)
+    reads_state = np.where(hindi_state, reads_hindi, literate & speaks_state & coin(.97))
     reads_english = tune(literate & (age >= 10),
                          np.array([-9, -2.2, 0, 2.2])[schooling] + .5 * urban,
                          TARGETS["english_readers_share"] * w.sum())

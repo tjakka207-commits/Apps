@@ -1,0 +1,137 @@
+"""Do people react in ways that make sense, and do the rules work?"""
+import re
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from india_sandbox import data, market, policy, runs
+
+SCORES = [1, 1, 1, 2]
+SHARES = [0.01, 0.1, 0.3, 0.6]  # share served at scores 0, 1, 2 and 3
+
+
+# --- The law -----------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("tag", ["real_money_game", "gives_loans", "stores_aadhaar", "gives_medical_advice"])
+def test_banned_ideas_are_blocked(tag):
+    allowed, blocked, _ = policy.check({"tags": [tag]})
+    assert not allowed and blocked
+
+
+def test_an_ordinary_app_is_allowed_but_has_duties(ideas):
+    allowed, blocked, must_do = policy.check(ideas["kaagaz_saathi"])
+    assert allowed and not blocked
+    assert {"privacy", "government_info", "store_payment", "login"} <= {r["id"] for r in must_do}
+
+
+# --- People's choices --------------------------------------------------------------------------
+
+def test_better_supply_leaves_fewer_people_out(crowd):
+    left = [market.left_out(crowd.cover_by_state("x", [0, 0, s, 0], SHARES)[:, crowd.state], crowd.access).mean()
+            for s in range(4)]
+    assert left == sorted(left, reverse=True) and left[0] > left[3]
+
+
+def test_whatsapp_services_help_only_the_states_that_have_them(crowd):
+    cover = crowd.cover_by_state("kaagaz_saathi", [1, 1, 1, 1], SHARES)[0]
+    names = crowd.state_names
+    assert cover[names.index("Andhra Pradesh")] > cover[names.index("Telangana")] > cover[names.index("Bihar")]
+
+
+def test_higher_price_means_fewer_buyers():
+    chances = [market.pay_chance(np.array([150.0]), p, np.array([1.0]), np.array([True]), 0.05, 2)[0]
+               for p in (49, 99, 199, 499)]
+    assert chances == sorted(chances, reverse=True)
+    assert chances[0] <= 0.05
+
+
+def test_decisions_follow_the_profile(crowd, people, ideas, settings):
+    idea = ideas["order_likho"]
+    cover = market.middle_cover(crowd, idea, [SCORES], settings)
+    outcome, served_by = market.decide(crowd, idea, cover, settings, np.random.default_rng(1), 199)
+    owners = (people["work"] == "small business owner").to_numpy()
+    assert (outcome[~owners] == 0).all()                      # only business owners have this need
+    assert people["own_smartphone"].to_numpy()[outcome >= 3].all()
+    assert (served_by[outcome == 1] >= 0).all() and (served_by[outcome != 1] == -1).all()
+    need = crowd.w[outcome > 0].sum() / crowd.w[owners].sum()
+    assert abs(need - market.middle(idea["need_share"])) < 0.02
+
+
+def test_personal_decisions_agree_with_the_repeated_runs(crowd, ideas, settings):
+    """Two separate routes to the same number: one million choices, and the fast formula."""
+    idea = ideas["renewal_reminder"]
+    cover = market.middle_cover(crowd, idea, [SCORES, [2, 1, 1, 1]], settings)
+    outcome, _ = market.decide(crowd, idea, cover, settings, np.random.default_rng(2), 99)
+    phone = crowd.phone & (outcome > 0)
+    by_choice = crowd.w[phone & (outcome != 1)].sum() / crowd.w[phone].sum()
+    who = market.match(crowd.people, idea["who"]) & crowd.phone
+    by_formula = np.average(market.left_out(cover[:, crowd.state], crowd.access)[who], weights=crowd.w[who])
+    assert abs(by_choice - by_formula) < 0.02
+
+
+def test_ads_only_work_on_people_who_understand_them(crowd, ideas, settings):
+    idea = ideas["kaagaz_saathi"]
+    cover = market.middle_cover(crowd, idea, [SCORES], settings)
+    ads = pd.DataFrame(market.try_ads(crowd, idea, cover, settings, 99))
+    assert len(ads) == 12
+    by_format = ads.groupby("format")["understood_by"].first()
+    assert by_format["English text"] < by_format["State-language text"] <= by_format["State-language video"]
+
+
+# --- Repeated runs -----------------------------------------------------------------------------
+
+def test_repeated_runs_are_repeatable_and_sensible(crowd, ideas, settings):
+    some = [ideas["shaadi_loop"], ideas["order_likho"]]
+    scores = {i["id"]: [SCORES, [2, 1, 0, 2]] for i in some}
+    a, _ = runs.repeat(crowd, some, scores, settings, 40, seed=1)
+    b, _ = runs.repeat(crowd, some, scores, settings, 40, seed=1)
+    for key in a:
+        assert np.array_equal(a[key], b[key]), key
+    assert ((a["unserved_share"] > 0) & (a["unserved_share"] <= 1)).all()
+    assert (a["states_passing"] <= 36).all()
+    assert (a["buyers_per_install"] < settings["most_who_ever_pay"]["range"][1]).all()
+
+
+def test_full_supply_leaves_no_state_with_more_demand(crowd, ideas, settings):
+    idea = ideas["job_alerts"]
+    out, _ = runs.repeat(crowd, [idea], {idea["id"]: [[3, 3, 3, 3]]}, settings, 30, seed=1)
+    assert (out["states_passing"] == 0).all()
+    out, _ = runs.repeat(crowd, [idea], {idea["id"]: [[0, 0, 0, 0]]}, settings, 30, seed=1)
+    assert (out["states_passing"] == 36).all()
+
+
+def test_value_of_knowing_finds_the_guess_that_matters():
+    rng = np.random.default_rng(0)
+    decides, noise = rng.uniform(size=(2, 1500))
+    earned = np.stack([decides * 10, 5 + 0 * noise], axis=1)
+    table = runs.value_of_knowing(earned, pd.DataFrame({"decides": decides, "noise": noise}))
+    assert table.iloc[0]["guess"] == "decides" and table.iloc[0]["gain"] > 0.8
+    assert table.set_index("guess").loc["noise", "gain"] < 0.05
+
+
+# --- The files ---------------------------------------------------------------------------------
+
+def test_every_idea_has_ads_evidence_and_two_scorers(ideas):
+    ads = data.load_json("ads.json")["ads"]
+    evidence = pd.read_csv(data.DATA / "supply_evidence.csv")
+    scores = pd.read_csv(data.DATA / "supply_scores.csv")
+    assert set(ads) == set(ideas) == set(evidence["concept"]) == set(scores["concept"])
+    assert scores[market.OPTIONS].isin([0, 1, 2, 3]).all().all()
+    assert (scores.groupby("concept")["scorer"].nunique() == 2).all()
+    for messages in ads.values():
+        assert {m["angle"] for m in messages} == {"time", "money", "ease"}
+        assert all(re.search("[\u0900-\u097F]", m["hi"]) for m in messages)
+
+
+def test_ads_make_no_false_promises():
+    banned = ["guarantee", "100%", "official app", "government app", "free money", "sure shot", "गारंटी"]
+    for messages in data.load_json("ads.json")["ads"].values():
+        for m in messages:
+            assert not [b for b in banned if b in (m["en"] + m["hi"]).lower()]
+
+
+def test_low_guess_is_never_above_high_guess(ideas, settings):
+    pairs = [i[k] for i in ideas.values() for k in ("need_share", "uses_per_year", "hours_saved", "rupees_per_use")]
+    pairs += [v["range"] for v in settings.values() if isinstance(v, dict) and "range" in v]
+    assert all(low <= high for low, high in pairs)

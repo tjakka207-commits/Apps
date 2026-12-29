@@ -37,6 +37,8 @@ def compare(people):
         ("UPI users (crore)", w[people["upi"]].sum() / 1e7, 55.49, "tuned", "Finance Ministry, June 2026"),
         ("Rural share of internet users (%)", share(~urban, net), 57.0, "fair test", "IAMAI-Kantar 2025"),
         ("Used the internet, age 15+ (%)", share(net, adult), 70.0, "fair test", "CMS:T Jan-Mar 2025"),
+        ("Can speak Hindi (%)", share(people["speaks_hindi"].to_numpy(), everyone), 60.0, "tuned",
+         "estimate: 57.1% in the 2011 census (recalled) and rising"),
         ("Village spending per person (Rs a month, 2023-24 prices)",
          np.average(people["monthly_spend"][~urban], weights=w[~urban]) / 1.12, 4122, "fair test",
          "HCES 2023-24 (state rows partly recalled)"),
