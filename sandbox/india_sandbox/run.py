@@ -12,7 +12,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from . import checks, data, market, policy, population, runs
+from . import checks, data, export, market, policy, population, runs
 
 STATES_NEEDED = 30
 
@@ -25,11 +25,16 @@ def load_scores():
 
 def language_reach(people):
     """How many smartphone owners an app reaches as you add languages, in text and by voice."""
-    p = people[people["own_smartphone"] & (people["age"] >= 18)]
+    skills = ["literate", "reads_english", "reads_hindi", "speaks_hindi", "reads_state_language",
+              "speaks_state_language"]
+    # People with the same languages and reading skills are counted together, which is exact and quick.
+    p = people.loc[people["own_smartphone"] & (people["age"] >= 18),
+                   ["main_language", "state", *skills, "stands_for"]]
+    p = p.groupby(["main_language", "state", *skills], observed=True)["stands_for"].sum().reset_index()
     w = p["stands_for"].to_numpy()
     own = p["main_language"].astype(str).to_numpy()
-    state_language = p["state"].map(data.states().set_index("state")["main_language"]).astype(str).to_numpy()
-    options = [x for x in pd.unique(np.concatenate([own, state_language])) if x not in ("other", "english", "hindi")]
+    state_language = p["state"].astype(str).map(data.states().set_index("state")["main_language"]).to_numpy(str)
+    options = sorted((set(own) | set(state_language)) - {"other", "english", "hindi"})
 
     def reached(language, voice):
         if language == "english":
@@ -41,22 +46,20 @@ def language_reach(people):
             hit |= (p["speaks_hindi"] if voice else p["reads_hindi"]).to_numpy()
         return hit
 
-    rows = []
-    text, voice = reached("english", False), reached("english", True)
-    chosen = ["english"]
-    rows.append(("English only", text, voice))
-    text, voice = text | reached("hindi", False), voice | reached("hindi", True)
-    chosen.append("hindi")
-    rows.append(("+ Hindi", text, voice))
-    for _ in range(8):
-        gains = {x: w[reached(x, True) & ~voice].sum() for x in options if x not in chosen}
-        best = max(gains, key=gains.get)
+    rows, chosen = [], []
+    text = voice = np.zeros(len(p), bool)
+    for step in range(10):
+        if step < 2:
+            best = ["english", "hindi"][step]
+        else:  # then always the language that adds the most people
+            best = max((x for x in options if x not in chosen),
+                       key=lambda x: w[reached(x, True) & ~voice].sum())
         chosen.append(best)
         text, voice = text | reached(best, False), voice | reached(best, True)
-        rows.append((f"+ {best.capitalize()}", text, voice))
-    return pd.DataFrame([{"languages": name, "text_reach_percent": round(100 * w[t].sum() / w.sum(), 1),
-                          "voice_reach_percent": round(100 * w[v].sum() / w.sum(), 1)}
-                         for name, t, v in rows])
+        rows.append({"languages": "English only" if step == 0 else f"+ {best.capitalize()}",
+                     "text_reach_percent": round(100 * w[text].sum() / w.sum(), 1),
+                     "voice_reach_percent": round(100 * w[voice].sum() / w.sum(), 1)})
+    return pd.DataFrame(rows)
 
 
 def spread(values):
@@ -124,11 +127,22 @@ def main():
         outcome, served_by = market.decide(crowd, idea, cover, settings, rng, price)
         decisions[idea["id"]] = (outcome, served_by)
         counts = np.bincount(crowd.state * 6 + outcome, crowd.w, 36 * 6).reshape(36, 6)
+        served_by_counts = np.bincount(served_by[outcome == 1], crowd.w[outcome == 1], 4)
+        for option, number in zip(market.OPTIONS, served_by_counts):
+            verdict.loc[j, f"served_by_{option}"] = round(number)
+        # The gate looks at smartphone owners who have the need. Chances are used here, not single
+        # yes/no choices, so that small states are not left to luck.
+        owners = market.match(people, idea["who"]) & crowd.phone
+        alone = market.left_out(cover[:, crowd.state[owners]], crowd.access[:, owners])
+        left = np.bincount(crowd.state[owners], crowd.w[owners] * alone, 36)
+        phone_served = np.bincount(crowd.state[owners], crowd.w[owners] * (1 - alone), 36)
         for s, name in enumerate(crowd.state_names):
             c = counts[s]
+            served = phone_served[s]
             by_state.append({"state": name, "idea": idea["id"], "need_it": round(c[1:].sum()),
                              "already_served": round(c[1]), "no_smartphone": round(c[2]),
-                             "not_served": round(c[3:].sum()), "would_pay": round(c[5])})
+                             "not_served": round(c[3:].sum()), "would_pay": round(c[5]),
+                             "left_out_percent": round(100 * left[s] / max(left[s] + served, 1e-9), 1)})
         ads += market.try_ads(crowd, idea, cover, settings, price)
     by_state = pd.DataFrame(by_state)
     by_state.to_csv(out_dir / "by_state.csv", index=False)
@@ -140,9 +154,9 @@ def main():
     ads["earned_per_100"] = 100 * ads["earned_per_install"] / ads["cost_per_install"]
     ads.round(4).to_csv(out_dir / "ads.csv", index=False)
 
-    allowed = verdict["passes_first_three"].to_numpy()
-    knowing = runs.value_of_knowing(out["earned_per_100"][:, allowed], guesses)
-    knowing.round(4).to_csv(out_dir / "what_to_test_first.csv", index=False)
+    runs.swings(out, guesses, ideas).round(3).to_csv(out_dir / "what_matters_most.csv", index=False)
+    stress = {idea["id"]: runs.stress_test(crowd, idea, scores[idea["id"]], settings, STATES_NEEDED, args.runs)
+              for idea, passed in zip(ideas, verdict["passes_all"]) if passed}
     languages = language_reach(people)
     languages.to_csv(out_dir / "languages.csv", index=False)
 
@@ -151,9 +165,8 @@ def main():
     verdict = verdict.merge(national, left_on="idea", right_index=True)
     verdict.to_csv(out_dir / "ideas.csv", index=False)
 
-    # A few people from every state, with what each one decided about every idea.
-    pick = np.concatenate([rng.choice(np.flatnonzero(crowd.state == s), 12, replace=False)
-                           for s in range(len(states))])
+    # Twelve people from every state, with what each one decided about every idea.
+    pick = export.pick_people(people, crowd.state, len(states), rng)
     sample = people.iloc[pick].copy()
     for idea in ideas:
         outcome, served_by = (x[pick] for x in decisions[idea["id"]])
@@ -162,10 +175,16 @@ def main():
             for o, b in zip(outcome, served_by)]
     sample.round(2).to_csv(out_dir / "sample_people.csv", index=False)
 
+    summary = {"people": args.people, "runs": args.runs, "seed": args.seed,
+               "average_state_error_points": round(checks.average_state_error(people), 1),
+               "passed": verdict.loc[verdict["passes_all"], "idea"].tolist(),
+               "stress_test_share_of_runs_still_passing": stress,
+               "runs_where_any_idea_earns_back_its_ads":
+                   round(float((out["earned_per_100"] >= 100).any(axis=1).mean()), 4)}
     with open(out_dir / "summary.json", "w", encoding="utf-8") as f:
-        json.dump({"people": args.people, "runs": args.runs, "seed": args.seed,
-                   "average_state_error_points": round(checks.average_state_error(people), 1),
-                   "passed": verdict.loc[verdict["passes_all"], "idea"].tolist()}, f, indent=1)
+        json.dump(summary, f, indent=1)
+    export.write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_table, languages,
+                 summary, settings)
 
     show = verdict.sort_values("earned_per_100", ascending=False)
     print(f"\nfinished in {time.time() - start:.0f}s\n")

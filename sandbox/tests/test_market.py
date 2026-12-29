@@ -101,13 +101,22 @@ def test_full_supply_leaves_no_state_with_more_demand(crowd, ideas, settings):
     assert (out["states_passing"] == 36).all()
 
 
-def test_value_of_knowing_finds_the_guess_that_matters():
+def test_swings_find_the_guess_that_matters():
     rng = np.random.default_rng(0)
-    decides, noise = rng.uniform(size=(2, 1500))
-    earned = np.stack([decides * 10, 5 + 0 * noise], axis=1)
-    table = runs.value_of_knowing(earned, pd.DataFrame({"decides": decides, "noise": noise}))
-    assert table.iloc[0]["guess"] == "decides" and table.iloc[0]["gain"] > 0.8
-    assert table.set_index("guess").loc["noise", "gain"] < 0.05
+    decides, noise = rng.uniform(1, 10, size=(2, 1500))
+    out = {"earned_per_100": decides[:, None]}
+    table = runs.swings(out, pd.DataFrame({"x: decides": decides, "all: noise": noise}), [{"id": "x"}])
+    assert table.iloc[0]["guess"] == "decides" and table.iloc[0]["swing"] > 3
+    assert table.iloc[1]["swing"] < 1.2
+
+
+def test_stress_test_only_makes_it_harder(crowd, ideas, settings):
+    idea, scores = ideas["dihaadi_diary"], [[0, 1, 1, 2]]
+    out, _ = runs.repeat(crowd, [idea], {idea["id"]: scores}, settings, 200, seed=21)
+    before = (out["states_passing"][:, 0] >= 30).mean()
+    after = runs.stress_test(crowd, idea, scores, settings, 30, n_runs=200)
+    assert all(share <= before + 0.05 for share in after.values())
+    assert after["offline"] < before - 0.3
 
 
 # --- The files ---------------------------------------------------------------------------------

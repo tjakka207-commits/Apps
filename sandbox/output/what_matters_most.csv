@@ -1,0 +1,225 @@
+idea,guess,earned_if_low,earned_if_high,swing
+aaj_kya_banaun,cost_per_install,8.963,2.651,3.381
+aaj_kya_banaun,most_who_ever_pay,2.838,8.663,3.053
+aaj_kya_banaun,rupees_per_use,2.605,7.185,2.758
+aaj_kya_banaun,need_share,3.282,7.167,2.184
+aaj_kya_banaun,curious_clicks,6.806,3.255,2.091
+aaj_kya_banaun,uses_per_year,3.767,6.334,1.682
+aaj_kya_banaun,share served at score 3,5.893,3.765,1.565
+aaj_kya_banaun,share served at score 2,5.502,4.211,1.307
+aaj_kya_banaun,hours_saved,4.188,5.366,1.281
+aaj_kya_banaun,time_people_pay_for,4.506,5.181,1.15
+aaj_kya_banaun,ad_aim,4.512,5.117,1.134
+aaj_kya_banaun,price_pickiness,5.172,4.57,1.132
+aaj_kya_banaun,share served at score 0,4.625,5.041,1.09
+aaj_kya_banaun,share served at score 1,4.507,4.751,1.054
+chitthi_samjho,rupees_per_use,0.557,2.38,4.272
+chitthi_samjho,cost_per_install,2.45,0.835,2.936
+chitthi_samjho,most_who_ever_pay,0.887,2.321,2.616
+chitthi_samjho,uses_per_year,0.846,1.976,2.337
+chitthi_samjho,curious_clicks,1.877,0.967,1.94
+chitthi_samjho,need_share,1.012,1.898,1.875
+chitthi_samjho,hours_saved,1.085,1.517,1.398
+chitthi_samjho,price_pickiness,1.6,1.177,1.359
+chitthi_samjho,time_people_pay_for,1.129,1.502,1.33
+chitthi_samjho,ad_aim,1.156,1.515,1.31
+chitthi_samjho,share served at score 2,1.516,1.173,1.292
+chitthi_samjho,share served at score 3,1.42,1.255,1.132
+chitthi_samjho,share served at score 1,1.291,1.236,1.045
+chitthi_samjho,share served at score 0,1.415,1.366,1.036
+dihaadi_diary,cost_per_install,2.932,0.868,3.377
+dihaadi_diary,most_who_ever_pay,0.917,2.804,3.059
+dihaadi_diary,rupees_per_use,1.02,2.705,2.651
+dihaadi_diary,curious_clicks,2.301,1.105,2.083
+dihaadi_diary,need_share,1.122,2.196,1.957
+dihaadi_diary,uses_per_year,1.193,2.072,1.736
+dihaadi_diary,ad_aim,1.189,2.004,1.685
+dihaadi_diary,hours_saved,1.691,1.531,1.105
+dihaadi_diary,time_people_pay_for,1.746,1.582,1.104
+dihaadi_diary,share served at score 2,1.744,1.59,1.096
+dihaadi_diary,share served at score 1,1.537,1.647,1.071
+dihaadi_diary,price_pickiness,1.708,1.61,1.061
+dihaadi_diary,share served at score 3,1.704,1.695,1.006
+dihaadi_diary,share served at score 0,1.613,1.615,1.001
+elder_care,cost_per_install,8.489,2.846,2.983
+elder_care,most_who_ever_pay,2.803,8.222,2.933
+elder_care,rupees_per_use,2.721,6.189,2.274
+elder_care,need_share,3.221,6.614,2.053
+elder_care,curious_clicks,6.248,3.304,1.891
+elder_care,uses_per_year,3.444,5.738,1.666
+elder_care,hours_saved,4.065,5.18,1.274
+elder_care,share served at score 3,5.348,4.265,1.254
+elder_care,price_pickiness,4.961,4.542,1.092
+elder_care,ad_aim,4.407,4.805,1.09
+elder_care,share served at score 2,4.896,4.535,1.08
+elder_care,share served at score 0,4.63,4.949,1.069
+elder_care,share served at score 1,4.439,4.717,1.063
+elder_care,time_people_pay_for,4.627,4.676,1.011
+english_coach,cost_per_install,17.477,6.021,2.903
+english_coach,rupees_per_use,5.511,15.845,2.875
+english_coach,most_who_ever_pay,5.942,16.362,2.754
+english_coach,curious_clicks,14.816,6.783,2.184
+english_coach,uses_per_year,7.204,13.111,1.82
+english_coach,need_share,7.934,13.564,1.709
+english_coach,share served at score 2,11.53,8.045,1.433
+english_coach,share served at score 1,10.703,8.273,1.294
+english_coach,ad_aim,8.337,10.23,1.227
+english_coach,share served at score 0,9.076,10.277,1.132
+english_coach,price_pickiness,10.441,9.646,1.082
+english_coach,time_people_pay_for,9.899,9.195,1.077
+english_coach,share served at score 3,9.731,9.581,1.016
+english_coach,hours_saved,9.755,9.755,1.0
+form_bharo,most_who_ever_pay,1.501,4.515,3.007
+form_bharo,cost_per_install,4.387,1.579,2.778
+form_bharo,curious_clicks,3.466,1.684,2.058
+form_bharo,uses_per_year,1.619,3.251,2.008
+form_bharo,rupees_per_use,1.777,3.131,1.761
+form_bharo,need_share,2.093,3.027,1.446
+form_bharo,share served at score 3,2.995,2.384,1.256
+form_bharo,ad_aim,2.222,2.634,1.185
+form_bharo,share served at score 1,2.589,2.251,1.15
+form_bharo,time_people_pay_for,2.36,2.606,1.104
+form_bharo,share served at score 2,2.688,2.568,1.047
+form_bharo,hours_saved,2.541,2.622,1.032
+form_bharo,price_pickiness,2.615,2.537,1.031
+form_bharo,share served at score 0,2.542,2.491,1.021
+home_help_log,rupees_per_use,0.295,1.474,5.004
+home_help_log,cost_per_install,1.174,0.384,3.056
+home_help_log,most_who_ever_pay,0.413,1.148,2.78
+home_help_log,curious_clicks,0.994,0.451,2.205
+home_help_log,need_share,0.512,0.803,1.569
+home_help_log,ad_aim,0.526,0.797,1.517
+home_help_log,share served at score 3,0.739,0.515,1.435
+home_help_log,price_pickiness,0.709,0.568,1.249
+home_help_log,hours_saved,0.585,0.725,1.238
+home_help_log,uses_per_year,0.603,0.724,1.2
+home_help_log,share served at score 2,0.62,0.666,1.074
+home_help_log,share served at score 1,0.678,0.648,1.046
+home_help_log,time_people_pay_for,0.658,0.673,1.022
+home_help_log,share served at score 0,0.678,0.692,1.021
+job_alerts,cost_per_install,1.878,0.548,3.429
+job_alerts,most_who_ever_pay,0.578,1.783,3.086
+job_alerts,uses_per_year,0.496,1.504,3.032
+job_alerts,rupees_per_use,0.692,1.252,1.808
+job_alerts,hours_saved,0.694,1.226,1.766
+job_alerts,curious_clicks,1.164,0.675,1.725
+job_alerts,need_share,0.675,1.164,1.724
+job_alerts,time_people_pay_for,0.76,1.076,1.415
+job_alerts,share served at score 3,1.058,0.805,1.314
+job_alerts,price_pickiness,0.997,0.854,1.168
+job_alerts,share served at score 0,0.876,0.959,1.095
+job_alerts,ad_aim,0.855,0.934,1.092
+job_alerts,share served at score 1,0.891,0.819,1.087
+job_alerts,share served at score 2,0.913,0.851,1.072
+kaagaz_saathi,cost_per_install,7.128,2.128,3.349
+kaagaz_saathi,most_who_ever_pay,2.252,6.515,2.892
+kaagaz_saathi,uses_per_year,2.3,5.649,2.456
+kaagaz_saathi,curious_clicks,5.785,2.405,2.405
+kaagaz_saathi,rupees_per_use,2.662,5.308,1.994
+kaagaz_saathi,hours_saved,2.933,4.988,1.701
+kaagaz_saathi,need_share,3.016,4.695,1.557
+kaagaz_saathi,share served at score 2,4.548,3.255,1.397
+kaagaz_saathi,time_people_pay_for,3.29,4.281,1.301
+kaagaz_saathi,price_pickiness,4.154,3.53,1.177
+kaagaz_saathi,ad_aim,3.479,3.997,1.149
+kaagaz_saathi,share served at score 0,3.964,3.847,1.03
+kaagaz_saathi,share served at score 1,3.668,3.572,1.027
+kaagaz_saathi,share served at score 3,3.952,3.888,1.017
+mandi_voice,cost_per_install,4.806,1.498,3.209
+mandi_voice,most_who_ever_pay,1.466,4.555,3.106
+mandi_voice,rupees_per_use,1.461,4.311,2.95
+mandi_voice,uses_per_year,1.6,4.045,2.528
+mandi_voice,curious_clicks,3.745,1.729,2.166
+mandi_voice,need_share,2.284,3.35,1.467
+mandi_voice,share served at score 2,3.225,2.218,1.454
+mandi_voice,ad_aim,2.178,3.056,1.403
+mandi_voice,share served at score 3,2.958,2.343,1.262
+mandi_voice,hours_saved,2.331,2.91,1.248
+mandi_voice,time_people_pay_for,2.329,2.858,1.227
+mandi_voice,price_pickiness,2.954,2.533,1.166
+mandi_voice,share served at score 1,2.873,2.535,1.133
+mandi_voice,share served at score 0,2.658,2.809,1.057
+opd_token,most_who_ever_pay,1.047,3.34,3.189
+opd_token,cost_per_install,3.344,1.171,2.855
+opd_token,uses_per_year,1.136,3.241,2.853
+opd_token,rupees_per_use,1.06,2.983,2.815
+opd_token,curious_clicks,2.843,1.258,2.26
+opd_token,need_share,1.439,2.291,1.593
+opd_token,time_people_pay_for,1.473,2.224,1.51
+opd_token,hours_saved,1.567,2.14,1.366
+opd_token,share served at score 1,2.01,1.526,1.317
+opd_token,price_pickiness,1.956,1.737,1.126
+opd_token,share served at score 0,1.897,1.719,1.103
+opd_token,ad_aim,1.715,1.827,1.065
+opd_token,share served at score 2,1.919,1.815,1.057
+opd_token,share served at score 3,1.928,1.897,1.016
+order_likho,cost_per_install,8.81,2.916,3.021
+order_likho,most_who_ever_pay,3.163,8.463,2.676
+order_likho,curious_clicks,7.192,3.526,2.04
+order_likho,need_share,4.016,6.572,1.637
+order_likho,ad_aim,3.906,6.35,1.626
+order_likho,rupees_per_use,4.436,5.69,1.283
+order_likho,share served at score 3,5.735,4.476,1.281
+order_likho,uses_per_year,4.507,5.755,1.277
+order_likho,hours_saved,4.924,5.565,1.13
+order_likho,share served at score 1,5.213,4.745,1.099
+order_likho,price_pickiness,5.275,4.837,1.091
+order_likho,time_people_pay_for,5.073,4.825,1.051
+order_likho,share served at score 2,5.224,5.104,1.024
+order_likho,share served at score 0,4.863,4.851,1.002
+renewal_reminder,rupees_per_use,1.237,8.232,6.655
+renewal_reminder,most_who_ever_pay,2.082,6.78,3.256
+renewal_reminder,cost_per_install,6.678,2.072,3.224
+renewal_reminder,curious_clicks,5.005,2.624,1.908
+renewal_reminder,ad_aim,2.635,4.602,1.747
+renewal_reminder,uses_per_year,2.732,4.571,1.673
+renewal_reminder,need_share,3.032,4.324,1.426
+renewal_reminder,price_pickiness,4.156,3.043,1.366
+renewal_reminder,share served at score 2,3.961,3.217,1.231
+renewal_reminder,share served at score 1,3.744,3.316,1.129
+renewal_reminder,hours_saved,3.4,3.831,1.127
+renewal_reminder,share served at score 0,3.468,3.796,1.095
+renewal_reminder,time_people_pay_for,3.641,3.711,1.019
+renewal_reminder,share served at score 3,3.918,3.962,1.011
+shaadi_loop,cost_per_install,0.131,0.038,3.453
+shaadi_loop,most_who_ever_pay,0.045,0.133,2.958
+shaadi_loop,rupees_per_use,0.042,0.113,2.703
+shaadi_loop,need_share,0.05,0.127,2.533
+shaadi_loop,curious_clicks,0.11,0.045,2.431
+shaadi_loop,uses_per_year,0.047,0.11,2.341
+shaadi_loop,share served at score 3,0.112,0.051,2.193
+shaadi_loop,price_pickiness,0.085,0.063,1.348
+shaadi_loop,share served at score 2,0.074,0.088,1.19
+shaadi_loop,time_people_pay_for,0.08,0.069,1.157
+shaadi_loop,share served at score 0,0.072,0.078,1.086
+shaadi_loop,share served at score 1,0.07,0.075,1.07
+shaadi_loop,ad_aim,0.075,0.08,1.067
+shaadi_loop,hours_saved,0.076,0.076,1.0
+shagun_khata,rupees_per_use,0.251,1.023,4.083
+shagun_khata,cost_per_install,1.139,0.334,3.412
+shagun_khata,most_who_ever_pay,0.348,1.168,3.356
+shagun_khata,uses_per_year,0.379,0.928,2.45
+shagun_khata,curious_clicks,0.859,0.383,2.244
+shagun_khata,need_share,0.405,0.778,1.919
+shagun_khata,share served at score 3,0.712,0.471,1.513
+shagun_khata,hours_saved,0.538,0.744,1.383
+shagun_khata,ad_aim,0.52,0.632,1.214
+shagun_khata,price_pickiness,0.649,0.547,1.187
+shagun_khata,time_people_pay_for,0.549,0.635,1.156
+shagun_khata,share served at score 2,0.611,0.665,1.088
+shagun_khata,share served at score 1,0.617,0.593,1.041
+shagun_khata,share served at score 0,0.6,0.61,1.016
+yojana_finder,cost_per_install,7.059,2.188,3.227
+yojana_finder,most_who_ever_pay,2.311,6.393,2.767
+yojana_finder,rupees_per_use,2.193,5.995,2.734
+yojana_finder,curious_clicks,5.231,2.624,1.993
+yojana_finder,need_share,2.899,4.892,1.688
+yojana_finder,share served at score 2,4.781,3.191,1.498
+yojana_finder,uses_per_year,2.884,4.297,1.49
+yojana_finder,ad_aim,3.277,4.206,1.283
+yojana_finder,share served at score 1,4.139,3.349,1.236
+yojana_finder,price_pickiness,4.101,3.448,1.189
+yojana_finder,share served at score 0,3.464,4.037,1.165
+yojana_finder,hours_saved,3.686,4.226,1.147
+yojana_finder,time_people_pay_for,3.687,3.795,1.029
+yojana_finder,share served at score 3,3.907,3.952,1.012

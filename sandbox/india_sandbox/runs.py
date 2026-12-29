@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from .market import best_price, draw, keep_from, left_out, match, middle_cover, pay_chance
+from .market import OPTIONS, best_price, draw, keep_from, left_out, match, middle_cover, pay_chance
 
 SAMPLE = 4000  # people per idea used to work out how many pay; sums over everyone are exact
 
@@ -93,23 +93,30 @@ def repeat(crowd, ideas, scores, settings, n_runs=1200, seed=11):
     return out, pd.DataFrame(guesses)
 
 
-def value_of_knowing(earned, guesses, bins=12, seed=3):
-    """How much better the choice of idea would be, on average, if one guess became known.
-
-    Splits the runs into groups by that guess, picks the best idea inside each group, and compares
-    with picking one idea for all runs. A shuffled copy shows how much of the gain is just noise,
-    and that part is taken off."""
-    rng = np.random.default_rng(seed)
-    now = earned.mean(axis=0).max()
-
-    def gain(order):
-        parts = np.array_split(order, bins)
-        return sum(earned[p].mean(axis=0).max() * len(p) for p in parts) / len(order) - now
-
+def swings(out, guesses, ideas):
+    """How far each idea's earnings move between the lowest and the highest third of each guess.
+    The guess with the biggest swing is the one worth checking in real life first."""
     rows = []
-    for name in guesses.columns:
-        noise = np.mean([gain(rng.permutation(len(guesses))) for _ in range(20)])
-        rows.append((name, max(0.0, gain(np.argsort(guesses[name].to_numpy())) - noise)))
-    table = pd.DataFrame(rows, columns=["guess", "gain"]).sort_values("gain", ascending=False)
-    table["gain_percent"] = 100 * table["gain"] / now
-    return table.reset_index(drop=True)
+    for j, idea in enumerate(ideas):
+        earned = out["earned_per_100"][:, j]
+        for name in guesses.columns:
+            owner, guess = name.split(": ")
+            if owner in ("all", idea["id"]):
+                x = guesses[name].to_numpy()
+                low, high = np.quantile(x, [1 / 3, 2 / 3])
+                rows.append((idea["id"], guess, np.median(earned[x <= low]), np.median(earned[x >= high])))
+    table = pd.DataFrame(rows, columns=["idea", "guess", "earned_if_low", "earned_if_high"])
+    ends = table[["earned_if_low", "earned_if_high"]]
+    table["swing"] = ends.max(axis=1) / ends.min(axis=1).clip(lower=1e-9)
+    return table.sort_values(["idea", "swing"], ascending=[True, False]).reset_index(drop=True)
+
+
+def stress_test(crowd, idea, scores, settings, states_needed, n_runs=1200, seed=21):
+    """Would the idea still have more demand than supply if one kind of existing option were a
+    step better than both scorers think? Returns the share of runs that still pass."""
+    result = {}
+    for o, option in enumerate(OPTIONS):
+        harder = [[min(3, v + 1) if k == o else v for k, v in enumerate(one)] for one in scores]
+        out, _ = repeat(crowd, [idea], {idea["id"]: harder}, settings, n_runs, seed)
+        result[option] = float((out["states_passing"][:, 0] >= states_needed).mean())
+    return result

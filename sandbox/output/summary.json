@@ -1,0 +1,18 @@
+{
+ "people": 1000000,
+ "runs": 1200,
+ "seed": 2026,
+ "average_state_error_points": 5.2,
+ "passed": [
+  "dihaadi_diary"
+ ],
+ "stress_test_share_of_runs_still_passing": {
+  "dihaadi_diary": {
+   "government": 0.785,
+   "big_tech": 0.6283333333333333,
+   "apps": 0.6308333333333334,
+   "offline": 0.03833333333333333
+  }
+ },
+ "runs_where_any_idea_earns_back_its_ads": 0.0075
+}
