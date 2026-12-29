@@ -1,0 +1,233 @@
+state,language,share
+Andaman and Nicobar Islands,bengali,0.2849
+Andaman and Nicobar Islands,hindi,0.1929
+Andaman and Nicobar Islands,tamil,0.152
+Andaman and Nicobar Islands,telugu,0.1324
+Andaman and Nicobar Islands,nicobarese,0.076
+Andaman and Nicobar Islands,malayalam,0.0722
+Andaman and Nicobar Islands,kurukh/oraon,0.0396
+Andaman and Nicobar Islands,other,0.0393
+Andaman and Nicobar Islands,kharia,0.0107
+Andhra Pradesh,telugu,0.8938
+Andhra Pradesh,urdu,0.0657
+Andhra Pradesh,other,0.0289
+Andhra Pradesh,tamil,0.0116
+Arunachal Pradesh,nyishi,0.286
+Arunachal Pradesh,adi,0.1735
+Arunachal Pradesh,other,0.123
+Arunachal Pradesh,bengali,0.0727
+Arunachal Pradesh,hindi,0.071
+Arunachal Pradesh,nepali,0.0689
+Arunachal Pradesh,bhotia,0.0451
+Arunachal Pradesh,wancho,0.0422
+Arunachal Pradesh,assamese,0.039
+Arunachal Pradesh,mishmi,0.0304
+Arunachal Pradesh,tangsa,0.0264
+Arunachal Pradesh,nocte,0.0219
+Assam,assamese,0.4838
+Assam,bengali,0.2892
+Assam,hindi,0.0673
+Assam,other,0.059
+Assam,bodo,0.0454
+Assam,miri/mishing,0.0198
+Assam,nepali,0.0191
+Assam,karbi/mikir,0.0164
+Bihar,hindi,0.7752
+Bihar,maithili,0.1255
+Bihar,urdu,0.0842
+Bihar,other,0.0151
+Chandigarh,hindi,0.736
+Chandigarh,punjabi,0.2203
+Chandigarh,other,0.0337
+Chandigarh,urdu,0.01
+Chhattisgarh,hindi,0.836
+Chhattisgarh,other,0.092
+Chhattisgarh,gondi,0.04
+Chhattisgarh,odia,0.032
+Dadra and Nagar Haveli and Daman and Diu,gujarati,0.3364
+Dadra and Nagar Haveli and Daman and Diu,hindi,0.3036
+Dadra and Nagar Haveli and Daman and Diu,bhili,0.2191
+Dadra and Nagar Haveli and Daman and Diu,marathi,0.0598
+Dadra and Nagar Haveli and Daman and Diu,other,0.0382
+Dadra and Nagar Haveli and Daman and Diu,odia,0.0151
+Dadra and Nagar Haveli and Daman and Diu,bengali,0.0142
+Dadra and Nagar Haveli and Daman and Diu,konkani,0.0135
+Delhi,hindi,0.8492
+Delhi,punjabi,0.052
+Delhi,urdu,0.0517
+Delhi,other,0.0343
+Delhi,bengali,0.0129
+Goa,konkani,0.6611
+Goa,marathi,0.1089
+Goa,hindi,0.1029
+Goa,other,0.0523
+Goa,kannada,0.0466
+Goa,urdu,0.0283
+Gujarat,gujarati,0.8597
+Gujarat,hindi,0.0706
+Gujarat,other,0.0213
+Gujarat,sindhi,0.0196
+Gujarat,marathi,0.0152
+Gujarat,bhili,0.0137
+Haryana,hindi,0.8805
+Haryana,punjabi,0.0947
+Haryana,urdu,0.0148
+Haryana,other,0.01
+Himachal Pradesh,hindi,0.8588
+Himachal Pradesh,punjabi,0.0896
+Himachal Pradesh,other,0.0265
+Himachal Pradesh,nepali,0.013
+Himachal Pradesh,kinnauri,0.012
+Jammu and Kashmir,kashmiri,0.5327
+Jammu and Kashmir,hindi,0.2083
+Jammu and Kashmir,dogri,0.2004
+Jammu and Kashmir,other,0.0411
+Jammu and Kashmir,punjabi,0.0175
+Jharkhand,hindi,0.6195
+Jharkhand,santali,0.0991
+Jharkhand,bengali,0.0974
+Jharkhand,urdu,0.0596
+Jharkhand,ho,0.0301
+Jharkhand,kurukh/oraon,0.0289
+Jharkhand,mundari,0.0286
+Jharkhand,other,0.0207
+Jharkhand,odia,0.0161
+Karnataka,kannada,0.6654
+Karnataka,urdu,0.1083
+Karnataka,telugu,0.0584
+Karnataka,tamil,0.0345
+Karnataka,marathi,0.0338
+Karnataka,hindi,0.033
+Karnataka,tulu,0.0261
+Karnataka,other,0.0149
+Karnataka,konkani,0.0129
+Karnataka,malayalam,0.0127
+Kerala,malayalam,0.9703
+Kerala,tamil,0.015
+Kerala,other,0.0147
+Ladakh,ladakhi,0.7
+Ladakh,other,0.2
+Ladakh,hindi,0.1
+Lakshadweep,malayalam,0.8417
+Lakshadweep,other,0.1583
+Madhya Pradesh,hindi,0.8857
+Madhya Pradesh,bhili,0.0494
+Madhya Pradesh,other,0.0193
+Madhya Pradesh,marathi,0.017
+Madhya Pradesh,gondi,0.016
+Madhya Pradesh,urdu,0.0126
+Maharashtra,marathi,0.6893
+Maharashtra,hindi,0.1289
+Maharashtra,urdu,0.0671
+Maharashtra,other,0.0475
+Maharashtra,gujarati,0.0211
+Maharashtra,bhili,0.02
+Maharashtra,khandeshi,0.0144
+Maharashtra,telugu,0.0118
+Manipur,manipuri,0.533
+Manipur,mao,0.0786
+Manipur,thado,0.0784
+Manipur,other,0.0726
+Manipur,tangkhul,0.0641
+Manipur,kabui,0.0384
+Manipur,nepali,0.0223
+Manipur,paite,0.0193
+Manipur,hmar,0.0172
+Manipur,liangmei,0.0159
+Manipur,vaiphei,0.014
+Manipur,kuki,0.0132
+Manipur,maram,0.0112
+Manipur,hindi,0.0111
+Manipur,bengali,0.0107
+Meghalaya,khasi,0.4659
+Meghalaya,garo,0.3156
+Meghalaya,other,0.0871
+Meghalaya,bengali,0.0784
+Meghalaya,hindi,0.0212
+Meghalaya,nepali,0.0184
+Meghalaya,assamese,0.0134
+Mizoram,mizo,0.7316
+Mizoram,bengali,0.0983
+Mizoram,other,0.0394
+Mizoram,lakher,0.0382
+Mizoram,tripuri,0.0297
+Mizoram,pawi,0.0261
+Mizoram,paite,0.0202
+Mizoram,hmar,0.0164
+Nagaland,other,0.1986
+Nagaland,konyak,0.1234
+Nagaland,ao,0.1168
+Nagaland,lotha,0.0897
+Nagaland,angami,0.0768
+Nagaland,chakru/chokri,0.046
+Nagaland,sangtam,0.0383
+Nagaland,bengali,0.0378
+Nagaland,yimchungre,0.0375
+Nagaland,chang,0.0332
+Nagaland,hindi,0.0318
+Nagaland,khiemnungan,0.0313
+Nagaland,rengma,0.0311
+Nagaland,zeliang,0.0305
+Nagaland,phom,0.0271
+Nagaland,nepali,0.022
+Nagaland,khezha,0.0173
+Nagaland,pochury,0.0108
+Odisha,odia,0.827
+Odisha,other,0.0567
+Odisha,hindi,0.0295
+Odisha,kui,0.0224
+Odisha,santali,0.0206
+Odisha,urdu,0.016
+Odisha,telugu,0.0159
+Odisha,bengali,0.012
+Puducherry,tamil,0.8822
+Puducherry,telugu,0.0596
+Puducherry,malayalam,0.0384
+Puducherry,other,0.0198
+Punjab,punjabi,0.8982
+Punjab,hindi,0.0935
+Punjab,other,0.0083
+Rajasthan,hindi,0.8939
+Rajasthan,bhili,0.0524
+Rajasthan,punjabi,0.0332
+Rajasthan,other,0.0205
+Sikkim,nepali,0.626
+Sikkim,hindi,0.0796
+Sikkim,bhotia,0.0686
+Sikkim,limbu,0.0634
+Sikkim,lepcha,0.0627
+Sikkim,other,0.0344
+Sikkim,sherpa,0.0224
+Sikkim,tamang,0.0192
+Sikkim,rai,0.0122
+Sikkim,bengali,0.0114
+Tamil Nadu,tamil,0.8837
+Tamil Nadu,telugu,0.0587
+Tamil Nadu,kannada,0.0178
+Tamil Nadu,urdu,0.0175
+Tamil Nadu,other,0.0122
+Tamil Nadu,malayalam,0.0101
+Telangana,telugu,0.7537
+Telangana,urdu,0.1211
+Telangana,hindi,0.0765
+Telangana,other,0.031
+Telangana,marathi,0.0176
+Tripura,bengali,0.6573
+Tripura,tripuri,0.2588
+Tripura,other,0.0628
+Tripura,hindi,0.0211
+Uttar Pradesh,hindi,0.9408
+Uttar Pradesh,urdu,0.0542
+Uttar Pradesh,other,0.0051
+Uttarakhand,hindi,0.8915
+Uttarakhand,urdu,0.0422
+Uttarakhand,punjabi,0.0261
+Uttarakhand,bengali,0.015
+Uttarakhand,other,0.0147
+Uttarakhand,nepali,0.0105
+West Bengal,bengali,0.8622
+West Bengal,hindi,0.0696
+West Bengal,santali,0.0266
+West Bengal,urdu,0.0182
+West Bengal,nepali,0.0127
+West Bengal,other,0.0107

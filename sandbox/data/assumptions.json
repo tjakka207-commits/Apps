@@ -1,0 +1,16 @@
+{
+  "note": "Guesses that apply to every idea in the same way. Change a number here and run again to see what moves. Where the high end is 4 or more times the low end, the run spreads its tries evenly by ratio, so 10 to 40 has its middle at 20.",
+  "score_means": {
+    "plain": "Of 100 people who have the need and can use this kind of option, how many does it already serve well?",
+    "0": [0.0, 0.03], "1": [0.03, 0.20], "2": [0.20, 0.45], "3": [0.45, 0.75]
+  },
+  "time_people_pay_for": {"range": [0.1, 0.5], "plain": "How much of the value of saved time people act on when they decide to pay", "basis": "my judgement"},
+  "most_who_ever_pay": {"range": [0.015, 0.08], "plain": "Even when an app is worth far more than its price, only this share of people pay", "basis": "RevenueCat 2026: 1.4% of downloads in India and South-East Asia become paying users by day 35"},
+  "price_pickiness": {"range": [1.0, 2.0], "plain": "How sharply people drop off as the price goes up", "basis": "my judgement"},
+  "cost_per_install": {"range": [10, 60], "plain": "Rupees of ads for one install of an average idea", "basis": "Linkrunner 2026: middle half of Indian apps pay Rs 8 to 40. A first-time advertiser usually pays more."},
+  "ad_aim": {"range": [1.5, 4.0], "plain": "How much better than chance the ad platform finds the right people", "basis": "my judgement"},
+  "curious_clicks": {"range": [0.05, 0.30], "plain": "People without the need who install anyway, compared with people who have it", "basis": "my judgement"},
+  "prices": [49, 99, 199, 499],
+  "gst": 0.18,
+  "store_share": 0.15
+}

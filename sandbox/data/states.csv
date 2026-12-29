@@ -1,0 +1,37 @@
+code,state,kind,capital,government,legislative_council,official_languages,main_language,service_portal,portal_seen_in_search,pop_2026,pop_note,mpce_rural,mpce_urban,mpce_note,hindi_reading_share,whatsapp_services_level,nfhs6_women_internet
+AN,Andaman and Nicobar Islands,UT,Sri Vijaya Puram,Lieutenant Governor (no assembly),no,Hindi; English,hindi,e-District A&N,no,407000,estimate: census 2011 x 1.07,8068,10453,recalled,0.70,0,
+AP,Andhra Pradesh,State,Amaravati,Governor + elected Chief Minister,yes,Telugu; Urdu,telugu,Mana Mitra (WhatsApp) / MeeSeva,yes,53700000,projection,5327,7182,search,0.10,3,
+AR,Arunachal Pradesh,State,Itanagar,Governor + elected Chief Minister,no,English,hindi,e-District Arunachal,no,1604000,projection,5995,9832,recalled,0.70,0,
+AS,Assam,State,Dispur,Governor + elected Chief Minister,no,Assamese; Bengali; Bodo,assamese,Sewa Setu,no,36717000,projection,3793,6794,search,0.30,0,53.5
+BR,Bihar,State,Patna,Governor + elected Chief Minister,yes,Hindi; Urdu,hindi,RTPS / ServicePlus Bihar,yes,132270000,projection,3670,5080,search,0.95,0,58.4
+CH,Chandigarh,UT,Chandigarh,Administrator (no assembly),no,English,hindi,e-Sampark,no,1267000,projection,8857,13425,recalled,0.95,0,83.9
+CG,Chhattisgarh,State,Raipur (Nava Raipur),Governor + elected Chief Minister,no,Hindi; Chhattisgarhi,hindi,e-District Chhattisgarh,no,31211000,projection,2739,4927,search,0.95,0,
+DH,Dadra and Nagar Haveli and Daman and Diu,UT,Daman,Administrator (no assembly),no,Gujarati; Hindi; Marathi; English,gujarati,e-District DNHDD,no,1540000,one secondary page only,4311,6837,recalled,0.70,0,
+DL,Delhi,UT,New Delhi,Lieutenant Governor + elected Chief Minister,no,Hindi; English; Punjabi; Urdu,hindi,e-District Delhi,yes,22500000,projection,7400,8534,recalled,0.95,0,
+GA,Goa,State,Panaji,Governor + elected Chief Minister,no,Konkani; Marathi,konkani,Goa Online,no,1599000,projection,8048,9726,recalled,0.60,0,94.0
+GJ,Gujarat,State,Gandhinagar,Governor + elected Chief Minister,no,Gujarati; Hindi,gujarati,Digital Gujarat,yes,74100000,projection,4116,7175,search,0.70,1,
+HR,Haryana,State,Chandigarh,Governor + elected Chief Minister,no,Hindi; Punjabi,hindi,SARAL Haryana,no,31299000,projection,5377,8427,search,0.95,0,
+HP,Himachal Pradesh,State,Shimla,Governor + elected Chief Minister,no,Hindi; Sanskrit,hindi,Himachal e-District,no,7579000,projection,5825,9223,recalled,0.95,0,
+JK,Jammu and Kashmir,UT,Srinagar / Jammu,Lieutenant Governor + elected Chief Minister,no,Kashmiri; Dogri; Urdu; Hindi; English,kashmiri,JK e-Services,no,13896000,projection,4774,6327,recalled,0.50,0,
+JH,Jharkhand,State,Ranchi,Governor + elected Chief Minister,no,Hindi,hindi,JharSewa,no,40958000,projection,2946,5393,search,0.90,0,
+KA,Karnataka,State,Bengaluru,Governor + elected Chief Minister,yes,Kannada,kannada,Seva Sindhu / Nadakacheri,no,68962000,projection,4903,8076,search,0.20,0,
+KL,Kerala,State,Thiruvananthapuram,Governor + elected Chief Minister,no,Malayalam; English,malayalam,e-District Kerala,no,36207000,projection,6611,7783,search,0.25,0,87.3
+LA,Ladakh,UT,Leh / Kargil,Lieutenant Governor (no assembly),no,English; Hindi; Urdu; Bhoti; Purgi,ladakhi,ServicePlus Ladakh,no,305000,projection,5010,7533,recalled,0.60,0,
+LD,Lakshadweep,UT,Kavaratti,Administrator (no assembly),no,Malayalam; English,malayalam,e-District Lakshadweep,no,69000,estimate: census 2011 x 1.07,6350,6377,recalled,0.25,0,
+MP,Madhya Pradesh,State,Bhopal,Governor + elected Chief Minister,no,Hindi,hindi,MP e-District,no,89670000,projection,3441,5538,recalled,0.95,0,
+MH,Maharashtra,State,Mumbai,Governor + elected Chief Minister,yes,Marathi,marathi,Aaple Sarkar,yes,129310000,projection,4145,7363,search,0.70,0,
+MN,Manipur,State,Imphal,Governor + elected Chief Minister,no,Manipuri; English,manipuri,e-District Manipur,no,3311000,projection,4531,5945,recalled,0.25,0,
+ML,Meghalaya,State,Shillong,Governor + elected Chief Minister,no,English; Khasi; Garo,khasi,e-District Meghalaya,no,3440000,projection,3852,7839,recalled,0.20,0,
+MZ,Mizoram,State,Aizawl,Governor + elected Chief Minister,no,Mizo; English,mizo,e-District Mizoram,no,1272000,projection,5963,8701,recalled,0.15,0,82.5
+NL,Nagaland,State,Kohima,Governor + elected Chief Minister,no,English,nagamese,e-District Nagaland,no,2294000,projection,5155,8022,recalled,0.20,0,
+OD,Odisha,State,Bhubaneswar,Governor + elected Chief Minister,no,Odia,odia,e-District Odisha,yes,47147000,projection,3357,5825,recalled,0.25,0,51.8
+PY,Puducherry,UT,Puducherry,Lieutenant Governor + elected Chief Minister,no,Tamil; English; Malayalam; Telugu,tamil,e-District Puducherry,yes,1757000,projection,7598,8637,recalled,0.05,0,
+PB,Punjab,State,Chandigarh,Governor + elected Chief Minister,no,Punjabi,punjabi,Connect Punjab,no,31318000,projection,5817,7359,search,0.65,0,
+RJ,Rajasthan,State,Jaipur,Governor + elected Chief Minister,no,Hindi,hindi,e-Mitra,yes,83640000,projection,4510,6574,recalled,0.95,0,
+SK,Sikkim,State,Gangtok,Governor + elected Chief Minister,no,English; Nepali; Sikkimese; Lepcha,nepali,Sikkim e-Services,no,708000,projection,9377,13927,search,0.50,0,90.3
+TN,Tamil Nadu,State,Chennai,Governor + elected Chief Minister,no,Tamil,tamil,TN e-Sevai,yes,77550000,projection,5701,8165,search,0.03,0,
+TS,Telangana,State,Hyderabad,Governor + elected Chief Minister,yes,Telugu; Urdu,telugu,MeeSeva (also on WhatsApp),yes,38636000,projection,5435,8978,search,0.30,2,
+TR,Tripura,State,Agartala,Governor + elected Chief Minister,no,Bengali; Kokborok; English,bengali,e-District Tripura,no,4260000,projection,6259,8034,recalled,0.20,0,48.8
+UP,Uttar Pradesh,State,Lucknow,Governor + elected Chief Minister,yes,Hindi; Urdu,hindi,e-District UP,yes,242860000,projection,3481,5395,recalled,0.95,0,70.0
+UK,Uttarakhand,State,Dehradun,Governor + elected Chief Minister,no,Hindi; Sanskrit,hindi,Apuni Sarkar,yes,11993000,projection,5003,7486,recalled,0.95,0,
+WB,West Bengal,State,Kolkata,Governor + elected Chief Minister,no,Bengali; English,bengali,e-District West Bengal,no,100520000,projection,3620,5775,recalled,0.20,0,

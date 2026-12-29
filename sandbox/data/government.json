@@ -1,0 +1,29 @@
+{
+  "note": "How India is governed, as a structure. Written from general knowledge, not looked up line by line. No office-holder is named, because names change after every election.",
+  "union": {
+    "head_of_state": "President of India",
+    "head_of_government": "Prime Minister, with the Council of Ministers",
+    "parliament": {"Lok Sabha (elected house)": 543, "Rajya Sabha (states' house)": 245},
+    "courts": "Supreme Court, 25 High Courts, then district courts",
+    "handles": ["defence", "railways", "income tax and customs", "currency and banking (through RBI)", "telecom and internet", "Aadhaar, passport, PAN"]
+  },
+  "state": {
+    "states": 28,
+    "union_territories": 8,
+    "head": "Governor (Lieutenant Governor or Administrator in a union territory)",
+    "runs_the_state": "Chief Minister, chosen by the elected Legislative Assembly",
+    "union_territories_with_an_assembly": ["Delhi", "Jammu and Kashmir", "Puducherry"],
+    "states_with_a_second_house": ["Andhra Pradesh", "Bihar", "Karnataka", "Maharashtra", "Telangana", "Uttar Pradesh"],
+    "handles": ["police", "land and property records", "state roads", "hospitals", "income, caste, domicile and residence certificates", "ration cards"]
+  },
+  "district": {
+    "head": "District Collector (also called District Magistrate or Deputy Commissioner)",
+    "below": "Tehsil, taluk or block offices, where most certificates are checked and signed",
+    "in_this_sandbox": "640 districts as they were in the 2011 census. India has more today because many were split."
+  },
+  "local": {
+    "villages": "Gram panchayat, led by an elected Sarpanch or Pradhan",
+    "towns": "Municipality or municipal corporation, led by an elected council",
+    "handles": ["birth and death certificates", "water", "streets", "house tax"]
+  }
+}

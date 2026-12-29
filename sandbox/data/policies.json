@@ -1,0 +1,36 @@
+{
+  "note": "Rules an app in India has to follow, in plain words. This is a checklist for planning, not legal advice. 'checked' says how sure this project is: 'search' means a search result supported it, 'recalled' means general knowledge that still needs checking.",
+  "rules": [
+    {"id": "real_money_gaming", "name": "Online Gaming Act, 2025", "from": "Union government", "applies_to": "real_money_game", "effect": "blocked",
+     "plain": "Games played for money are banned. Story games and other games without betting are fine.", "checked": "search", "status": "Rules in force from 1 May 2026. Court cases against it are still open."},
+    {"id": "aadhaar", "name": "Aadhaar Act", "from": "Union government", "applies_to": "stores_aadhaar", "effect": "blocked",
+     "plain": "A private app may not collect or store people's Aadhaar numbers without permission from UIDAI. Send people to DigiLocker instead.", "checked": "recalled", "status": "In force"},
+    {"id": "lending", "name": "RBI digital lending rules", "from": "RBI", "applies_to": "gives_loans", "effect": "blocked",
+     "plain": "Only a bank or licensed lender may lend. An app can only work for one, under its rules.", "checked": "recalled", "status": "In force"},
+    {"id": "medical", "name": "Telemedicine Practice Guidelines, 2020", "from": "Union government", "applies_to": "gives_medical_advice", "effect": "blocked",
+     "plain": "Only a registered doctor may diagnose or prescribe. An app may remind, record and connect.", "checked": "recalled", "status": "In force"},
+    {"id": "sms_reading", "name": "Google Play rule on SMS and call logs", "from": "Google", "applies_to": "reads_sms", "effect": "blocked",
+     "plain": "Most apps may not read a person's SMS or call history.", "checked": "recalled", "status": "In force"},
+
+    {"id": "privacy", "name": "Digital Personal Data Protection Act, 2023 and Rules, 2025", "from": "Union government", "applies_to": "keeps_personal_data", "effect": "must_do",
+     "plain": "Ask clearly before taking data, say why, take only what you need, and delete it when asked.", "checked": "search", "status": "Rules notified 13 November 2025. Most duties start after 18 months, around May 2027."},
+    {"id": "children", "name": "Data protection rules for under-18s", "from": "Union government", "applies_to": "used_by_under_18", "effect": "must_do",
+     "plain": "Get a parent's verified consent before taking a child's data. No tracking or targeted ads for children.", "checked": "search", "status": "Same start date as the privacy rules"},
+    {"id": "government_info", "name": "Google Play rule on government information", "from": "Google", "applies_to": "shows_government_info", "effect": "must_do",
+     "plain": "Say clearly that you are not the government, link to the official source, and fill in the government-apps declaration.", "checked": "search", "status": "In force"},
+    {"id": "autofill_sites", "name": "Terms of each exam or job website", "from": "Each website", "applies_to": "fills_other_websites", "effect": "must_do",
+     "plain": "Do not press submit for the person or get past a captcha. Fill the boxes and let them check and submit.", "checked": "recalled", "status": "Different for each site"},
+    {"id": "store_payment", "name": "Google Play and Apple payment rules", "from": "Google and Apple", "applies_to": "sells_inside_app", "effect": "must_do",
+     "plain": "Digital features must be sold through Google Play billing (UPI works there) and Apple in-app purchase. The store keeps about 15% from small developers.", "checked": "search", "status": "In force"},
+    {"id": "autopay", "name": "RBI rules for repeat payments", "from": "RBI", "applies_to": "subscription", "effect": "must_do",
+     "plain": "Tell the person before each automatic payment and make stopping easy. The store handles most of this for you.", "checked": "recalled", "status": "In force"},
+    {"id": "login", "name": "Apple rules on sign-in and accounts", "from": "Apple", "applies_to": "has_login", "effect": "must_do",
+     "plain": "If you offer Google sign-in on iPhone, also offer Sign in with Apple or a similar private option. People must be able to delete their account inside the app.", "checked": "recalled", "status": "In force"},
+    {"id": "fair_selling", "name": "Consumer Protection Act and dark-pattern guidelines, 2023", "from": "Union government", "applies_to": "sells_inside_app", "effect": "must_do",
+     "plain": "Show the full price early. No fake countdowns, no hidden charges, no trick that makes leaving hard.", "checked": "recalled", "status": "In force"},
+    {"id": "user_posts", "name": "IT Rules, 2021", "from": "Union government", "applies_to": "people_post_content", "effect": "must_do",
+     "plain": "Name a grievance officer and remove illegal posts in time.", "checked": "recalled", "status": "In force"},
+    {"id": "gst", "name": "GST", "from": "Union and state governments", "applies_to": "sells_inside_app", "effect": "must_do",
+     "plain": "18% GST is part of the price people pay for a digital service. Ask an accountant when you need to register.", "checked": "recalled", "status": "In force"}
+  ]
+}

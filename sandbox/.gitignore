@@ -1,0 +1,7 @@
+# Raw downloads are large and can be fetched again (see data/SOURCES.md).
+data/raw/
+# The full 1,000,000-person file is rebuilt by the code in about a minute.
+output/people_full.*
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,69 @@
+{
+  "note": "Three ad messages for each idea, in English and Hindi. The Hindi needs a check by a native speaker before it is used. Each message is tried in four formats: English text, Hindi text, text in the state's own language, and a short spoken video in the state's own language.",
+  "ads": {
+    "shaadi_loop": [
+      {"angle": "ease", "en": "Tina's sister gets married today. Again. And again. Can you break the loop?", "hi": "आज टीना की बहन की शादी है। फिर से। और फिर से। क्या आप यह चक्कर तोड़ पाएंगे?"},
+      {"angle": "money", "en": "Episode 1 is free. Play the wedding mystery everyone in the family has a theory about.", "hi": "पहला एपिसोड मुफ़्त। शादी का वह राज़, जिस पर घर में सबकी अपनी राय है।"},
+      {"angle": "time", "en": "20 minutes on the bus? Finish one full story.", "hi": "बस में 20 मिनट हैं? एक पूरी कहानी खेल लीजिए।"}],
+    "kaagaz_saathi": [
+      {"angle": "ease", "en": "Sent back for one missing paper? See the full list before you leave home.", "hi": "एक कागज़ कम था, इसलिए लौटा दिया? घर से निकलने से पहले पूरी सूची देखिए।"},
+      {"angle": "money", "en": "Know the official fee before you pay an agent.", "hi": "एजेंट को पैसे देने से पहले सरकारी फीस जान लीजिए।"},
+      {"angle": "time", "en": "Income certificate in one visit, not three. Ask by voice.", "hi": "आय प्रमाण पत्र: तीन चक्कर नहीं, एक ही बार में। बोलकर पूछिए।"}],
+    "form_bharo": [
+      {"angle": "ease", "en": "Photo 20 KB, signature 10 KB? We fix the size. You check and submit.", "hi": "फोटो 20 KB, साइन 10 KB? साइज़ हम ठीक करेंगे। आप जाँचकर सबमिट कीजिए।"},
+      {"angle": "money", "en": "Stop paying a café for every form. Fill it on your phone.", "hi": "हर फॉर्म के लिए कैफ़े को पैसे क्यों? अपने फोन पर भरिए।"},
+      {"angle": "time", "en": "Type your details once. Use them in every form.", "hi": "अपनी जानकारी एक बार भरिए। हर फॉर्म में काम आएगी।"}],
+    "yojana_finder": [
+      {"angle": "ease", "en": "Ten easy questions. One list of schemes your family can apply for.", "hi": "दस आसान सवाल। एक सूची, जिसमें आपके परिवार की योजनाएँ हों।"},
+      {"angle": "money", "en": "Is your family missing a scheme it can get? Check today.", "hi": "क्या आपका परिवार किसी योजना से छूट रहा है? आज ही देखिए।"},
+      {"angle": "time", "en": "No more going from office to office to ask. Check on your phone.", "hi": "पूछने के लिए दफ़्तर-दफ़्तर मत घूमिए। फोन पर देखिए।"}],
+    "opd_token": [
+      {"angle": "ease", "en": "Your number comes on your phone. Wait at home, not in the queue.", "hi": "नंबर फोन पर आएगा। लाइन में नहीं, घर पर इंतज़ार कीजिए।"},
+      {"angle": "money", "en": "Do not lose a day's pay to a hospital queue.", "hi": "अस्पताल की लाइन में एक दिन की कमाई मत गँवाइए।"},
+      {"angle": "time", "en": "Three hours in the OPD line? Come when it is your turn.", "hi": "OPD की लाइन में तीन घंटे? अपनी बारी पर आइए।"}],
+    "chitthi_samjho": [
+      {"angle": "ease", "en": "Got a letter you cannot understand? Take a photo and listen.", "hi": "चिट्ठी समझ नहीं आ रही? फोटो खींचिए और सुनिए।"},
+      {"angle": "money", "en": "Know what the bank's letter says before the late fee does.", "hi": "जुर्माना लगने से पहले जानिए, बैंक की चिट्ठी में क्या लिखा है।"},
+      {"angle": "time", "en": "Two pages of legal words. One minute to understand.", "hi": "दो पन्ने की कानूनी भाषा। एक मिनट में समझिए।"}],
+    "renewal_reminder": [
+      {"angle": "ease", "en": "One photo of each paper. We remind you before it expires.", "hi": "हर कागज़ की एक फोटो। खत्म होने से पहले हम याद दिलाएंगे।"},
+      {"angle": "money", "en": "Pollution certificate expired? A reminder costs less than the fine.", "hi": "PUC खत्म? याद दिलाना जुर्माने से सस्ता है।"},
+      {"angle": "time", "en": "Licence, insurance, PUC: all the dates in one place.", "hi": "लाइसेंस, बीमा, PUC: सारी तारीखें एक जगह।"}],
+    "aaj_kya_banaun": [
+      {"angle": "ease", "en": "Aloo, dal and two tomatoes? Here is tonight's dinner.", "hi": "आलू, दाल और दो टमाटर? आज रात का खाना तय।"},
+      {"angle": "money", "en": "Cook what is already at home. Waste less, spend less.", "hi": "जो घर में है, वही बनाइए। कम बर्बादी, कम खर्च।"},
+      {"angle": "time", "en": "The daily question, answered in ten seconds.", "hi": "रोज़ का सवाल, दस सेकंड में जवाब।"}],
+    "home_help_log": [
+      {"angle": "ease", "en": "Tap once when she is off. The month's pay is ready on the 30th.", "hi": "छुट्टी हो तो एक टैप। महीने का हिसाब तैयार।"},
+      {"angle": "money", "en": "Advances, days off, bonus: pay the right amount every month.", "hi": "एडवांस, छुट्टी, बोनस: हर महीने सही हिसाब।"},
+      {"angle": "time", "en": "No more counting crosses on the calendar.", "hi": "कैलेंडर पर निशान गिनना बंद।"}],
+    "mandi_voice": [
+      {"angle": "ease", "en": "Say your crop's name. Hear today's price near you.", "hi": "फसल का नाम बोलिए। पास की मंडी का आज का भाव सुनिए।"},
+      {"angle": "money", "en": "Know the price before the trader tells you one.", "hi": "व्यापारी के बताने से पहले भाव जानिए।"},
+      {"angle": "time", "en": "Compare three mandis without leaving the farm.", "hi": "खेत से ही तीन मंडियों का भाव देखिए।"}],
+    "job_alerts": [
+      {"angle": "ease", "en": "Tell us your age and class. See only the jobs you can apply for.", "hi": "उम्र और पढ़ाई बताइए। सिर्फ़ वही नौकरियाँ देखिए, जिनके लिए आप योग्य हैं।"},
+      {"angle": "money", "en": "Do not pay a form fee for a job you cannot get.", "hi": "जिस नौकरी के लिए योग्य नहीं, उसकी फीस मत भरिए।"},
+      {"angle": "time", "en": "Never miss a last date again.", "hi": "अब कोई आखिरी तारीख नहीं छूटेगी।"}],
+    "elder_care": [
+      {"angle": "ease", "en": "You are in Pune, they are in Patna. One list the whole family can see.", "hi": "आप पुणे में, माँ-पापा पटना में। एक सूची, जो पूरा परिवार देख सके।"},
+      {"angle": "money", "en": "Do not pay twice for the same test. Keep all the reports together.", "hi": "एक ही जाँच के दो बार पैसे मत दीजिए। सारी रिपोर्ट एक जगह रखिए।"},
+      {"angle": "time", "en": "Medicines about to finish? You will know three days before.", "hi": "दवा खत्म होने वाली है? तीन दिन पहले पता चलेगा।"}],
+    "english_coach": [
+      {"angle": "ease", "en": "Practise 'Tell me about yourself' until it feels easy.", "hi": "\"Tell me about yourself\" का अभ्यास कीजिए, जब तक आसान न लगे।"},
+      {"angle": "money", "en": "Speaking practice every day for less than one class.", "hi": "हर दिन बोलने का अभ्यास, एक क्लास से भी कम खर्च में।"},
+      {"angle": "time", "en": "Ten minutes a day before your next interview.", "hi": "अगले इंटरव्यू से पहले, रोज़ दस मिनट।"}],
+    "order_likho": [
+      {"angle": "ease", "en": "Forward the voice note. Get a clean order list.", "hi": "वॉइस नोट भेजिए। साफ़ ऑर्डर लिस्ट पाइए।"},
+      {"angle": "money", "en": "One missed item is one unhappy customer. Miss nothing.", "hi": "एक सामान छूटा, तो ग्राहक नाराज़। अब कुछ नहीं छूटेगा।"},
+      {"angle": "time", "en": "Twenty voice notes, one packing list, one minute.", "hi": "बीस वॉइस नोट, एक पैकिंग लिस्ट, एक मिनट।"}],
+    "dihaadi_diary": [
+      {"angle": "ease", "en": "Worked today? Say yes. Your record is saved.", "hi": "आज काम किया? हाँ बोलिए। हिसाब दर्ज हो गया।"},
+      {"angle": "money", "en": "26 days worked, 22 days paid? Keep your own proof.", "hi": "26 दिन काम, 22 दिन के पैसे? अपना सबूत खुद रखिए।"},
+      {"angle": "time", "en": "The whole month's wages on one screen.", "hi": "पूरे महीने की मज़दूरी एक ही जगह।"}],
+    "shagun_khata": [
+      {"angle": "ease", "en": "Sharma ji gave ₹1,100 in 2019. Never guess again.", "hi": "शर्मा जी ने 2019 में ₹1,100 दिए थे। अब अंदाज़ा मत लगाइए।"},
+      {"angle": "money", "en": "Give back the right amount. Not too little, not too much.", "hi": "सही शगुन दीजिए। न कम, न ज़्यादा।"},
+      {"angle": "time", "en": "Find any name from the wedding notebook in two seconds.", "hi": "शादी की कॉपी से कोई भी नाम दो सेकंड में ढूँढिए।"}]
+  }
+}

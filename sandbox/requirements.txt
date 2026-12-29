@@ -1,0 +1,8 @@
+# To run the sandbox
+numpy>=2.0
+pandas>=2.2
+pytest>=8.0
+# Only to rebuild the input tables with tools/build_inputs.py
+pyarrow>=17
+pyshp>=2.3
+shapely>=2.0

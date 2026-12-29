@@ -1,0 +1,72 @@
+concept,option_type,option,what_was_found,source
+shaadi_loop,big tech or AI,"YouTube, Instagram Reels",58.8 crore people in India watch short videos. Free.,IAMAI-Kantar 2025 (search result)
+shaadi_loop,dedicated app,"Mobile games, OTT, audio and written story apps","Large free market (Ludo King, Pratilipi, Kuku FM and similar).","general knowledge, not looked up in this project"
+shaadi_loop,dedicated app,Indian wedding games,"The ones found were dress-up and make-up games. No Hindi time-loop story game was found, but the app stores were not searched directly.",https://www.youtube.com/watch?v=vK53k6spXzc
+shaadi_loop,offline or by hand,"TV serials, films, friends",Everyday habit across India.,"general knowledge, not looked up in this project"
+kaagaz_saathi,government,State service portals,"Every state has one (for example Aaple Sarkar, e-Mitra, RTPS Bihar). Mostly forms and status, little guidance.",https://www.citizennest.com/guide/maharashtra-income-certificate-apply-online
+kaagaz_saathi,government,UMANG,"11.66 crore registered users, 798 crore transactions. Complaint pages list login, OTP and crash problems.",https://newsable.asianetnews.com/business/umang-platform-registers-11-66-crore-users-798-crore-transactions-articleshow-edlwgbu
+kaagaz_saathi,government,"Mana Mitra (Andhra Pradesh, on WhatsApp)","1,126 services on WhatsApp. One state only.",https://organiser.org/2025/01/30/275846/bharat/andhra-pradesh-govt-unveils-mana-mitra-a-new-era-of-governance-via-whatsapp/
+kaagaz_saathi,government,MeeSeva on WhatsApp (Telangana),More than 170 services. One state only.,https://www.newsonair.gov.in/telangana-govt-launches-meeseva-on-whatsapp-for-people-to-access-govt-to-citizen-services
+kaagaz_saathi,government,Gujarat and Meta agreement,"May 2026, about 20 services planned on WhatsApp.","search result, May 2026"
+kaagaz_saathi,big tech or AI,"ChatGPT, Gemini, Google Search",ChatGPT about 18 crore and Gemini about 11.8 crore monthly users in India (January 2026). They answer general questions; accuracy on local paperwork rules was not tested.,"search result, January 2026"
+kaagaz_saathi,dedicated app,CitizenNest,Free website with step-by-step guides in English and Hindi for several states.,https://www.citizennest.com/hi/guide/bihar-rtps-edistrict-income-caste-domicile
+kaagaz_saathi,dedicated app,Haqdarshak,"Field agents and an app, mainly for welfare schemes.",https://www.appbrain.com/app/haqdarshak/com.haqdarshak.jana
+kaagaz_saathi,offline or by hand,Common Service Centres (CSC),5 to 6.5 lakh centres. They fill the form for a fee.,https://www.policyedge.in/p/csc-crosses-3000-crore-loan-disbursal
+kaagaz_saathi,offline or by hand,Quality of centre and agent help,"Survey of 401 users in Jharkhand: they paid Rs 101 on average against an official Rs 30, and 37% had to come back again.",https://www.indiaspend.com/digital-indias-magic-wand-creates-more-problems-than-solutions-in-jharkhand-finds-survey
+kaagaz_saathi,offline or by hand,Overcharging in Pune,"Complaints of up to Rs 2,000 for a Rs 50 service (October 2026).",https://www.punekarnews.in/?p=246455
+form_bharo,government,"One-time registration on SSC, UPSC, NTA and state sites",Saves details inside each body's own site only.,"general knowledge, not looked up in this project"
+form_bharo,big tech or AI,Chrome and phone autofill,Fills name and address. Does not resize photos or signatures to each form's rules.,"general knowledge, not looked up in this project"
+form_bharo,dedicated app,FormsPilot,Free browser add-on for Indian exam and government forms (computer browser).,https://formspilot.in/
+form_bharo,dedicated app,SarkariFilled,"Browser add-on, auto-applies government forms (computer browser).",https://chromewebstore.google.com/detail/sarkarifilled-%E2%80%94-auto-appl/jbengpojghdmepnakkphepnmhgdeflhk
+form_bharo,dedicated app,"Form Yaar, FormFill India, FillKaro, FormReady India",Similar free browser add-ons. User numbers not seen.,https://chromewebstore.google.com/detail/form-yaar/anibapibnfjepjpomkpoifpolbagajag
+form_bharo,dedicated app,Smart Form AutoFill (Android),One phone app found by its privacy page. Installs not seen.,http://smartformautofill.hopxai.in/privacy-policy.html
+form_bharo,dedicated app,GovPhoto and other photo resizers,Resize photo and signature only.,https://play.google.com/store/apps/details?id=com.dhanuk.govphoto&hl=en_IN
+form_bharo,offline or by hand,Cyber cafes and CSCs,Fill the form for Rs 33 to 100. Nearly every town has one.,search results (NIOS fee Rs 33 to 39; Bengaluru cafes Rs 50 to 100)
+yojana_finder,government,myScheme,Official scheme finder covering central and state schemes. Free.,https://www.myscheme.gov.in/about
+yojana_finder,big tech or AI,"ChatGPT, Gemini, YouTube explainers",Widely used to ask about schemes. Accuracy not tested.,"general knowledge, not looked up in this project"
+yojana_finder,dedicated app,Haqdarshak,Scheme discovery and help through paid field agents.,https://www.appbrain.com/app/haqdarshak/com.haqdarshak.jana
+yojana_finder,offline or by hand,"Panchayat office, ASHA and Anganwadi workers, CSC",Tell people about schemes in many villages. Quality varies.,"general knowledge, not looked up in this project"
+opd_token,government,Scan and Share (ABHA),About 25 crore OPD registrations made by scanning a QR code at the hospital.,https://mohfw.gov.in/press-info/7476
+opd_token,government,Aarogya Setu 2.0,Government health app being rebuilt around records and appointments.,"search result, 2026"
+opd_token,dedicated app,Practo and private hospital apps,Appointments at private clinics.,"general knowledge, not looked up in this project"
+opd_token,offline or by hand,"Standing in the queue, sending a relative",Still the normal way in most government hospitals.,"general knowledge, not looked up in this project"
+chitthi_samjho,big tech or AI,"ChatGPT, Gemini, Google Lens","Take a photo and ask what it says, in Indian languages, free. ChatGPT about 18 crore monthly users in India.","search result, January 2026"
+chitthi_samjho,dedicated app,"Entendi, DocSaathi",Student and hackathon projects.,https://devpost.com/software/docsaathi
+chitthi_samjho,dedicated app,"Explicame, ExplainThis AI",iPhone apps that explain letters. Not made for India.,https://apps.apple.com/us/app/id6758530963
+chitthi_samjho,offline or by hand,"An educated relative, neighbour or lawyer",The usual way.,"general knowledge, not looked up in this project"
+renewal_reminder,government,"DigiLocker, mParivahan","Hold licence, RC and insurance papers and show expiry dates.","general knowledge, not looked up in this project"
+renewal_reminder,big tech or AI,"Phone calendar, Google Pay and PhonePe bill reminders",Free reminders on nearly every smartphone.,"general knowledge, not looked up in this project"
+renewal_reminder,dedicated app,"ExpiryGuard, DocStow, VehicleLedger, DocGhar",At least four small reminder apps. Large install numbers not seen.,https://play.google.com/store/apps/details?id=com.docstow.app
+renewal_reminder,offline or by hand,SMS and calls from insurers and garages,Insurers message customers before expiry because they want the renewal.,"general knowledge, not looked up in this project"
+aaj_kya_banaun,big tech or AI,"YouTube, Instagram, ChatGPT",Endless free recipe ideas.,"general knowledge, not looked up in this project"
+aaj_kya_banaun,dedicated app,"PlanNEat, AMIYAA, Souse, Sortizy, Mageiro, Anyaa, Bhansa, BB Meal Planner",At least eight Indian meal-planning apps. Large install numbers not seen for most.,https://apps.apple.com/app/id6761127147
+aaj_kya_banaun,offline or by hand,"Habit, family requests, WhatsApp groups",How most homes decide today.,"general knowledge, not looked up in this project"
+home_help_log,big tech or AI,"Phone calendar, notes",Can mark absent days by hand.,"general knowledge, not looked up in this project"
+home_help_log,dedicated app,"AttendAssist, Aangan, MaidCircle, Apna Staff, Househelp",At least five apps for maid attendance and pay. Large install numbers not seen.,https://devravik.github.io/attendassist/maid-attendance-app/
+home_help_log,offline or by hand,Wall calendar or notebook,"Traditional, free, takes seconds.","general knowledge, not looked up in this project"
+mandi_voice,government,Bharat-VISTAAR,"Launched 17 February 2026. Free AI phone line for farmers (155261), works on basic phones, several languages.",https://frontiertech.niti.gov.in/story/how-bharat-vistaar-is-connecting-140m-farmers-to-smarter-agriculture/
+mandi_voice,government,"e-NAM, Kisan Call Centre, Agmarknet",Official prices and farm advice.,"general knowledge, not looked up in this project"
+mandi_voice,dedicated app,"DeHaat, AgriBazaar, Kisan Network and similar",Private farm apps with price information.,"general knowledge, not looked up in this project"
+mandi_voice,offline or by hand,"Traders, neighbours, local market",How most farmers learn the price.,"general knowledge, not looked up in this project"
+job_alerts,government,"Employment News, National Career Service",Official listings.,"general knowledge, not looked up in this project"
+job_alerts,big tech or AI,"Google Search, Telegram, YouTube channels",Free alerts from thousands of channels.,"general knowledge, not looked up in this project"
+job_alerts,dedicated app,"Adda247, Testbook, Sarkari Result and others",Adda247 claims more than 4 crore students.,https://apps.apple.com/in/app/adda247/id1618943840?uo=4
+job_alerts,offline or by hand,"Coaching centres, newspapers, friends",Common in every town.,"general knowledge, not looked up in this project"
+elder_care,big tech or AI,WhatsApp family group,How most families share updates.,"general knowledge, not looked up in this project"
+elder_care,dedicated app,"Samarth, Khyaal, Emoha","Funded elder-care services, mostly for larger cities.",https://play.google.com/store/apps/details?id=com.emoha
+elder_care,offline or by hand,"Relatives living nearby, neighbours, paid attendants",The usual way.,"general knowledge, not looked up in this project"
+english_coach,government,"Free government courses (SWAYAM, Skill India)","Courses, not daily speaking practice.","general knowledge, not looked up in this project"
+english_coach,big tech or AI,"ChatGPT voice, Gemini Live, Duolingo",Free or cheap speaking practice.,"general knowledge, not looked up in this project"
+english_coach,dedicated app,"SpeakX, Stimuler, ELSA, Supernova",Funded apps. SpeakX raised USD 16 million.,https://www.entrepreneur.com/en-in/news-and-trends/speakxai-raises-usd-16-mn-to-strengthen-ai-powered-english/498354
+english_coach,offline or by hand,Local spoken-English classes,"Found in most towns, paid.","general knowledge, not looked up in this project"
+order_likho,big tech or AI,"WhatsApp voice notes, ChatGPT",Orders arrive as voice notes; someone still writes them down by hand.,"general knowledge, not looked up in this project"
+order_likho,dedicated app,VoiceKhata,"Free voice billing app, company founded May 2026.",https://voicekhata.com/about/
+order_likho,dedicated app,"SayBill, VoiceBill, Samaan Bol, BillWaala, SpeakBill",At least five more voice-billing products. User numbers not seen.,https://voicebill.in/
+order_likho,dedicated app,"Vyapar, Khatabook","Large billing and credit-record apps, mostly typed entry.","general knowledge, not looked up in this project"
+order_likho,offline or by hand,Notebook and pen,How most small shops work.,"general knowledge, not looked up in this project"
+dihaadi_diary,government,e-Shram,Registers informal workers. Does not record daily wages.,"general knowledge, not looked up in this project"
+dihaadi_diary,dedicated app,"WorkPe, HajariBook, Kaamkhata, The Hajiri App","Made for the employer or contractor, not the worker. HajariBook has about 10,000 installs.",https://play.google.com/store/apps/details?id=com.msm.WorkPe
+dihaadi_diary,offline or by hand,"Memory, a small diary, the contractor's register",The usual way.,"general knowledge, not looked up in this project"
+shagun_khata,big tech or AI,"Google Sheets, phone notes",Possible by hand.,"general knowledge, not looked up in this project"
+shagun_khata,dedicated app,"Nyota (free), Shagunly, DMoi, Chandla Book, Shagan It",At least five apps for gift-money records.,https://nyota-web.pages.dev/features/shagun-tracker/
+shagun_khata,offline or by hand,Shagun notebook kept by a family elder,Traditional and trusted.,"general knowledge, not looked up in this project"
