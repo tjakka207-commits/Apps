@@ -25,21 +25,27 @@ def pick_people(people, state_codes, n_states, rng):
     return np.array(chosen)
 
 
-def state_facts(people, crowd):
-    """What each state looks like, worked out from its people."""
-    w, s, n = crowd.w, crowd.state, len(crowd.state_names)
+def measures(people, w, group, n):
+    """Shares (%) and average spending for each of n groups of people."""
     age = people["age"].to_numpy()
+    everyone, adults = np.ones(len(w), bool), age >= 15
 
     def share(what, among):
-        what = people[what].to_numpy() if isinstance(what, str) else what
-        return np.round(100 * np.bincount(s, w * (what & among), n) / np.bincount(s, w * among, n), 1)
+        return np.round(100 * np.bincount(group, w * (people[what].to_numpy() & among), n)
+                        / np.bincount(group, w * among, n), 1)
 
-    everyone = np.ones(len(w), bool)
-    table = {"urban": share("urban", everyone), "read": share("literate", age >= 7),
-             "online": share("internet", everyone), "phone": share("own_smartphone", age >= 15),
-             "hindi": share("speaks_hindi", everyone), "upi": share("upi", age >= 15),
-             "spend": np.round(np.bincount(s, w * people["monthly_spend"].to_numpy(), n) / np.bincount(s, w, n), -1)}
-    adults = age >= 15
+    spend = np.bincount(group, w * people["monthly_spend"].to_numpy(), n) / np.bincount(group, w, n)
+    return {"online": share("internet", everyone), "phone": share("own_smartphone", adults),
+            "upi": share("upi", adults), "read": share("literate", age >= 7),
+            "hindi": share("speaks_hindi", everyone), "urban": share("urban", everyone),
+            "spend": np.round(spend, -1)}
+
+
+def state_facts(people, crowd):
+    """What each state looks like, worked out from its people."""
+    w, s = crowd.w, crowd.state
+    table = measures(people, w, s, len(crowd.state_names))
+    adults = people["age"].to_numpy() >= 15
     facts = []
     raw = data.states().set_index("state")
     for i, name in enumerate(crowd.state_names):
@@ -63,7 +69,7 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
     texts = data.load_json("ads.json")["ads"]
     scores = data.pd.read_csv(data.DATA / "supply_scores.csv")
     evidence = data.pd.read_csv(data.DATA / "supply_evidence.csv")
-    left_out = by_state.pivot(index="idea", columns="state", values="left_out_percent")[crowd.state_names]
+    left_count = by_state.pivot(index="idea", columns="state", values="not_served")[crowd.state_names]
     rows = verdict.set_index("idea")
     out_ideas = []
     for idea in ideas:
@@ -72,11 +78,11 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
         tests = ads[ads["idea"] == idea["id"]]
         out_ideas.append({
             "id": idea["id"], "name": idea["name"], "pitch": idea["pitch"], "need": idea["need"],
-            "build": idea["build"], "partner": idea["needs_partner"], "basis": idea["basis"],
+            "partner": idea["needs_partner"], "basis": idea["basis"],
             "gates": [bool(r["legal"]), bool(r["useful"]), bool(r["build_alone"]), bool(r["more_demand_than_supply"])],
             "passes": bool(r["passes_all"]), "gate_runs": round(100 * r["runs_with_more_demand"]),
-            "left": [round(100 * r[k], 1) for k in ("unserved_share_low", "unserved_share", "unserved_share_high")],
-            "earned": [round(r[k], 2) for k in ("earned_per_100_low", "earned_per_100", "earned_per_100_high")],
+            "left": [round(100 * r[k], 3) for k in ("unserved_share_low", "unserved_share", "unserved_share_high")],
+            "earned": [round(r[k], 4) for k in ("earned_per_100_low", "earned_per_100", "earned_per_100_high")],
             "price": int(r["price"]), "buyers": round(100 * r["buyers_per_install"], 2),
             "people": {k: int(r[k]) for k in ("need_it", "already_served", "no_smartphone", "not_served", "would_pay")},
             "served_by": [int(r[f"served_by_{o}"]) for o in market.OPTIONS],
@@ -85,10 +91,11 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
                        "why": two.loc["independent reviewer", "why"]},
             "evidence": evidence.loc[evidence["concept"] == idea["id"],
                                      ["option_type", "option", "what_was_found", "source"]].values.tolist(),
-            "must_do": r["must_do"], "left_by_state": left_out.loc[idea["id"]].tolist(),
+            "must_do": r["must_do"],
+            "left_count_by_state": left_count.loc[idea["id"]].astype(int).tolist(),
             "messages": [[m["angle"], m["en"], m["hi"]] for m in texts[idea["id"]]],
-            "ads": [[market.FORMATS.index(f), a, round(100 * u), round(c, 1), round(e, 2)] for f, a, u, c, e in
-                    tests[["format", "message", "understood_by", "cost_per_install", "earned_per_100"]].values]})
+            "ads": [[market.FORMATS.index(f), a, round(e, 4)] for f, a, e in
+                    tests[["format", "message", "earned_per_100"]].values]})
 
     sample = people.iloc[pick]
     out_people = []
@@ -104,8 +111,9 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
             "choice": [int(decisions[i["id"]][0][row]) for i in ideas],
             "served_by": [int(decisions[i["id"]][1][row]) for i in ideas]})
 
+    india = measures(people, crowd.w, np.zeros(len(people), int), 1)
     content = {
-        "summary": summary, "outcomes": market.OUTCOMES, "options": ["Government", "Google, WhatsApp, AI", "Small apps", "Offline help or habit"],
+        "summary": summary, "india": {k: float(v[0]) for k, v in india.items()}, "outcomes": market.OUTCOMES, "options": ["Government", "Google, WhatsApp, AI", "Small apps", "Offline help or habit"],
         "formats": market.FORMATS, "map": data.load_json("map.json"), "states": state_facts(people, crowd),
         "ideas": out_ideas, "people": out_people, "rules": data.load_json("policies.json")["rules"],
         "government": data.load_json("government.json"),

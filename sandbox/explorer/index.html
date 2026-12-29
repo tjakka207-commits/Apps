@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>India app sandbox</title>
+<meta name="claude:search" content="A test bed for app ideas in India. A map shows every state and union territory with its major roads, and where people are left without a good option. Pick a state to see its government, languages and twelve made-up people, each with a profile and their own decision on 16 app ideas. It also compares the ideas, their ads in English and Hindi, and the rules an app must follow. White page with railway-yellow station boards and a blue map. Also known as a market simulation, demand and supply map, or synthetic population.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700;800&family=Anek+Devanagari:wght@400;700&family=Anek+Bangla:wght@700&family=Anek+Gujarati:wght@700&family=Anek+Gurmukhi:wght@700&family=Anek+Kannada:wght@700&family=Anek+Malayalam:wght@700&family=Anek+Odia:wght@700&family=Anek+Tamil:wght@700&family=Anek+Telugu:wght@700&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #151515);
+  --ink: light-dark(#191919, #efefef);
+  --soft: light-dark(#5c5c5c, #a6a6a6);
+  --line: light-dark(#dedede, #363636);
+  --land: light-dark(#ebebe8, #2a2a2a);
+  --edge: light-dark(#ffffff, #151515);
+  --road: light-dark(#b4b4ae, #505050);
+  --data: light-dark(#257de0, #338ced);
+  --rest: light-dark(#c9c9c5, #4b4b4b);
+  --sign: #ffd21f;
+  --r0: light-dark(#cce3fd, #14335c); --r1: light-dark(#93c3f6, #1d5191); --r2: light-dark(#5a9fec, #2c74c9);
+  --r3: light-dark(#246fc7, #64a6f0); --r4: light-dark(#0e3d7e, #b4d6fb);
+  --on0: light-dark(#191919, #ffffff); --on1: light-dark(#191919, #ffffff); --on2: light-dark(#191919, #ffffff);
+  --on3: light-dark(#ffffff, #191919); --on4: light-dark(#ffffff, #191919);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+  font: 17px/1.5 "Anek Latin", "Anek Devanagari", "Anek Bangla", "Anek Gujarati", "Anek Gurmukhi", "Anek Kannada",
+    "Anek Malayalam", "Anek Odia", "Anek Tamil", "Anek Telugu", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, dl, dd, table, figure { margin: 0; padding: 0; }
+h1 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; font-weight: 800; text-wrap: balance; }
+h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; font-weight: 800; text-wrap: balance; max-width: 26ch; }
+h3 { font-size: 19px; line-height: 1.25; font-weight: 700; }
+p { max-width: 66ch; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 3px; }
+small, .soft { color: var(--soft); font-size: 15px; }
+:focus-visible { outline: 3px solid var(--data); outline-offset: 2px; }
+.band { padding: clamp(36px, 5vw, 68px) max(16px, calc((100vw - 1240px) / 2), 4vw); display: grid; gap: 22px; }
+.band + .band { border-top: 1px solid var(--line); }
+
+/* First screen: finding on the station board, map beside it */
+.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.say { background: var(--sign); color: #191919; padding: clamp(24px, 4vw, 60px) clamp(16px, 4vw, 52px); display: grid; gap: 18px; align-content: center; }
+.say p { font-size: 19px; line-height: 1.42; }
+.say .soft { color: #3d3d3d; font-size: 16px; }
+.mapside { padding: 20px clamp(16px, 3vw, 44px) 28px; display: grid; gap: 12px; align-content: start; }
+.pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+label { display: grid; gap: 4px; font-size: 15px; font-weight: 500; }
+select {
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--ink);
+  border-radius: 6px; min-height: 44px; padding: 6px 10px; width: 100%;
+}
+#map { position: relative; max-width: 640px; width: 100%; justify-self: center; }
+#map svg { display: block; width: 100%; }
+.state { fill: var(--land); stroke: var(--edge); stroke-width: 1; cursor: pointer; }
+.road { fill: none; stroke: var(--road); stroke-width: .7; pointer-events: none; }
+.dot { fill: var(--data); stroke: var(--bg); stroke-width: 2; pointer-events: none; }
+.code { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; fill: #fff; }
+.state.sel { fill: var(--sign); }
+.shade .state.sel { stroke: var(--ink); stroke-width: 3; }
+#tip {
+  position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); padding: 6px 10px;
+  border-radius: 6px; font-size: 15px; line-height: 1.3; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap;
+}
+#key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--soft); }
+#key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+
+nav { border-block: 1px solid var(--line); }
+nav div { display: flex; gap: 6px; padding: 4px max(12px, calc((100vw - 1240px) / 2 - 10px), calc(4vw - 10px)); overflow-x: auto; }
+nav a { flex: none; padding: 10px; min-height: 44px; text-decoration: none; font-weight: 500; }
+nav a:hover { text-decoration: underline; }
+
+/* A state: station board, facts, people */
+.place { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 4vw, 56px); align-items: start; }
+.board { background: var(--sign); color: #191919; border: 5px solid #191919; border-radius: 4px; padding: 18px 20px 14px; text-align: center; display: grid; gap: 2px; }
+.board b { font-size: clamp(24px, 3vw, 34px); line-height: 1.25; font-weight: 700; }
+.board h2 { justify-self: center; text-transform: uppercase; }
+.board span { border-top: 2px solid #191919; margin-top: 8px; padding-top: 8px; font-weight: 500; }
+dl { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 8px 14px; font-size: 16px; }
+dt { color: var(--soft); }
+.bars { display: grid; gap: 12px; }
+.bar { display: grid; grid-template-columns: 11.5em minmax(0, 1fr) 4.6em; gap: 12px; align-items: center; font-size: 16px; }
+.bar > :last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.track { position: relative; height: 14px; background: var(--land); border-radius: 0 4px 4px 0; }
+.track i { position: absolute; inset: 0 auto 0 0; background: var(--data); border-radius: 0 4px 4px 0; }
+.track u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.people button {
+  font: inherit; font-size: 15px; line-height: 1.3; text-align: left; color: var(--ink); background: none; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 6px; padding: 9px 11px; min-height: 58px;
+}
+.people button:hover { border-color: var(--ink); }
+.people button[aria-pressed=true] { background: var(--sign); border-color: var(--sign); color: #191919; }
+.people b { display: block; }
+
+/* The ideas */
+.ideas > * + * { border-top: 1px solid var(--line); }
+.ideas summary, .ideas .head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 1.5fr) minmax(0, 2.6fr) 16px; gap: 6px 22px; align-items: center; }
+.ideas summary { list-style: none; cursor: pointer; padding: 13px 10px; }
+.ideas summary::-webkit-details-marker { display: none; }
+.ideas summary::after { content: ""; width: 9px; height: 9px; border: solid var(--soft); border-width: 0 2px 2px 0; rotate: 45deg; margin-top: -5px; }
+.ideas details[open] > summary::after { rotate: -135deg; margin-top: 4px; }
+.ideas summary:hover { background: var(--land); }
+.ideas .head { font-size: 14px; color: var(--soft); padding: 0 10px 8px; align-items: end; }
+.ideas .won > summary { background: var(--sign); color: #191919; }
+.won > summary small, .won > summary .verdict { color: #191919; }
+.won > summary .track { background: #fff; }
+.won > summary .track u { background: #191919; }
+.won > summary .share, .won > summary::after { color: #191919; border-color: #191919; }
+.share { display: grid; grid-template-columns: minmax(0, 1fr) 3em; gap: 10px; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.money { font-weight: 700; font-variant-numeric: tabular-nums; }
+.verdict { font-size: 15px; line-height: 1.3; }
+.more { padding: 8px 10px 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); align-items: start; }
+.more > div { display: grid; gap: 10px; }
+.stack100 { display: flex; gap: 2px; height: 30px; }
+.stack100 i { background: var(--rest); min-width: 2px; }
+.stack100 .hot { background: var(--data); }
+.parts { display: grid; gap: 3px; font-size: 16px; }
+.parts i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--rest); margin-right: 8px; vertical-align: -1px; }
+.proof li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; }
+
+/* Ads */
+.adgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ad { background: var(--land); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.ad p { font-size: 20px; line-height: 1.3; font-weight: 700; }
+.ad p + p { font-weight: 400; font-size: 18px; line-height: 1.5; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(24px, 4vw, 56px); align-items: start; }
+.two > div { display: grid; gap: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; color: var(--soft); padding: 6px 10px 6px 0; vertical-align: bottom; }
+td { padding: 9px 10px 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td + td, th + th { text-align: right; }
+.heat td + td { border: 2px solid var(--bg); text-align: center; font-weight: 700; padding: 11px 4px; }
+.heat th + th { text-align: center; padding-right: 0; }
+.reach .track i + i { background: var(--data); }
+.reach .track i { background: var(--r1); }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px 32px; }
+.rules li { display: grid; gap: 4px; align-content: start; border-top: 2px solid var(--ink); padding-top: 10px; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.levels div { background: var(--land); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-content: start; font-size: 16px; }
+details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .top, .place, .more, .two { grid-template-columns: minmax(0, 1fr); }
+  .say { padding-block: 30px; }
+}
+@media (max-width: 700px) {
+  .adgrid { grid-template-columns: minmax(0, 1fr); }
+  .ideas .head { display: none; }
+  .ideas summary { grid-template-columns: minmax(0, 1fr) 16px; }
+  .ideas summary > * { grid-column: 1; }
+  .ideas summary::after { grid-column: 2; grid-row: 1; }
+  .money::after { content: " back for every ₹100 of ads"; font-weight: 400; }
+}
+@media (max-width: 520px) {
+  .bar { grid-template-columns: minmax(0, 1fr) 4.6em; gap: 4px 12px; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dd { margin-bottom: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="say">
+    <h1 id="title">Which app idea has more demand than supply?</h1>
+    <p id="finding"></p>
+    <p id="money"></p>
+    <p class="soft">This is a test with 10 lakh made-up people, mixed to match India's census and surveys. How they decide is a set of guesses, tried 1,200 ways. Ask real people before you build.</p>
+  </div>
+  <div class="mapside">
+    <div class="pickers">
+      <label for="show">Show on the map <select id="show"></select></label>
+      <label for="place">State or union territory <select id="place"></select></label>
+    </div>
+    <div id="map"></div>
+    <div id="key"></div>
+    <p id="picked" aria-live="polite"></p>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div>
+  <a href="#state">State and people</a><a href="#ideas">App ideas</a><a href="#ads">Ads</a><a href="#sure">How sure is this</a><a href="#rules">Rules</a><a href="#government">Government</a><a href="#sources">Sources</a>
+</div></nav>
+
+<main>
+<section class="band" id="state">
+  <div class="place">
+    <div style="display:grid;gap:22px">
+      <div class="board" id="board"></div>
+      <dl id="facts"></dl>
+    </div>
+    <div style="display:grid;gap:14px">
+      <h3 id="barhead"></h3>
+      <div class="bars" id="bars"></div>
+      <small>The black line is the average for India.</small>
+    </div>
+  </div>
+  <h2 id="peoplehead"></h2>
+  <p>Each person has their own age, home, work, languages, income and phone, and decides alone. Nobody here is real. Every one of them stands for many real people. Tap one to see what they decided.</p>
+  <div class="place">
+    <div class="people" id="people"></div>
+    <div id="person" style="display:grid;gap:14px" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="ideas">
+  <h2>Where demand beats supply, and where it does not</h2>
+  <p>The bar shows how many smartphone owners who have the need are left without a good option. To pass, it has to cross the halfway line in at least 30 of the 36 states and union territories, in most of the 1,200 runs. The idea must also be legal, save people time or money, and be something you can build alone.</p>
+  <div class="ideas" id="list"></div>
+</section>
+
+<section class="band" id="ads">
+  <h2>Ads work best as short videos in the state's own language</h2>
+  <label for="adidea" style="max-width:420px">App idea <select id="adidea"></select></label>
+  <div class="adgrid" id="messages"></div>
+  <div class="two">
+    <div>
+      <h3 id="heathead"></h3>
+      <table class="heat" id="heat"></table>
+      <small id="formatnote"></small>
+      <small>Which message wins is the weak part of this test. It rests on a guess about what moves people. The language result is stronger, because it comes from who can read and speak what.</small>
+    </div>
+    <div>
+      <h3>Smartphone owners an app can reach, as you add languages</h3>
+      <div class="bars reach" id="reach"></div>
+      <small><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--data);vertical-align:-1px"></i> can read it &nbsp; <i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--r1);vertical-align:-1px"></i> can also understand it by voice</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sure">
+  <h2>The people are measured. Their choices are guesses.</h2>
+  <div class="two">
+    <div>
+      <h3>How close the made-up people are to India</h3>
+      <p>These published figures were not used to build the sandbox, so they are a fair test.</p>
+      <table id="fair"></table>
+      <small id="statefit"></small>
+      <details class="plain"><summary>Figures the sandbox was tuned to match</summary><table id="tuned"></table></details>
+    </div>
+    <div>
+      <h3 id="stresshead"></h3>
+      <p id="stresstext"></p>
+      <div class="bars" id="stress"></div>
+      <h3>What this cannot tell you</h3>
+      <ul class="proof">
+        <li>Whether a real person will pay. No simulation can. Only a real offer to a real person can.</li>
+        <li>How much an idea spreads for free from friend to friend. Only paid ads are counted, and only one year of payment.</li>
+        <li>That 36 states agree separately. The same score for today's options is used in every state, so the states mostly pass or fail together.</li>
+        <li>Anything about roads. They are on the map to show the country. No decision uses them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <h2>Rules an app in India has to follow</h2>
+  <p>A planning checklist in plain words, not legal advice.</p>
+  <h3>These can block an app</h3>
+  <ul class="rules" id="blocks"></ul>
+  <h3>These you must do</h3>
+  <ul class="rules" id="musts"></ul>
+</section>
+
+<section class="band" id="government">
+  <h2>Who runs what</h2>
+  <p>The structure only. No office-holder is named, because names change after every election.</p>
+  <div class="levels" id="levels"></div>
+</section>
+
+<section class="band" id="sources">
+  <h2>Sources</h2>
+  <p>State populations: government projections for March 2026. Districts, age, sex and reading: Census 2011, moved on with newer surveys. Work and pay: PLFS 2025. Spending: HCES 2023-24. Phones and internet: CMS Telecom 2025, NFHS-5, NFHS-6 and IAMAI-Kantar 2025. UPI: Finance Ministry, June 2026. Every link, and every figure that is an estimate or from memory, is listed in the project file sandbox/data/SOURCES.md.</p>
+  <p class="soft">State outlines: DataMeet India community (CC BY 4.0). Roads: made with Natural Earth (public domain). The outlines follow the open file and are not a statement about any border. No Google Maps data is used.</p>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.SANDBOX, $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const count = n => n >= 1e7 ? (n / 1e7).toFixed(1) + " crore" : n >= 1e5 ? (n / 1e5).toFixed(n >= 1e6 ? 0 : 1) + " lakh" : Math.round(n).toLocaleString("en-IN");
+const rupee = n => "₹" + (n >= 100 ? Math.round(n).toLocaleString("en-IN") : n >= 9.5 ? n.toFixed(0) : n.toFixed(1));
+const pct = n => Math.round(n) + "%";
+const bar = (name, value, max, text, mark) => `<div class="bar"><span>${esc(name)}</span><span class="track"><i style="width:${Math.min(100, 100 * value / max)}%"></i>${mark == null ? "" : `<u style="left:${100 * mark / max}%"></u>`}</span><span>${esc(text)}</span></div>`;
+
+// State names as a station board would show them: own language (if not Hindi or English), then Hindi.
+const BOARD = {
+  AN: ["", "अंडमान और निकोबार द्वीपसमूह"], AP: ["ఆంధ్ర ప్రదేశ్", "आंध्र प्रदेश"], AR: ["", "अरुणाचल प्रदेश"], AS: ["অসম", "असम"],
+  BR: ["", "बिहार"], CH: ["ਚੰਡੀਗੜ੍ਹ", "चंडीगढ़"], CG: ["", "छत्तीसगढ़"], DH: ["", "दादरा और नगर हवेली और दमन और दीव"],
+  DL: ["", "दिल्ली"], GA: ["गोंय", "गोवा"], GJ: ["ગુજરાત", "गुजरात"], HR: ["", "हरियाणा"], HP: ["", "हिमाचल प्रदेश"],
+  JK: ["", "जम्मू और कश्मीर"], JH: ["", "झारखंड"], KA: ["ಕರ್ನಾಟಕ", "कर्नाटक"], KL: ["കേരളം", "केरल"], LA: ["", "लद्दाख"],
+  LD: ["ലക്ഷദ്വീപ്", "लक्षद्वीप"], MP: ["", "मध्य प्रदेश"], MH: ["", "महाराष्ट्र"], MN: ["", "मणिपुर"], ML: ["", "मेघालय"],
+  MZ: ["", "मिज़ोरम"], NL: ["", "नागालैंड"], OD: ["ଓଡ଼ିଶା", "ओडिशा"], PY: ["புதுச்சேரி", "पुदुच्चेरी"], PB: ["ਪੰਜਾਬ", "पंजाब"],
+  RJ: ["", "राजस्थान"], SK: ["", "सिक्किम"], TN: ["தமிழ்நாடு", "तमिलनाडु"], TS: ["తెలంగాణ", "तेलंगाना"], TR: ["ত্রিপুরা", "त्रिपुरा"],
+  UP: ["", "उत्तर प्रदेश"], UK: ["", "उत्तराखंड"], WB: ["পশ্চিমবঙ্গ", "पश्चिम बंगाल"]
+};
+const FACTS = {
+  phone: ["Own a smartphone, age 15+", pct], online: ["Use the internet", pct], upi: ["Use UPI, age 15+", pct],
+  read: ["Can read, age 7+", pct], hindi: ["Can speak Hindi", pct], urban: ["Live in towns and cities", pct],
+  spend: ["Spending per person a month", rupee]
+};
+const byLeft = [...D.ideas].sort((a, b) => b.left[1] - a.left[1]);
+const byMoney = [...D.ideas].sort((a, b) => b.earned[1] - a.earned[1]);
+const winners = D.ideas.filter(i => i.passes);
+let idea = winners[0] || byLeft[0], show = idea.id, place = 0, person = -1;
+place = idea.left_count_by_state.indexOf(Math.max(...idea.left_count_by_state));
+
+/* ---- The finding, written from the data so that it stays true after a new run ---- */
+$("title").textContent = winners.length === 0 ? `None of the ${D.ideas.length} app ideas has more demand than supply`
+  : winners.length === 1 ? `Of ${D.ideas.length} app ideas, only one passes with more demand than supply`
+  : `${winners.length} of ${D.ideas.length} app ideas pass with more demand than supply`;
+$("finding").innerHTML = winners.map(i => `<b>${esc(i.name)}</b>: ${esc(i.pitch.charAt(0).toLowerCase() + i.pitch.slice(1))} ${pct(i.left[1])} of the smartphone owners who need it have no good option today.`).join("<br>");
+$("money").textContent = byMoney[0].earned[1] < 100
+  ? `But no idea earns back its ads. The best one, ${byMoney[0].name}, gets about ${rupee(byMoney[0].earned[1])} back for every ₹100 spent.`
+  : `${byMoney[0].name} earns back its ads: about ${rupee(byMoney[0].earned[1])} for every ₹100 spent.`;
+
+/* ---- The map ---- */
+const outlines = D.states.map(s => D.map.states[s.name]);
+const all = outlines.flat(2), lon = all.map(p => p[0]), lat = all.map(p => p[1]);
+const box = [Math.min(...lon), Math.max(...lon), Math.min(...lat), Math.max(...lat)], squeeze = Math.cos(23 * Math.PI / 180);
+const area = r => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+const middle = outlines.map(rings => {
+  const r = rings.reduce((a, b) => Math.abs(area(a)) > Math.abs(area(b)) ? a : b), k = 6 * area(r);
+  return r.reduce((c, p, i) => {
+    const q = r[(i + 1) % r.length], f = (p[0] * q[1] - q[0] * p[1]) / k;
+    return [c[0] + (p[0] + q[0]) * f, c[1] + (p[1] + q[1]) * f];
+  }, [0, 0]);
+});
+const fact = () => FACTS[show];
+const valueAt = s => fact() ? D.states[s][show] : idea.left_count_by_state[s];
+const textAt = s => fact() ? fact()[1](valueAt(s)) : count(valueAt(s)) + " left out";
+
+function drawMap() {
+  const W = $("map").clientWidth, k = W / ((box[1] - box[0]) * squeeze), H = (box[3] - box[2]) * k;
+  const at = p => [((p[0] - box[0]) * squeeze * k).toFixed(1), ((box[3] - p[1]) * k).toFixed(1)];
+  const path = r => "M" + r.map(p => at(p).join(" ")).join("L");
+  const values = D.states.map((_, s) => valueAt(s)), sorted = [...values].sort((a, b) => a - b);
+  const cuts = [.2, .4, .6, .8].map(q => sorted[Math.floor(q * sorted.length)]);
+  const step = v => cuts.filter(c => v >= c).length;
+  const big = Math.max(...values), radius = v => Math.sqrt(v / big) * W * .068;
+  let marks = "";
+  D.states.forEach((s, i) => {
+    const [x, y] = at(middle[i]), r = radius(values[i]);
+    if (!fact()) marks += `<circle class="dot" cx="${x}" cy="${y}" r="${r.toFixed(1)}"/>` + (r > 12 ? `<text class="code" x="${x}" y="${y}">${s.code}</text>` : "");
+    else if (Math.abs(area(outlines[i].reduce((a, b) => Math.abs(area(a)) > Math.abs(area(b)) ? a : b))) > 4) marks += `<text class="code" x="${x}" y="${y}" style="fill:var(--on${step(values[i])})">${s.code}</text>`;
+  });
+  $("map").innerHTML = `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" class="${fact() ? "shade" : ""}" role="img" aria-label="Map of India: ${esc(fact() ? fact()[0] : "people left without " + idea.name)}, by state. Use the state list above for the same figures.">`
+    + D.states.map((s, i) => `<path class="state${i === place ? " sel" : ""}" data-s="${i}" d="${outlines[i].map(path).join("Z") + "Z"}"${fact() ? ` style="fill:var(--r${step(values[i])})"` : ""}/>`).join("")
+    + (fact() ? "" : `<path class="road" d="${D.map.roads.map(path).join("")}"/>`) + marks + `</svg><div id="tip" hidden></div>`;
+  $("key").innerHTML = fact()
+    ? [0, 1, 2, 3, 4].map(n => { const own = values.filter(v => step(v) === n); return own.length ? `<span><i style="background:var(--r${n})"></i>${fact()[1](Math.min(...own))} to ${fact()[1](Math.max(...own))}</span>` : ""; }).join("")
+    : `<span>Bigger circle, more people with the need, a smartphone and no good option. The largest is ${esc(D.states[values.indexOf(big)].name)}, ${count(big)}.</span><span>Grey lines are major roads.</span>`;
+  const s = D.states[place];
+  $("picked").innerHTML = (fact() ? `<b>${esc(s.name)}</b>. ${esc(fact()[0])}: ${textAt(place)}.` : `<b>${esc(s.name)}</b>: ${count(valueAt(place))} people need ${esc(idea.name)}, own a smartphone and have no good option.`) + ` <a href="#state">Meet its people</a>`;
+}
+$("map").addEventListener("pointermove", e => {
+  const s = e.target.dataset?.s, tip = $("tip");
+  tip.hidden = s == null || e.pointerType === "touch";
+  if (tip.hidden) return;
+  const b = $("map").getBoundingClientRect();
+  tip.textContent = `${D.states[s].name}: ${textAt(s)}`;
+  tip.style.left = Math.max(90, Math.min(b.width - 90, e.clientX - b.left)) + "px";
+  tip.style.top = Math.max(44, e.clientY - b.top) + "px";
+});
+$("map").addEventListener("pointerleave", () => { $("tip").hidden = true; });
+$("map").addEventListener("click", e => { if (e.target.dataset?.s != null) choosePlace(+e.target.dataset.s); });
+
+/* ---- A state and its people ---- */
+const who = p => (p.age < 18 ? (p.woman ? "Girl" : "Boy") : p.woman ? "Woman" : "Man") + ", " + (p.age < 1 ? "under 1" : p.age);
+function drawPlace() {
+  const s = D.states[place], [own, hindi] = BOARD[s.code];
+  $("board").innerHTML = (own ? `<b>${own}</b>` : "") + `<b lang="hi">${hindi}</b><h2>${esc(s.name)}</h2><span>${count(s.people)} people. Capital: ${esc(s.capital)}</span>`;
+  const list = (rows, name = cap) => rows.map(([k, v]) => `${esc(name(k))} ${v}%`).join(", ");
+  $("facts").innerHTML = [["Kind", s.kind], ["Government", s.government + (s.second_house ? ", with a second house" : "")],
+    ["Official languages", s.official.replaceAll(";", ",")], ["Services website", s.portal]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")
+    + `<dt>Spoken at home</dt><dd>${list(s.languages)}</dd><dt>Work, age 15+</dt><dd>${list(s.work)}</dd>`;
+  $("barhead").textContent = `${s.name} against India`;
+  $("bars").innerHTML = Object.entries(FACTS).map(([k, [name, text]]) => bar(name, s[k], k === "spend" ? Math.max(...D.states.map(x => x.spend)) : 100, text(s[k]), D.india[k])).join("");
+  const mine = D.people.filter(p => p.state === place), needs = p => p.choice.filter(c => c > 0).length + 20 * (p.choice[D.ideas.indexOf(idea)] > 0);
+  if (person < 0) person = mine.reduce((a, p, i) => needs(p) > needs(mine[a]) ? i : a, 0);
+  $("peoplehead").textContent = `Meet ${mine.length} people from ${s.name}`;
+  $("people").innerHTML = mine.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${i === person}"><b>${who(p)}</b>${esc(cap(p.work))}</button>`).join("");
+  drawPerson(mine[person]);
+}
+function drawPerson(p) {
+  const by = {};
+  D.ideas.forEach((i, n) => {
+    const o = p.choice[n], key = o === 1 ? `Already has a good option` : D.outcomes[o];
+    (by[key] ||= []).push(i.name + (o === 1 ? ` (${D.options[p.served_by[n]].toLowerCase().replace("google, whatsapp, ai", "Google, WhatsApp or AI")})` : ""));
+  });
+  const order = ["Would pay", "Would use it, but not pay", "Would not install a new app", "No smartphone of their own", "Already has a good option", "No need this year"];
+  const has = [p.phone && "own smartphone", p.online && "internet", p.upi && "UPI"].filter(Boolean);
+  $("person").innerHTML = `<h3>${who(p)}, ${esc(p.work)} <span class="soft">${esc(p.id)}</span></h3><dl>`
+    + [["Home", `${p.town ? "Town or city" : "Village"} in ${p.district} district`], ["Schooling", cap(p.school)],
+      ["Speaks at home", cap(p.language)], ["Can read", p.reads.join(", ") || "Not yet"],
+      ["Earns a month", p.income ? rupee(p.income) : "Nothing of their own"], ["Home spends", rupee(p.spend) + " a month for each person in it"],
+      ["Has", cap(has.join(", ") || "none of: own smartphone, internet, UPI")], ["Stands for", `${count(p.stands_for)} real people like this`]]
+      .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("") + `</dl><h3>What this person decided</h3><dl>`
+    + order.filter(k => by[k]).map(k => `<dt>${k}</dt><dd>${esc(by[k].join(", "))}</dd>`).join("") + "</dl>";
+}
+$("people").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  person = +b.dataset.p;
+  for (const x of $("people").children) x.setAttribute("aria-pressed", x === b);
+  drawPerson(D.people.filter(p => p.state === place)[person]);
+});
+
+/* ---- The ideas ---- */
+const why = i => i.passes ? "Passes all four tests" : !i.gates[2] ? `Fails: ${i.partner}` : !i.gates[1] ? "Fails: fun only, and well served"
+  : !i.gates[3] ? (i.gate_runs >= 40 ? `Just misses: crosses the line in ${i.gate_runs}% of runs` : "Fails: most people are already served") : "Fails: not legal";
+const ideaRow = i => {
+  const n = i.people, kinds = D.options.map((o, k) => [o, i.served_by[k], i.scores.builder[k], i.scores.reviewer[k]]).sort((a, b) => b[1] - a[1]);
+  const link = x => /^https?:\/\//.test(x) ? `<a href="${esc(x)}">Source</a>` : `<span class="soft">${esc(cap(x))}</span>`;
+  const parts = [["Left without a good option", n.not_served, "hot"], ["Already have a good option", n.already_served, ""], ["No smartphone, and no good option", n.no_smartphone, ""]];
+  return `<details class="${i.passes ? "won" : ""}"${i.passes ? " open" : ""}><summary><span><b>${esc(i.name)}</b><br><small>${esc(i.pitch)}</small></span>
+    <span class="share"><span class="track"><i style="width:${i.left[1]}%"></i><u style="left:50%"></u></span>${pct(i.left[1])}</span>
+    <span class="money">${rupee(i.earned[1])}</span><span class="verdict">${esc(why(i))}</span></summary>
+    <div class="more"><div><p>The need: "${esc(i.need)}"</p><h3>Of the ${count(n.need_it)} people who have this need in a year</h3>
+      <div class="stack100" role="img" aria-label="${parts.map(p => `${p[0]}: ${count(p[1])}`).join(". ")}">${parts.map(p => `<i class="${p[2]}" style="flex:${p[1]}"></i>`).join("")}</div>
+      <ul class="parts">${parts.map(p => `<li><i style="${p[2] ? "background:var(--data)" : ""}"></i>${p[0]}: <b>${count(p[1])}</b></li>`).join("")}</ul>
+      <p>About ${count(n.would_pay)} of them would pay ${rupee(i.price)} a year. Of the people who install it after an ad, 1 in ${Math.round(100 / i.buyers).toLocaleString("en-IN")} would pay.</p>
+      <small>Across the 1,200 runs, ${pct(i.left[0])} to ${pct(i.left[2])} are left out, and ₹100 of ads brings back ${rupee(i.earned[0])} to ${rupee(i.earned[2])} (middle 80% of runs). More people are left out than served in ${i.gate_runs}% of runs.</small>
+      <small>Where the guess comes from: ${esc(i.basis)}</small>
+      <small>Rules it has to follow: ${esc(i.must_do.map(k => D.rules.find(r => r.id === k).name).join("; "))}.</small></div>
+    <div><h3>Who serves them today</h3>
+      <table><thead><tr><th>Option</th><th>People served</th><th>Two scores, 0 to 3</th></tr></thead><tbody>${kinds.map(k => `<tr><td>${esc(k[0])}</td><td>${count(k[1])}</td><td>${k[2]} and ${k[3]}</td></tr>`).join("")}</tbody></table>
+      <small>How well each kind of option serves the need: 0 is hardly at all, 3 is most people. The builder and an independent reviewer scored separately.</small>
+      <ul class="proof">${i.evidence.map(e => `<li><b>${esc(e[1])}</b>. ${esc(e[2])} ${link(e[3])}</li>`).join("")}</ul></div></div></details>`;
+};
+$("list").innerHTML = `<div class="head"><span>Idea</span><span>Left without a good option (line = half)</span><span>Back per ₹100 of ads</span><span>Result</span></div>`
+  + [...winners, ...byLeft.filter(i => !i.passes)].map(ideaRow).join("");
+
+/* ---- Ads ---- */
+const ANGLE = { money: "Money", ease: "Ease", time: "Time" };
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+const perFormat = D.formats.map((_, f) => mean(D.ideas.flatMap(i => i.ads.filter(a => a[0] === f).map(a => a[2]))));
+$("formatnote").textContent = `Across all ${D.ideas.length} ideas, a spoken video in the state's language earns about ${(perFormat[3] / perFormat[0]).toFixed(0)} times what English text does.`;
+function drawAds() {
+  const angles = Object.keys(ANGLE), top = Math.max(...idea.ads.map(a => a[2]));
+  $("messages").innerHTML = angles.map(k => idea.messages.find(m => m[0] === k)).map(m => `<div class="ad"><small>${ANGLE[m[0]]}</small><p>${esc(m[1])}</p><p lang="hi">${esc(m[2])}</p></div>`).join("");
+  $("heathead").textContent = `${idea.name}: rupees back for every ₹100 of ads`;
+  $("heat").innerHTML = `<thead><tr><th>Format</th>${angles.map(a => `<th>${ANGLE[a]}</th>`).join("")}</tr></thead><tbody>` + D.formats.map((name, f) => `<tr><td>${esc(name)}</td>` + angles.map(a => {
+    const v = idea.ads.find(x => x[0] === f && x[1] === a)[2], n = Math.min(4, Math.floor(5 * v / top));
+    return `<td style="background:var(--r${n});color:var(--on${n})">${v < .1 ? "₹" + v.toFixed(2) : rupee(v)}</td>`;
+  }).join("") + "</tr>").join("") + "</tbody>";
+}
+$("reach").innerHTML = D.languages.map(([name, text, voice]) => `<div class="bar"><span>${esc(name)}</span><span class="track"><i style="width:${voice}%"></i><i style="width:${text}%"></i></span><span>${voice > text ? `${pct(text)}, ${pct(voice)}` : pct(text)}</span></div>`).join("");
+
+/* ---- How sure ---- */
+const isState = c => c[0].startsWith("Women 15-49");
+const number = (v, name) => name.includes("Rs a month") ? rupee(v) : name.includes("crore") ? v.toFixed(1) : v.toFixed(0) + "%";
+const checkTable = rows => `<thead><tr><th>Measure</th><th>Sandbox</th><th>Published</th></tr></thead><tbody>${rows.map(c => `<tr><td>${esc(c[0].replace("(Rs a month, 2023-24 prices)", "a month, 2023-24 prices").replace(" (%)", ""))}<br><small>${esc(c[4])}</small></td><td>${number(c[1], c[0])}</td><td>${number(c[2], c[0])}</td></tr>`).join("")}</tbody>`;
+$("fair").innerHTML = checkTable(D.checks.filter(c => c[3] === "fair test" && !isState(c)));
+const gaps = D.checks.filter(isState).map(c => [c[0].split(", ")[1].replace(" (%)", ""), c[1] - c[2]]).sort((a, b) => a[1] - b[1]);
+const say = g => `${g[0]} by ${Math.abs(g[1]).toFixed(0)}`;
+$("statefit").textContent = `State by state it is rougher. For women who have ever used the internet, the sandbox is off by ${D.summary.average_state_error_points} percentage points on average in the ten states with a published figure. The largest misses: ${say(gaps[0])} too low, ${say(gaps.at(-1))} too high.`;
+$("tuned").innerHTML = checkTable(D.checks.filter(c => c[3] === "tuned"));
+const stress = winners[0] && D.summary.stress_test_share_of_runs_still_passing[winners[0].id];
+if (stress) {
+  const rows = Object.values(stress).map((v, k) => [`If ${["government", "Google, WhatsApp or AI", "small apps", "a notebook or a helper"][k]} did better`, 100 * v]);
+  const worst = rows.reduce((a, b) => a[1] < b[1] ? a : b);
+  $("stresshead").textContent = `What would sink ${winners[0].name}`;
+  $("stresstext").textContent = `It passes in ${winners[0].gate_runs}% of runs. The bars show how often it still passes if one kind of existing option is one step better than both scorers think. ${worst[1] < 50 ? "The real rival is the notebook, not another app." : ""}`;
+  $("stress").innerHTML = rows.map(r => bar(r[0], r[1], 100, pct(r[1]), 50)).join("") + "<small>The black line is the pass mark.</small>";
+}
+
+/* ---- Rules and government ---- */
+const rule = r => `<li><b>${esc(r.name)}</b><span>${esc(r.plain)}</span><small>${esc(r.status.replace(/\.$/, ""))}. ${r.checked === "search" ? "Backed by a search result." : "From general knowledge. Check before launch."}</small></li>`;
+$("blocks").innerHTML = D.rules.filter(r => r.effect === "blocked").map(rule).join("");
+$("musts").innerHTML = D.rules.filter(r => r.effect !== "blocked").map(rule).join("");
+const G = D.government, does = x => `<span class="soft">Looks after ${esc(x.join(", "))}.</span>`;
+$("levels").innerHTML = [
+  ["India", [G.union.head_of_state, G.union.head_of_government, Object.entries(G.union.parliament).map(([k, v]) => `${k}: ${v} seats`).join(". "), G.union.courts], G.union.handles],
+  [`${G.state.states} states and ${G.state.union_territories} union territories`, [G.state.runs_the_state, G.state.head], G.state.handles],
+  ["District", [G.district.head, G.district.below]], ["Village or town", [G.local.villages, G.local.towns], G.local.handles]
+].map(([name, lines, work]) => `<div><h3>${esc(name)}</h3>${lines.map(l => `<span>${esc(l)}.</span>`).join("")}${work ? does(work) : ""}</div>`).join("");
+
+/* ---- Choosing ---- */
+function choosePlace(s) { place = s; person = -1; $("place").value = s; drawMap(); drawPlace(); }
+function chooseIdea(id) { idea = D.ideas.find(i => i.id === id); $("adidea").value = id; drawAds(); }
+$("show").innerHTML = `<optgroup label="People left without a good option">${[...winners, ...byLeft.filter(i => !i.passes)].map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</optgroup><optgroup label="About the states">${Object.entries(FACTS).map(([k, f]) => `<option value="${k}">${f[0]}</option>`).join("")}</optgroup>`;
+$("adidea").innerHTML = [...winners, ...byMoney.filter(i => !i.passes)].map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("");
+$("place").innerHTML = D.states.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join("");
+$("place").value = place;
+$("show").addEventListener("change", e => { show = e.target.value; if (!FACTS[show]) chooseIdea(show); drawMap(); });
+$("place").addEventListener("change", e => choosePlace(+e.target.value));
+$("adidea").addEventListener("change", e => { chooseIdea(e.target.value); if (!FACTS[show]) { show = idea.id; $("show").value = show; drawMap(); } });
+drawPlace();
+drawAds();
+let width = 0;
+const watchMap = new ResizeObserver(() => { const w = $("map").clientWidth; if (w && w !== width) { width = w; drawMap(); } });
+watchMap.observe($("map"));
+}
+</script>
+</body>
+</html>
