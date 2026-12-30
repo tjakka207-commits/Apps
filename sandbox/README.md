@@ -10,7 +10,8 @@ first. One of 16 ideas passed, and a closer search for rivals then stopped it. S
 you trust a pass.
 
 The results are written up in [docs/step1-sandbox-results.md](../docs/step1-sandbox-results.md), and the later
-research in [docs/step1-dihaadi-diary-research.md](../docs/step1-dihaadi-diary-research.md).
+research in [docs/step1-dihaadi-diary-research.md](../docs/step1-dihaadi-diary-research.md). The search for an app that
+people pay for is in [docs/step1-paid-app-research.md](../docs/step1-paid-app-research.md).
 
 ## See it
 
@@ -53,6 +54,18 @@ To see how the answer changes in eight "what if" cases, such as cheaper ads or f
 python -m india_sandbox.what_if
 ```
 
+To count the rivals of the four paid ideas again and test them (about ten seconds):
+
+```bash
+python -m india_sandbox.paid
+```
+
+To test how exact a phone can be at bowling speed, with made-up balls:
+
+```bash
+python -m india_sandbox.ball_speed
+```
+
 To add an app idea, copy one block in `concepts.json`, give it a new `id`, then add its three
 messages to `ads.json` and its scores to `supply_scores.csv`.
 
@@ -72,6 +85,10 @@ fool yourself by adjusting numbers until your favourite idea wins.
 | `india_sandbox/run.py` | Runs everything and writes the results |
 | `india_sandbox/what_if.py` | Asks "what if this guess is wrong?" and writes `output/what_if.csv` |
 | `india_sandbox/export.py` | Writes the data for the map page |
+| `PAID_RULE.md` | How a paid idea is chosen. Added later, for a new question |
+| `india_sandbox/paid.py` | Counts rivals, gives points, and tests the four paid ideas. Writes `output/paid.csv` |
+| `india_sandbox/ball_speed.py` | Tests how exact a phone can be at bowling speed. Writes `output/ball_speed.csv` |
+| `data/paid_*` | The rivals, store lists, complaints, scores and guesses behind the paid ideas |
 | `explorer/index.html` | The map page |
 | `data/SOURCES.md` | Where every number comes from, and which ones are guesses |
 | `data/later_research.json` | What was found after the results. The page shows it, the test does not use it |

@@ -1,0 +1,160 @@
+{
+ "note": "The four paid ideas that were left after 133 needs were looked at, judged under PAID_RULE.md. Store pages were read on 30 December 2026. The best ideas got a second search with other words and languages, as the rule asks; it added 78 rows to the list. App counts, downloads and ratings are not typed in here: india_sandbox/paid.py works them out from paid_rivals.csv. Pairs of numbers in 'sandbox' are a low and a high guess, written down before the sandbox was run on these ideas.",
+ "read_on": "2026-12-30",
+ "paying_share": {
+  "range": [0.007, 0.019],
+  "plain": "Of every download, the share that becomes a paying user within 35 days",
+  "basis": "RevenueCat 2026, India and South-East Asia. Two of its pages give different middles (0.7% and 1.4%). The best quarter of apps is above 1.9%. These are apps that already sell a subscription, so this is on the kind side."
+ },
+ "ideas": [
+  {
+   "id": "cricket_speed",
+   "name": "Cricket bowling speed",
+   "job": "Tell a cricket bowler how fast the ball was, or what to fix in the action, from a phone video.",
+   "who_pays": "Parents of keen young bowlers, serious club bowlers, coaches and academies",
+   "price_year": 499,
+   "payment_points": 3,
+   "payment_why": "In Apple's list of top-earning sports apps in India, Fulltrack is number 26 and Ludimos number 35.",
+   "tests": {
+    "people_already_pay": ["pass", "Rivals sell it for ₹299 a week or ₹999 a month. A speed gun costs ₹17,500 or more. An academy costs roughly ₹1,000 to ₹3,000 a month."],
+    "need_comes_back": ["pass, not proven", "Bowlers practise every week in the season. But only 29 of 1,472 reviews show regular use."],
+    "no_free_app_does_it_all": ["pass, with a warning", "The older free apps work by hand and are rated 3.2 to 4.2. CricMotion (India, October 2026) is free and finds the speed by itself, but it is a test version that says it will announce prices later, and with 443 downloads nobody knows yet how good it is. WicketLens (December 2026) is also free and has 1 download."],
+    "legal_and_honest": ["pass", "Many users are children, so a parent must agree and the video should stay on the phone. Never promise selection for a team."],
+    "one_person_can_build_it": ["pass", "All the work can run on the phone, so a user costs almost nothing. ball_speed.py checks how exact a phone can be. Finding the ball in real videos is not tested yet."],
+    "buyers_without_ads": ["pass", "Store search: a small studio in Slovakia got 3.8 lakh downloads in 15 months. Also coaches and academies, and shared clips with the speed on them."]
+   },
+   "sandbox": {
+    "who": {"female": false, "age": [12, 35]},
+    "audience": {"female": false, "age": [12, 40]},
+    "need_share": [0.01, 0.06],
+    "uses_per_year": [20, 100],
+    "hours_saved": [0, 0],
+    "rupees_per_use": [5, 40],
+    "saves": "builds a skill",
+    "tags": ["keeps_personal_data", "used_by_under_18", "sells_inside_app", "has_login", "subscription"],
+    "basis": "My judgement, tied to one real number: about 1.24 crore people used CricHeroes in 2025, which is about 4% of men aged 12 to 35. Fewer than that bowl every week. Women who bowl are not in this count. One use is one practice day."
+   },
+   "links": [
+    "https://play.google.com/store/apps/details?id=com.domingo.bowlingspeedmeter&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=ai.fulltrack&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.cricmotion.app&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.wolfmoondigital.pacegun&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.cognicube.cric360&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.cricketdc.wicketlens&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.fastbowlinglab.app&hl=en_IN&gl=IN",
+    "https://m.indiamart.com/impcat/speed-gun.html",
+    "https://blog.cricheroes.com/?p=10687",
+    "https://blog.cricheroes.com/?p=11809",
+    "https://www.thequint.com/sports/cricket/bbc-collective-newsroom-study-indicates-sharp-increase-india-womens-participation-cricket"
+   ]
+  },
+  {
+   "id": "blouse_cutting",
+   "name": "Blouse and kurti cutting",
+   "job": "Show how to cut a blouse, kurti or other women's wear, by lessons or by a pattern in your own size.",
+   "who_pays": "Women who sew for customers, and learners",
+   "price_year": 499,
+   "payment_points": 3,
+   "payment_why": "A reviewer abroad writes that they paid for Patrondis. No sign was found of a buyer in India. Without that review this is 2 points: people in India pay for classes and paper patterns.",
+   "tests": {
+    "people_already_pay": ["pass", "An online blouse course costs ₹2,999, a local class about ₹4,500 for three months, a paper pattern ₹191 to ₹558."],
+    "need_comes_back": ["pass", "Every new customer or dress needs a new cut."],
+    "no_free_app_does_it_all": ["pass, with a warning", "Two new apps draw patterns free: PatternPilot (India, December 2026, blouses and kurtis, 131 downloads) and Sloper (France, October 2026, 5,237 downloads). Neither has a rating yet. Free video lessons are everywhere."],
+    "legal_and_honest": ["pass", "Do not copy anyone's patterns or videos."],
+    "one_person_can_build_it": ["pass", "Drawing a pattern is arithmetic on the phone. Getting the fit right needs a skilled tailor to check it."],
+    "buyers_without_ads": ["pass", "Store search, tailoring classes and sewing-machine shops."]
+   },
+   "sandbox": {
+    "who": {"female": true, "age": [18, 55]},
+    "audience": {"female": true, "age": [18, 55]},
+    "need_share": [0.02, 0.08],
+    "uses_per_year": [6, 80],
+    "hours_saved": [0.2, 0.7],
+    "rupees_per_use": [5, 40],
+    "saves": "time or money",
+    "tags": ["keeps_personal_data", "sells_inside_app", "has_login", "subscription"],
+    "basis": "My judgement. About 4.3 lakh tailors are registered in the PM Vishwakarma scheme and many more women sew at home, but I found no count of them. One use is one garment."
+   },
+   "links": [
+    "https://play.google.com/store/apps/details?id=com.patronfy.patrondiss&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.codelineinfotech.patternpilot&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.fernhartlabs.sewingpatternmaker&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=value.software.tailorbook&hl=en_IN&gl=IN",
+    "https://www.hunarcourses.com/garment-making-saree-blouses",
+    "https://m.indiamart.com/impcat/tailoring-training-service.html",
+    "https://knnindia.co.in/news/newsdetails/msme/3102-lakh-artisans-registered-under-pm-vishwakarma-scheme-2447-lakh-complete-basic-training-msme-mos"
+   ]
+  },
+  {
+   "id": "poultry_batch",
+   "name": "Poultry batch records",
+   "job": "Keep the records of a chicken batch or flock, and show its cost and profit.",
+   "who_pays": "Owners of small and middle-sized poultry farms",
+   "price_year": 999,
+   "payment_points": 3,
+   "payment_why": "Easy Poultry & Chicken Manager is number 75 in Apple's list of top-earning business apps in India.",
+   "tests": {
+    "people_already_pay": ["pass", "Indian desktop software for this costs ₹27,799 or more, and several apps sell it."],
+    "need_comes_back": ["pass", "Records are kept every day of every batch."],
+    "no_free_app_does_it_all": ["fail", "Poultry Management - Hen Cafe (India, February 2026) does the whole job free: feed, deaths, weight, cost, sales and profit for each batch. It has 27,426 downloads and 4.9 from 175 people. Almost every review is five stars and many came on the same days, so the rating may be too kind, but the app is real and was updated yesterday. Flock Tracker (India, November 2026) does it free in Hindi and reads the screen aloud."],
+    "legal_and_honest": ["pass", "Give no medicine advice."],
+    "one_person_can_build_it": ["pass", "Forms, sums and reports on the phone."],
+    "buyers_without_ads": ["pass", "Chick and feed dealers, who see every farmer once a batch."]
+   },
+   "sandbox": {
+    "who": {"work": ["farmer"]},
+    "audience": {"work": ["farmer"]},
+    "need_share": [0.0005, 0.0025],
+    "uses_per_year": [120, 330],
+    "hours_saved": [0.02, 0.1],
+    "rupees_per_use": [2, 15],
+    "saves": "time or money",
+    "tags": ["keeps_personal_data", "sells_inside_app", "has_login", "subscription"],
+    "basis": "My judgement: 1 to 5 lakh farms. I found no official count. About 80% of the value came from contract farming in 2020, where the company keeps the records. One use is one day."
+   },
+   "links": [
+    "https://play.google.com/store/apps/details?id=com.svfarms.hencafe_book&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.flocktracker&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.champrix.poultry123&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.openpoultry.farmapp&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.poultryfy_user_app&hl=en_IN&gl=IN",
+    "https://www.techjockey.com/category/poultry-erp",
+    "https://www.zef.de/fileadmin/user_upload/ZEF_WorkingPaper225.pdf"
+   ]
+  },
+  {
+   "id": "handwriting",
+   "name": "Neater handwriting",
+   "job": "Help a child who can already write, or an adult, to write neater.",
+   "who_pays": "Parents of school children",
+   "price_year": 499,
+   "payment_points": 3,
+   "payment_why": "abCursive, at ₹299, is number 82 in Apple's list of top paid reference apps in India.",
+   "tests": {
+    "people_already_pay": ["pass", "Handwriting classes cost ₹500 to ₹3,000 a month."],
+    "need_comes_back": ["doubtful", "Practice is daily, but a course is often over in one to three months."],
+    "no_free_app_does_it_all": ["pass, with a warning", "A free Indian app checks a photo of your writing, but is rated 3.3. Cursive Coach (December 2026) is free, works offline and marks your strokes, but has 104 downloads."],
+    "legal_and_honest": ["pass", "Children's data needs a parent's yes. Never promise marks."],
+    "one_person_can_build_it": ["doubtful", "Checking a photo of real writing well needs a paid online service, which can cost more than ₹10 a month for a daily user."],
+    "buyers_without_ads": ["pass", "Class teachers and handwriting tutors."]
+   },
+   "sandbox": {
+    "who": {"age": [28, 50]},
+    "audience": {"age": [28, 50]},
+    "need_share": [0.02, 0.1],
+    "uses_per_year": [40, 150],
+    "hours_saved": [0, 0],
+    "rupees_per_use": [3, 25],
+    "saves": "builds a skill",
+    "tags": ["keeps_personal_data", "used_by_under_18", "sells_inside_app", "has_login", "subscription"],
+    "basis": "My judgement. The parent buys, so parents are counted, not children. One use is one practice."
+   },
+   "links": [
+    "https://play.google.com/store/apps/details?id=com.handwritehq&hl=en_IN&gl=IN",
+    "https://play.google.com/store/apps/details?id=com.dks.improvehandwriting&hl=en_IN&gl=IN",
+    "https://www.urbanpro.com/handwriting-classes-fees",
+    "https://thinkvidya.com/handwriting-classes-fees"
+   ]
+  }
+ ]
+}
