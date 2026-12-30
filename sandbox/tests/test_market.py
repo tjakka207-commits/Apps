@@ -125,6 +125,15 @@ def test_a_better_notebook_only_makes_it_harder(crowd, ideas, settings):
     assert chance[0] == 1 and chance[-1] == 0
 
 
+def test_a_fixed_notebook_share_gives_the_same_answer_in_the_full_run(crowd, ideas, settings):
+    name, scores = "dihaadi_diary", [[0, 1, 1, 2], [0, 0, 0, 2]]
+    for share in (0.2, 0.42, 0.64):
+        out, _ = runs.repeat(crowd, [ideas[name]], {name: scores}, settings, 300, seed=3, offline={name: share})
+        full = (out["states_passing"][:, 0] >= 30).mean()
+        quick = runs.chance_to_pass(crowd, ideas[name], scores, settings, 30, 300, offline=share)
+        assert abs(full - quick) < 0.12, share
+
+
 def test_one_point_can_tip_an_answer_only_when_it_is_close(crowd, ideas, settings):
     close = runs.what_tips_it(crowd, ideas["dihaadi_diary"], [[0, 1, 1, 2], [0, 0, 0, 2]], settings, 30, True, 300)
     assert [(t["option"], t["step"]) for t in close] == [("offline", 1)]

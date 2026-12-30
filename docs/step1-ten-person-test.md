@@ -1,5 +1,9 @@
 # The 10-person test for Dihaadi Diary
 
+> **Closed on 30 December 2026. Do not run this test.** You want an app that people pay for, and free apps already
+> offer this one. See [step1-dihaadi-diary-research.md](step1-dihaadi-diary-research.md). The way of asking, the
+> 7-day trial and the marks can be used again for another idea.
+
 One question decides this idea: **is a notebook already good enough?** No simulation can answer it.
 Ten workers can give you a first answer.
 

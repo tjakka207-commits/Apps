@@ -1,0 +1,18 @@
+{
+  "note": "Found after the results were known. The page shows it next to the idea. It changed no rule, score or guess of the test.",
+  "ideas": {
+    "dihaadi_diary": {
+      "added": "30 December 2026",
+      "report": "docs/step1-dihaadi-diary-research.md",
+      "verdict": "Passed the test, then dropped: free apps already offer this",
+      "summary": "It passed the test, but free apps already offer this. The biggest has 61 lakh downloads. No app was found that day workers in India pay for. So it was dropped as a paid app.",
+      "found": [
+        ["Free apps already let people keep their own record", "Self Attendance has 61 lakh downloads. It is made for students and staff. Only a few of its reviews mention labour or daily work."],
+        ["A notebook may be good enough", "In Colorado, USA, 64 of 100 day labourers write their days down. No count for India was found."],
+        ["No app was found that day workers in India pay for", "Self Attendance sells extras for ₹150 to ₹1,250, but its users seem to be mostly salaried staff. How many buy them cannot be seen."],
+        ["A record does not get the money back", "By law it is usually the employer who has to prove that wages were paid. The harder part is finding the employer and making them pay."]
+      ],
+      "notebook": "The only count found later: 64 of 100 day labourers in Colorado, USA, write their days down. If that serves them well, the idea never passes."
+    }
+  }
+}

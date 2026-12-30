@@ -69,6 +69,7 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
     texts = data.load_json("ads.json")["ads"]
     scores = data.pd.read_csv(data.DATA / "supply_scores.csv")
     evidence = data.pd.read_csv(data.DATA / "supply_evidence.csv")
+    later = data.load_json("later_research.json")["ideas"]
     left_count = by_state.pivot(index="idea", columns="state", values="not_served")[crowd.state_names]
     rows = verdict.set_index("idea")
     out_ideas = []
@@ -79,6 +80,7 @@ def write(people, crowd, ideas, verdict, by_state, ads, decisions, pick, check_t
         out_ideas.append({
             "id": idea["id"], "name": idea["name"], "pitch": idea["pitch"], "need": idea["need"],
             "partner": idea["needs_partner"], "note": idea.get("note", ""), "basis": idea["basis"],
+            "later": later.get(idea["id"]),  # what was found after the results, if anything
             "gates": [bool(r["legal"]), bool(r["useful"]), bool(r["build_alone"]), bool(r["more_demand_than_supply"])],
             "passes": bool(r["passes_all"]), "gate_runs": round(100 * r["runs_with_more_demand"]),
             "left": [round(100 * r[k], 3) for k in ("unserved_share_low", "unserved_share", "unserved_share_high")],

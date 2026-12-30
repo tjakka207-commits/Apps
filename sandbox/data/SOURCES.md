@@ -66,7 +66,7 @@ The 640 districts are the ones in the 2011 census. India has more today.
 
 | What | Source | Kind |
 |---|---|---|
-| 88 notes on existing options for the 16 needs | `supply_evidence.csv`. 44 rows have a link. 37 are general knowledge and say so | Mixed |
+| 95 notes on existing options for the 16 needs | `supply_evidence.csv`. 51 rows have a link. 37 are general knowledge and say so | Mixed |
 | Scores of 0 to 3 for those options | `supply_scores.csv`. Two AI judgements: the builder's, and a separate reviewer's that did not see the builder's scores. No person scored them | Judgement |
 | Cost of one install in India | [linkrunner.io](https://linkrunner.io/state-of-mobile-app-growth-india-2026) | Search |
 | Share of installs that become paying users | [revenuecat.com](https://www.revenuecat.com/state-of-subscription-apps-2026/) | Search |
@@ -74,7 +74,19 @@ The 640 districts are the ones in the 2011 census. India has more today.
 | Applicants for government jobs | [Press Information Bureau](https://pib.gov.in/PressReleasePage.aspx?PRID=1845273) | Search |
 | Unpaid wage cases | [Aajeevika Bureau](https://aajeevika.org/what-we-do-program/), its own figures | Search |
 
-App stores could not be opened from here. A rival app could have been missed.
+App stores could not be opened from here, so rival apps can be missing. **One was:** the first search missed Self
+Attendance, a free app with 61 lakh downloads. A missed rival makes an idea look better than it is.
+
+## Added after the results
+
+On 30 December 2026, after more research on Dihaadi Diary:
+
+- 7 notes in `supply_evidence.csv`, marked "after the test", and corrections to 2 older ones.
+- `later_research.json`, which the page shows next to the idea.
+- 3 checks in `what_if.py`. They use the numbers from that research.
+
+The sources are in [step1-dihaadi-diary-research.md](../../docs/step1-dihaadi-diary-research.md). The store pages were
+opened directly. The rest was read through search results. No rule, score or guess was changed.
 
 ## The guesses
 

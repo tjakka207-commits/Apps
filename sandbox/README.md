@@ -5,10 +5,12 @@ union territories. Each person has their own age, home, work, languages, schooli
 and phone. Each one decides alone whether they need an app idea, whether something already
 serves them, and whether they would install it and pay.
 
-**It cannot prove that a real person will pay.** It is a cheap way to drop weak ideas and to
-choose which question to ask real people first.
+**It cannot prove that a real person will pay, or that no rival exists.** It shows which question to ask
+first. One of 16 ideas passed, and a closer search for rivals then stopped it. So look for rivals before
+you trust a pass.
 
-The results are written up in [docs/step1-sandbox-results.md](../docs/step1-sandbox-results.md).
+The results are written up in [docs/step1-sandbox-results.md](../docs/step1-sandbox-results.md), and the later
+research in [docs/step1-dihaadi-diary-research.md](../docs/step1-dihaadi-diary-research.md).
 
 ## See it
 
@@ -45,7 +47,7 @@ The same settings always give the same result.
 2. Change a low or a high guess.
 3. Run it again and see what moves.
 
-To see how the answer changes in five "what if" cases, such as cheaper ads or fewer people online:
+To see how the answer changes in eight "what if" cases, such as cheaper ads or fewer people online:
 
 ```bash
 python -m india_sandbox.what_if
@@ -72,6 +74,7 @@ fool yourself by adjusting numbers until your favourite idea wins.
 | `india_sandbox/export.py` | Writes the data for the map page |
 | `explorer/index.html` | The map page |
 | `data/SOURCES.md` | Where every number comes from, and which ones are guesses |
+| `data/later_research.json` | What was found after the results. The page shows it, the test does not use it |
 | `output/sample_people.csv` | 12 people from every state, with all their decisions |
 | `tests/` | Automatic checks. Run them with `python -m pytest` |
 

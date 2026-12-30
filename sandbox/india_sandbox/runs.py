@@ -41,9 +41,10 @@ def prepare(crowd, idea, scores, settings):
             "shown_all": shown[~who].sum(), "shown_fit": shown[who].sum(), "sample": sample}
 
 
-def repeat(crowd, ideas, scores, settings, n_runs=1200, seed=11):
+def repeat(crowd, ideas, scores, settings, n_runs=1200, seed=11, offline=None):
     """scores[idea id] = list of score lists, one per scorer. Returns a dict of n_runs x ideas arrays,
-    and the table of guesses used in each run."""
+    and the table of guesses used in each run.
+    offline[idea id] = pretend a notebook or a helper serves exactly this share, whatever the scores say."""
     rng = np.random.default_rng(seed)
     shared = {k: draw(rng, v["range"], n_runs) for k, v in settings.items()
               if isinstance(v, dict) and "range" in v}
@@ -68,6 +69,8 @@ def repeat(crowd, ideas, scores, settings, n_runs=1200, seed=11):
         for r in range(n_runs):
             picked = [p["scores"][scorer[r, o]][o] for o in range(4)]
             cover = crowd.cover_by_state(idea["id"], picked, cover_table[r])
+            if offline and idea["id"] in offline:
+                cover[OPTIONS.index("offline")] = offline[idea["id"]]
             left = left_out(cover[:, p["group_state"]], p["group_access"])
             need = own["need_share"][r]
             open_need = np.bincount(p["group_state"], p["group_weight"] * left, n_states)

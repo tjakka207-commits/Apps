@@ -261,6 +261,7 @@ details.plain summary { cursor: pointer; min-height: 44px; padding: 10px 0; font
       <h3>What this cannot tell you</h3>
       <ul class="proof">
         <li>Whether a real person will pay. No simulation can. Only a real offer to a real person can.</li>
+        <li>That no rival exists. The first search missed a free app with over 50 lakh downloads. Other ideas here may have rivals that are missing too.</li>
         <li>Whether Shaadi Loop would be fun. This test only passes apps that save time or money, and it counts every free video and game as a rival.</li>
         <li>How much an idea spreads for free from friend to friend. Only paid ads are counted, and only one year of payment.</li>
         <li>That 36 states agree separately. The same score for today's options is used in every state, so the states mostly pass or fail together.</li>
@@ -329,10 +330,13 @@ place = idea.left_count_by_state.indexOf(Math.max(...idea.left_count_by_state));
 const N = D.ideas.length, one = i => i.tips.some(t => t[2] === 1);
 const notebook = winners[0] && D.summary.runs_that_pass_if_a_notebook_serves_this_share[winners[0].id];
 const tipping = notebook && Math.max(0, ...Object.entries(notebook).filter(x => x[1] > .5).map(x => parseInt(x[0])));
+const stopped = winners.length === 1 && winners[0].later;
 $("title").textContent = winners.length === 0 ? `None of the ${N} app ideas passes all four tests`
-  : `${winners.length === 1 ? "One" : winners.length} of ${N} app ideas passes all four tests.` + (one(winners[0]) ? " It rests on one unchecked guess." : "");
-$("finding").innerHTML = winners.map(i => `<b>${esc(i.name)}</b>: ${esc(i.pitch.charAt(0).toLowerCase() + i.pitch.slice(1))}`).join("<br>")
-  + (tipping ? ` It passes only if a notebook or a helper serves fewer than about ${tipping} of every 100 workers who need such a record. No study that measures this was found.` : "");
+  : stopped ? `One of ${N} app ideas passed the test. Later research stopped it.`
+  : winners.length === 1 ? `One of ${N} app ideas passes all four tests.` + (one(winners[0]) ? " It rests on one unchecked guess." : "")
+  : `${winners.length} of ${N} app ideas pass all four tests.`;
+$("finding").innerHTML = winners.map(i => `<b>${esc(i.name)}</b>: ${esc(i.pitch.charAt(0).toLowerCase() + i.pitch.slice(1))}${i.later ? " " + esc(i.later.summary) : ""}`).join("<br>")
+  + (tipping && !stopped ? ` It passes only if a notebook or a helper serves fewer than about ${tipping} of every 100 people who need it.` : "");
 $("money").textContent = byMoney[0].earned[1] < 100
   ? `No idea earns back its ads. The best one, ${byMoney[0].name}, gets about ${rupee(byMoney[0].earned[1])} back for every ₹100 spent.`
   : `${byMoney[0].name} earns back its ads: about ${rupee(byMoney[0].earned[1])} for every ₹100 spent.`;
@@ -430,7 +434,7 @@ $("people").addEventListener("click", e => {
 
 /* ---- The ideas ---- */
 const OPTION = ["government services", "Google, WhatsApp or AI", "small apps", "a notebook or a helper"];
-const why = i => i.passes ? "Passes all four tests" + (one(i) ? ", but one point could undo it" : "")
+const why = i => i.later ? i.later.verdict : i.passes ? "Passes all four tests" + (one(i) ? ", but one point could undo it" : "")
   : !i.gates[2] ? `Fails: ${i.partner}` : !i.gates[1] ? "Cannot be judged here: it is for fun" : !i.gates[0] ? "Fails: not legal"
   : one(i) ? "Close: fails, but one point could change it" : i.tips.length ? "Fails: most people are already served" : "Fails clearly: most people are already served";
 const solid = i => {
@@ -443,14 +447,17 @@ const solid = i => {
     : `<p>${start} any one of these, it would be:</p><ul class="parts">${near.map(t => `<li>${esc(cap(OPTION[t[0]]))}: <b>${t[3]}%</b></li>`).join("")}</ul>`;
 };
 $("fragile").textContent = `The answers on demand are easy to tip. One point from one scorer changes ${D.ideas.filter(one).length} of the ${N}, or makes them a coin toss (45% to 55% of runs). One point from both does that to ${D.ideas.filter(i => i.tips.length).length}.`;
+const later = i => !i.later ? "" : `<h3>What later research found</h3>
+  <ul class="proof">${i.later.found.map(([head, text]) => `<li><b>${esc(head)}</b>. ${esc(text)}</li>`).join("")}</ul>
+  <small>Added on ${esc(i.later.added)}, after the test. The scores below were given before this was found, and were not changed.</small>`;
 const ideaRow = i => {
   const n = i.people, kinds = D.options.map((o, k) => [o, i.served_by[k], i.scores.builder[k], i.scores.reviewer[k]]).sort((a, b) => b[1] - a[1]);
   const link = x => /^https?:\/\//.test(x) ? `<a href="${esc(x)}">Source</a>` : `<span class="soft">${esc(cap(x))}</span>`;
   const parts = [["Own a smartphone, no good option", n.not_served, "hot"], ["Own a smartphone, have a good option", n.served_with_phone, ""], ["No smartphone of their own", n.need_it - n.not_served - n.served_with_phone, ""]];
-  return `<details class="${i.passes ? "won" : ""}"${i.passes ? " open" : ""}><summary><span><b>${esc(i.name)}</b><br><small>${esc(i.pitch)}</small></span>
+  return `<details class="${i.passes && !i.later ? "won" : ""}"${i.passes ? " open" : ""}><summary><span><b>${esc(i.name)}</b><br><small>${esc(i.pitch)}</small></span>
     <span class="share"><span class="track"><i style="width:${i.left[1]}%"></i><u style="left:50%"></u></span>${pct(i.left[1])}</span>
     <span class="money">${rupee(i.earned[1])}</span><span class="verdict">${esc(why(i))}</span></summary>
-    <div class="more"><div><p>The need: "${esc(i.need)}"</p><h3>Of the ${count(n.need_it)} people who have this need in a year</h3>
+    <div class="more"><div><p>The need: "${esc(i.need)}"</p>${later(i)}<h3>Of the ${count(n.need_it)} people who have this need in a year</h3>
       <div class="stack100" role="img" aria-label="${parts.map(p => `${p[0]}: ${count(p[1])}`).join(". ")}">${parts.map(p => `<i class="${p[2]}" style="flex:${p[1]}"></i>`).join("")}</div>
       <ul class="parts">${parts.map(p => `<li><i style="${p[2] ? "background:var(--data)" : ""}"></i>${p[0]}: <b>${count(p[1])}</b></li>`).join("")}</ul>
       <p>About ${count(n.would_pay)} of them would pay ${rupee(i.price)} a year. Of the people who install it after an ad, 1 in ${Math.round(100 / i.buyers).toLocaleString("en-IN")} would pay.</p>
@@ -494,7 +501,7 @@ $("tuned").innerHTML = checkTable(D.checks.filter(c => c[3] === "tuned"));
 if (notebook) {
   $("stresshead").textContent = `What decides ${winners[0].name}`;
   $("stresstext").textContent = "Both scorers guessed that a notebook or a helper serves 20 to 45 of every 100 workers well. The bars show how often the idea passes if the real number is:";
-  $("stress").innerHTML = Object.entries(notebook).map(([share, v]) => bar(`${parseInt(share)} of 100`, 100 * v, 100, pct(100 * v), 50)).join("") + "<small>The thin line is the pass mark. The real rival is the notebook, not another app.</small>";
+  $("stress").innerHTML = Object.entries(notebook).map(([share, v]) => bar(`${parseInt(share)} of 100`, 100 * v, 100, pct(100 * v), 50)).join("") + `<small>The thin line is the pass mark. ${esc(winners[0].later?.notebook || "")}</small>`;
 }
 
 /* ---- Rules and government ---- */

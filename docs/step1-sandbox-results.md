@@ -7,17 +7,17 @@ building an app that nobody needs.
 
 1. **The sandbox cannot pick a winner. It shows which question to ask.** Only two ideas clearly have no
    demand gap: Mandi Bolo and Bharti Alert.
-2. **One of 16 ideas passes all four tests: Dihaadi Diary**, a daily-wage worker's own record of days
-   worked and money still owed. But it rests on one unchecked guess. It passes only if a notebook or a
-   helper serves fewer than about 45 of every 100 workers who need such a record. I found no study that
-   measures this.
+2. **One of 16 ideas passed all four tests: Dihaadi Diary**, a daily-wage worker's own record of days
+   worked and money still owed. **It was dropped later.** Free apps already offer this, and the
+   biggest has 61 lakh downloads. My first search missed them. Read
+   [what the research found](step1-dihaadi-diary-research.md).
 3. **No idea earns back paid ads.** This held in more than 99% of the repeats. The best one, Interview
    English, gets back about ₹10 for every ₹100. Dihaadi Diary gets back about ₹1.7 and is 11th of the 16.
 4. **Shaadi Loop cannot be judged here.** I told you earlier that you were right and it has no demand gap.
    That was too strong. See [below](#shaadi-loop).
 
-**Next step:** 15 minutes on the Play Store, then talk to 10 daily-wage workers. The plan is in
-[step1-ten-person-test.md](step1-ten-person-test.md).
+**Next step:** for any other idea, look for rivals first. The
+[10-person test](step1-ten-person-test.md) for Dihaadi Diary is on hold.
 
 ## What was built
 
@@ -43,7 +43,7 @@ You can look around in `sandbox/explorer/index.html`: pick a state, meet its peo
 - **1,200 repeats.** Most guesses have a low and a high end, and each repeat picks different values. A
   result that only works for one lucky guess shows up as weak. The repeats do **not** catch a wrong score.
   That is what the one-point test further down is for.
-- **An outside check.** A separate AI reviewer tried to break the finished work, twice, and found real
+- **An outside check.** A separate AI reviewer tried to break the finished work, three times, and found real
   mistakes. The last section says what changed.
 
 ## All 16 ideas
@@ -53,7 +53,7 @@ built by you alone, and leaves more people without a good option than with one.
 
 | App idea | Left without a good option | Money back per ₹100 of ads | Most it could earn in a year | Result |
 |---|---|---|---|---|
-| Dihaadi Diary | 61% | ₹1.7 | ₹1.5 crore | **Passes all four, but one point could undo it** |
+| Dihaadi Diary | 61% | ₹1.7 | ₹1.5 crore | **Passed all four. Dropped later:** free apps already offer this |
 | OPD Token | 65% | ₹1.9 | ₹4.7 crore | Fails: every hospital has to agree |
 | Yojana Khojo | 50% | ₹3.9 | ₹7.0 crore | Close: fails, but one point could change it |
 | Expiry Yaad | 49% | ₹3.7 | ₹5.2 crore | Close: fails, but one point could change it |
@@ -101,7 +101,8 @@ For Dihaadi Diary, this is how often it passes if a notebook or a helper really 
 | 50 | 0% |
 
 It passes in 92% of the repeats in the main test. **That is not a 92% chance that the idea is good.** It only
-means it passes 92% of the time if both AI scorers are right about the notebook.
+means it passes 92% of the time if both AI scorers are right about the notebook. Later I found one real count,
+from the USA: 64 of 100 day labourers write their days down. If that serves them well, the idea never passes.
 
 ## Dihaadi Diary, up close
 
@@ -109,25 +110,28 @@ means it passes 92% of the time if both AI scorers are right about the notebook.
 ₹199 for a year. After GST and the store's share, that is about ₹50,000. So this app cannot grow through
 ads. It would have to spread from worker to worker, or someone else would have to pay.
 
-**Other apps.** Three web searches found many attendance apps. Going by their own descriptions they are
-made for the employer or contractor:
+**Other apps.** What I first wrote here was wrong. I said I had found no app where a worker keeps their own
+record. There are several, and they are free. The biggest,
+[Self Attendance](https://play.google.com/store/apps/details?id=saurabhrao.selfattendance&hl=en_IN), has
+61 lakh downloads. My first three searches had found only apps made for the employer or contractor:
 [WorkPe](https://play.google.com/store/apps/details?id=com.msm.WorkPe),
 [Labor Khata](https://chrome-stats.com/d/com.laborkhata.app),
 [Hajri Register](https://www.hajriregister.com/),
 [Mustterr](https://chrome-stats.com/d/com.sitehisab.app).
 [HajariBook](https://hajaribook.com/attendance-app-for-workers) has a free app for workers, but it shows
-the contractor's record. I found none where a worker keeps their own record. The app stores themselves
-could not be opened from here, so check them yourself first.
+the contractor's record.
 
 **It has been tried in the United States.** [Jornalero](https://www.ilr.cornell.edu/worker-institute/news/new-smartphone-app-helps-day-laborers-report-abuse-fight-wage-theft)
 (2016) let day labourers record their hours and report unpaid wages. Two things to learn from it:
 
 - Worker groups and unions paid for it, not the workers.
-- I found no figures on how many people used it. The same New York worker group later helped build
+- An early article says [about 100 people](https://www.artsy.net/article/artsy-editorial-this-artist-designed-app-helps-day-laborers-fight-wage-theft)
+  had downloaded it. The same New York worker group later helped build
   [¡Reclamo!](https://nextcity.org/forefront/view/a-new-digital-legal-tool-helps-immigrant-workers-reclaim-their-stolen-wages),
   a tool that helps file the claim. Its makers say it filed over $1 million of claims in six months.
 
-That raises a question for the ten talks: do workers want the record, or help getting the money back?
+That raised a question: do workers want the record, or help getting the money back? No study I found asked them.
+Getting the money back looks like the harder part.
 
 ## Shaadi Loop
 
@@ -178,7 +182,8 @@ too many Hindi speakers in the first version. The corrected figure is 63% in tex
 - **That 36 states agree separately.** For most ideas the same score for today's options is used in
   every state, so the states pass or fail together.
 - **How fast an idea spreads for free.** Only paid ads and one year of payment are counted.
-- **That no rival exists.** See above.
+- **That no rival exists.** My first search missed an app with 61 lakh downloads. The other 15 ideas may have
+  missed rivals too, and a missed rival makes an idea look better than it is.
 - It is not a carbon copy of India. No computer holds one.
 
 ## What was changed, and when
@@ -195,3 +200,5 @@ too many Hindi speakers in the first version. The corrected figure is 63% in tex
   - The code now counts an app that only saves money as useful, as the written rule says. Before, it needed
     to save time too. No result changed.
   - Kerala is now shown as Keralam, its official name since August 2026.
+- **On 30 December 2026, after more research on Dihaadi Diary:** the text about rivals was corrected here, on the
+  map page and in the notes. Seven notes and three what-ifs were added. No rule, guess, score or main result was changed.

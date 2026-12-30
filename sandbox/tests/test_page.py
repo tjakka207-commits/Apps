@@ -38,6 +38,11 @@ def test_every_state_is_on_the_map_with_twelve_people(page):
     assert all(len(p["choice"]) == len(page["ideas"]) for p in page["people"])
 
 
+def test_page_shows_what_was_found_after_the_results(page):
+    found = data.load_json("later_research.json")["ideas"]
+    assert {i["id"]: i["later"] for i in page["ideas"] if i["later"]} == found
+
+
 def test_each_idea_has_its_ads_rules_and_evidence(page):
     rules = {r["id"] for r in page["rules"]}
     for i in page["ideas"]:
