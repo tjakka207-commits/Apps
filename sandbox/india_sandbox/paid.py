@@ -9,7 +9,7 @@ It does three things:
 3. Works out what a new app could earn, from the real downloads of the apps that came out in the last two years.
 
 An idea that fails one of the seven tests is out, however many points it has.
-Writes output/paid.csv. Takes about ten seconds.
+Writes output/paid.csv. Takes about fifteen seconds.
 """
 import numpy as np
 import pandas as pd
@@ -72,6 +72,12 @@ def earnings(apps, price, paying_share, settings, n=20_000, seed=SEED):
             "downloads_needed": needed, "newcomers_with_enough": int((new >= needed).sum())}
 
 
+def apps_one_better(scores):
+    """The supply scores, with apps serving people one step better. They were given before the last rivals were found."""
+    k = market.OPTIONS.index("apps")
+    return [[min(3, s + (i == k)) for i, s in enumerate(row)] for row in scores]
+
+
 def in_the_sandbox(crowd, idea, scores, settings, n_runs=RUNS):
     """Shows the idea to the made-up people at its own price."""
     me = {**idea["sandbox"], "id": idea["id"], "name": idea["name"], "needs_partner": ""}
@@ -86,9 +92,11 @@ def in_the_sandbox(crowd, idea, scores, settings, n_runs=RUNS):
     # Would the answer survive if a score were one point different?
     tips = runs.what_tips_it(crowd, me, scores[idea["id"]], at_price, run.STATES_NEEDED,
                              bool(verdict["more_demand_than_supply"]), 4 * n_runs)
+    better, _ = runs.repeat(crowd, [me], {idea["id"]: apps_one_better(scores[idea["id"]])}, at_price, n_runs, seed=SEED + 1)
     return {"allowed": bool(verdict["legal"]), "must_do": " ".join(verdict["must_do"]),
             "runs_with_more_demand": verdict["runs_with_more_demand"],
             "one_point_that_tips_it": " ".join(x["option"] for x in tips),
+            "runs_if_apps_are_better": float((better["states_passing"][:, 0] >= run.STATES_NEEDED).mean()),
             "left_out_share": float(np.median(out["unserved_share"])),
             "left_out_low": low, "left_out_people": mid, "left_out_high": high,
             "would_pay_if_all_heard": float(crowd.w[outcome == 5].sum()),
@@ -117,7 +125,7 @@ def main():
         print(f"""
 {r['name']}: {'OUT, fails ' + r['fails'] + '. ' if r['fails'] else ''}{r['points']} points (demand {r['demand']}, supply {r['supply']}, payment {r['payment']}, unhappy {r['unhappy']})
   {r['apps']} apps ({r['apps_that_charge']} charge), {r['downloads_a_month']:,} new downloads a month, {r['good_apps']} good, {r['new_in_180_days']} new in 180 days ({r['new_in_90_days']} in 90)
-  sandbox at Rs {r['price_year']} a year: {r['left_out_people'] / 1e5:.0f} lakh people not served ({r['left_out_low'] / 1e5:.0f} to {r['left_out_high'] / 1e5:.0f}), more demand in {r['runs_with_more_demand']:.0%} of runs (one point on {r['one_point_that_tips_it'] or 'nothing'} changes that), {r['would_pay_if_all_heard'] / 1e5:.1f} lakh would pay if everyone heard of it
+  sandbox at Rs {r['price_year']} a year: {r['left_out_people'] / 1e5:.0f} lakh people not served ({r['left_out_low'] / 1e5:.0f} to {r['left_out_high'] / 1e5:.0f}), more demand in {r['runs_with_more_demand']:.0%} of runs (one point on {r['one_point_that_tips_it'] or 'nothing'} changes that; {r['runs_if_apps_are_better']:.0%} if apps serve people one step better), {r['would_pay_if_all_heard'] / 1e5:.1f} lakh would pay if everyone heard of it
   a new app like the last {r['newcomers']}: middle Rs {r['earns_middle']:,.0f} a month, 1 in 10 above Rs {r['earns_high']:,.0f}, the best about Rs {r['earns_best_newcomer']:,.0f}
   Rs {GOAL:,} a month needs {r['downloads_needed']:,.0f} downloads a month: {r['newcomers_with_enough']} of {r['newcomers']} got that""")
 

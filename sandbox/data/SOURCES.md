@@ -92,10 +92,10 @@ On the same day, for the search for a paid app ([step1-paid-app-research.md](../
 
 | What | Source | Kind |
 |---|---|---|
-| 217 store pages in `paid_rivals.csv`. 153 do the job, 64 are close to it and say why they do not count | Google Play pages for India | File |
+| 255 store pages in `paid_rivals.csv`. 175 do the job, 80 are close to it and say why they do not count | Google Play pages for India | File |
 | Places in India's lists in `paid_charts.csv` | Google Play top free, Apple's top free, top earning and top paid | File |
 | Reasons in unhappy reviews in `paid_unhappy.csv` | 1,239 Google Play reviews, sorted by key words. A review can give two reasons | File, sorted by a script |
-| Supply scores in `paid_supply_scores.csv` | The builder and a separate AI reviewer, who did not see each other's scores. Given before the second search for rivals | Judgement |
+| Supply scores in `paid_supply_scores.csv` | The builder and a separate AI reviewer, who did not see each other's scores. Given before the second and third search for rivals | Judgement |
 | How many downloads turn into buyers | [RevenueCat](https://www.revenuecat.com/state-of-subscription-apps) | Search |
 | Need and use of the four ideas in `paid_ideas.json` | My guesses, with the reason next to each | Estimate |
 | Ball, air and bounce numbers in `ball_speed.py` | Ordinary textbook values. For speed lost at the bounce, sources disagree ([one says 30 to 40%](https://canberratimes.com.au/story/6037442/ask-fuzzy-howzat-for-serious-skill)), so the range is wide | Estimate |

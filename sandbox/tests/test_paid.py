@@ -109,9 +109,21 @@ def test_the_sandbox_reacts_to_price_and_supply(crowd, settings, evidence):
     assert cheap["allowed"] and "children" in cheap["must_do"]
 
 
+def test_better_apps_never_leave_more_demand(crowd, settings, evidence):
+    info, _ = evidence
+    apps = market.OPTIONS.index("apps")
+    before = [[0, 1, 1, 1], [0, 1, 3, 2]]
+    after = paid.apps_one_better(before)
+    assert [row[apps] for row in after] == [2, 3]  # 3 is the top score
+    assert [row[:apps] + row[apps + 1:] for row in after] == [row[:apps] + row[apps + 1:] for row in before]
+    out = paid.in_the_sandbox(crowd, info["ideas"][0], {info["ideas"][0]["id"]: before}, settings, n_runs=40)
+    assert out["runs_if_apps_are_better"] <= out["runs_with_more_demand"]
+
+
 def test_saved_results_come_from_the_saved_evidence(evidence):
     info, rivals = evidence
     saved = pd.read_csv(data.OUTPUT / "paid.csv", keep_default_na=False).set_index("idea")
+    assert (saved["runs_if_apps_are_better"] <= saved["runs_with_more_demand"]).all()
     order = [(r["fails"] == "", r["points"]) for _, r in saved.iterrows()]
     assert order == sorted(order, reverse=True)  # ideas that pass come first, then the most points
     for idea in info["ideas"]:

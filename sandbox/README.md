@@ -54,7 +54,7 @@ To see how the answer changes in eight "what if" cases, such as cheaper ads or f
 python -m india_sandbox.what_if
 ```
 
-To count the rivals of the four paid ideas again and test them (about ten seconds):
+To count the rivals of the four paid ideas again and test them (about fifteen seconds):
 
 ```bash
 python -m india_sandbox.paid

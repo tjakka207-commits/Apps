@@ -1,5 +1,10 @@
 # Step 1: Which paid app?
 
+> **Out of date (30 December 2026).** This report put cricket first. An outside check then showed two mistakes: free
+> bowling-speed apps that people like already exist, and I had wrongly written that no app says how far off its speed can be.
+> By the same test that removed poultry records and sewing, cricket is out too. The search now follows
+> [a new rule](step1-problem-rule.md) built from new conditions: no server, no money up front, any device.
+
 **30 December 2026. First choice: an app that tells a cricket bowler how fast the ball was.** It wins by a small
 margin. The runner-up draws a blouse or kurti pattern in the customer's own size.
 
