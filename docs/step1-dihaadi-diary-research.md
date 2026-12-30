@@ -25,7 +25,7 @@ Read on the Google Play pages for India on 30 December 2026.
 | [My Attendance Tracker](https://play.google.com/store/apps/details?id=com.corporate.dailyattendance&hl=en_IN) (names daily wagers) | 2,900 | 4.5 | None | March 2026 |
 | [Check OT](https://play.google.com/store/apps/details?id=com.dally.checkot) (names daily-wage workers) | 27 | None yet | None | August 2026 |
 
-Three of these started in 2026, so the field is filling up fast. Some do sell a paid part. The store does not
+Five of these started in 2026, so the field is filling up fast. Some do sell a paid part. The store does not
 show how many people buy it.
 
 I also read about 1,500 reviews of Self Attendance. Only a few mention labour or daily work, so most of its
